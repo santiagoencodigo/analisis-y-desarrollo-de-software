@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recursos Complementarios · Trimestre 2 · ADSO</title>
+    <meta name="description" content="Recopilación de recursos, herramientas y referencias útiles para complementar el aprendizaje en modelado de funciones, análisis de requisitos y desarrollo de software.">
+
+    <!-- Anti-FOUC -->
+    <script>try { var t = localStorage.getItem('adso-theme'); if (t && t !== 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+
+    <!-- Fuentes y librerías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto (Ajustados a la profundidad de 3 carpetas) -->
+    <link rel="stylesheet" href="../../../Assets/style.css">
+    <link rel="stylesheet" href="../../../Assets/templates.css">
+
+    <!-- Estilos específicos para esta página -->
+    <style>
+        /* Animación de hover para las filas de las tablas */
+        .bm-table tbody tr {
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        
+        .bm-table tbody tr:hover {
+            background-color: rgba(var(--color-accent-rgb), 0.08) !important;
+            transform: translateX(4px);
+        }
+
+        /* Contenedor para los enlaces rápidos */
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .quick-link-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .quick-link-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(var(--color-accent-rgb), 0.5);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            background: var(--color-bg-primary);
+        }
+
+        .quick-link-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            font-size: 1rem;
+            border-bottom: 1px solid var(--color-border);
+            padding-bottom: 0.5rem;
+        }
+
+        .quick-link-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .quick-link-list a {
+            font-size: 0.8rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            background: rgba(var(--color-accent-rgb), 0.1);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .quick-link-list a:hover {
+            background: var(--color-accent);
+            color: var(--color-white);
+        }
+
+        /* Iconos en los títulos */
+        .section-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-right: 0.5rem;
+            vertical-align: text-bottom;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de progreso -->
+    <div class="bm-progress" aria-hidden="true">
+        <div class="bm-progress-bar"></div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0">
+                <a href="../../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt="" class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../../../sitemap.html">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO EDITORIAL -->
+        <section class="bm-hero">
+            <div class="bm-hero__bg">
+                <div class="bm-hero__grid"></div>
+                <div class="bm-hero__glow"></div>
+            </div>
+            <div class="bm-hero__inner">
+                <div class="bm-hero__eyebrow">
+                    <span class="bm-dot"></span> Trimestre 2 · Recursos Complementarios
+                </div>
+                <h1 class="bm-hero__title">
+                    Recursos para el <br>
+                    <span class="gradient-text">Aprendizaje Autónomo</span>
+                </h1>
+                <p class="bm-hero__lead">
+                    Recopilación de plataformas, herramientas y referencias útiles para complementar el aprendizaje en el área de modelado de funciones, análisis de requisitos y desarrollo de software.
+                </p>
+            </div>
+        </section>
+
+        <!-- LAYOUT PRINCIPAL -->
+        <div class="bm-layout">
+            
+            <!-- TABLA DE CONTENIDO (STICKY) -->
+            <aside class="bm-toc" id="bm-toc">
+                <div class="bm-toc__inner">
+                    <div class="bm-toc__header">
+                        <span class="bm-toc__label">En esta página</span>
+                        <button class="bm-toc__toggle" aria-label="Abrir índice" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <nav class="bm-toc__nav">
+                        <ul class="bm-toc__list">
+                            <li><a href="#plataformas" class="bm-toc__link"><span class="bm-toc__num">01</span> Plataformas de cursos</a></li>
+                            <li><a href="#aprendizaje" class="bm-toc__link"><span class="bm-toc__num">02</span> Recursos de aprendizaje</a></li>
+                            <li><a href="#herramientas" class="bm-toc__link"><span class="bm-toc__num">03</span> Herramientas y utilidades</a></li>
+                            <li><a href="#ingles" class="bm-toc__link"><span class="bm-toc__num">04</span> Inglés técnico</a></li>
+                            <li><a href="#guias" class="bm-toc__link"><span class="bm-toc__num">05</span> Guías y documentación</a></li>
+                            <li><a href="#enlaces" class="bm-toc__link"><span class="bm-toc__num">06</span> Enlaces rápidos</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <article class="bm-content">
+                
+                <!-- SECCIÓN 1 -->
+                <section id="plataformas" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">01</span>
+                        <h2 class="bm-section__title"><i class="bi bi-laptop section-icon"></i> Plataformas de cursos y certificaciones</h2>
+                    </div>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Plataforma</th>
+                                        <th>Descripción</th>
+                                        <th>Enlace</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Coursera</td>
+                                        <td>Cursos de Google, IBM, Universidad de Michigan, etc. Posibilidad de solicitar ayuda económica.</td>
+                                        <td><a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">coursera.org <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>edX</td>
+                                        <td>Cursos de Harvard, MIT, Microsoft, etc. Opción "Auditar curso" para certificado gratis.</td>
+                                        <td><a href="https://www.edx.org/" target="_blank" rel="noopener noreferrer">edx.org <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cisco Networking Academy</td>
+                                        <td>Cursos de redes, ciberseguridad y TI con certificados.</td>
+                                        <td><a href="https://www.netacad.com/es" target="_blank" rel="noopener noreferrer">netacad.com <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Google Actívate</td>
+                                        <td>Cursos de marketing digital, análisis de datos, TI básico.</td>
+                                        <td><a href="https://learndigital.withgoogle.com/activate/" target="_blank" rel="noopener noreferrer">learndigital <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>IBM SkillsBuild</td>
+                                        <td>Cursos en cloud, IA, ciberseguridad (algunos con certificado).</td>
+                                        <td><a href="https://skillsbuild.org/" target="_blank" rel="noopener noreferrer">skillsbuild.org <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Argentina Programa 4.0</td>
+                                        <td>Cursos de programación, testing, bases de datos (con certificación oficial).</td>
+                                        <td><a href="https://www.argentina.gob.ar/economia/conocimiento/argentina-programa" target="_blank" rel="noopener noreferrer">argentina.gob.ar <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fundación Carlos Slim</td>
+                                        <td>Cursos de TI, redes, soporte técnico (certificado gratis al finalizar).</td>
+                                        <td><a href="https://capacitateparaelempleo.org/" target="_blank" rel="noopener noreferrer">capacitateparaelempleo.org <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Crehana</td>
+                                        <td>Algunos cursos de TI con certificado (sección gratuita).</td>
+                                        <td><a href="https://www.crehana.com/cursos-gratis/" target="_blank" rel="noopener noreferrer">crehana.com <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>SENA Virtual</td>
+                                        <td>Cursos técnicos en TI, redes y desarrollo de software (con diploma).</td>
+                                        <td><a href="https://www.sena.edu.co/" target="_blank" rel="noopener noreferrer">sena.edu.co <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Academia Huawei</td>
+                                        <td>Cursos en redes, 5G, inteligencia artificial (certificación incluida).</td>
+                                        <td><a href="https://e.huawei.com/en/talent/ict-academy/#/home" target="_blank" rel="noopener noreferrer">huawei.com <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Udemy</td>
+                                        <td>Buscar cursos gratuitos (filtrar por precio $0).</td>
+                                        <td><a href="https://www.udemy.com/" target="_blank" rel="noopener noreferrer">udemy.com <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>LinkedIn Learning</td>
+                                        <td>Prueba gratis 1 mes (certificados válidos para LinkedIn).</td>
+                                        <td><a href="https://www.linkedin.com/learning/" target="_blank" rel="noopener noreferrer">linkedin.com <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Platzi</td>
+                                        <td>Algunos cursos gratis; certificado requiere suscripción.</td>
+                                        <td><a href="https://platzi.com/" target="_blank" rel="noopener noreferrer">platzi.com <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>OpenWebinars</td>
+                                        <td>Algunos webinars gratis.</td>
+                                        <td><a href="https://openwebinars.net/" target="_blank" rel="noopener noreferrer">openwebinars.net <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>FreeCodeCamp en Español</td>
+                                        <td>Proyectos prácticos (sin certificado).</td>
+                                        <td><a href="https://www.freecodecamp.org/espanol/" target="_blank" rel="noopener noreferrer">freecodecamp.org <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 2 -->
+                <section id="aprendizaje" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">02</span>
+                        <h2 class="bm-section__title"><i class="bi bi-play-btn section-icon"></i> Recursos de aprendizaje</h2>
+                    </div>
+
+                    <h3>Canales de YouTube recomendados</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Canal</th>
+                                        <th>Descripción</th>
+                                        <th>Enlace</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Instituto Web</td>
+                                        <td>Tutoriales y cursos completos sobre desarrollo web, HTML, CSS, JavaScript, frameworks y bases de datos.</td>
+                                        <td><a href="https://www.youtube.com/@institutoweb/playlists" target="_blank" rel="noopener noreferrer">Ver canal <i class="bi bi-youtube text-danger"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Píldoras de Programación</td>
+                                        <td>Contenido educativo sobre programación en diversos lenguajes (Java, Python, PHP, etc.) y desarrollo de software.</td>
+                                        <td><a href="https://www.youtube.com/@pildorasdeprogramacion" target="_blank" rel="noopener noreferrer">Ver canal <i class="bi bi-youtube text-danger"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3 class="mt-4">Retos de programación</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Plataforma</th>
+                                        <th>Descripción</th>
+                                        <th>Enlace</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Retos de Programación</td>
+                                        <td>Ejercicios prácticos de programación en diferentes niveles de dificultad, ideales para mejorar habilidades algorítmicas.</td>
+                                        <td><a href="https://retosdeprogramacion.com/ejercicios/" target="_blank" rel="noopener noreferrer">retosdeprogramacion.com <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 3 -->
+                <section id="herramientas" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">03</span>
+                        <h2 class="bm-section__title"><i class="bi bi-tools section-icon"></i> Herramientas y utilidades</h2>
+                    </div>
+
+                    <h3>Simuladores y entornos locales</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Herramienta</th>
+                                        <th>Descripción</th>
+                                        <th>Enlace</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Floci</td>
+                                        <td>Simulador local de servicios de AWS para entornos de desarrollo y pruebas.</td>
+                                        <td><a href="https://github.com/floci-io/floci" target="_blank" rel="noopener noreferrer">GitHub <i class="bi bi-github"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>LocalAI</td>
+                                        <td>Alternativa local a OpenAI, ejecutable en contenedores Docker.</td>
+                                        <td><a href="https://localai.io/installation/docker/" target="_blank" rel="noopener noreferrer">localai.io <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3 class="mt-4">APIs públicas para pruebas</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>API</th>
+                                        <th>Descripción</th>
+                                        <th>Enlace</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Public APIs</td>
+                                        <td>Directorio de APIs públicas organizadas por categorías para pruebas y desarrollo.</td>
+                                        <td><a href="https://publicapis.io/" target="_blank" rel="noopener noreferrer">publicapis.io <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fake Store API</td>
+                                        <td>API REST para pruebas de comercio electrónico con productos, usuarios, carritos y autenticación.</td>
+                                        <td><a href="https://fakestoreapi.com/" target="_blank" rel="noopener noreferrer">fakestoreapi.com <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3 class="mt-4">Diseño de bases de datos y generación de datos</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Herramienta</th>
+                                        <th>Descripción</th>
+                                        <th>Enlace</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>dbdiagram.io</td>
+                                        <td>Herramienta en línea para crear diagramas entidad-relación (ERD) usando sintaxis simple basada en texto.</td>
+                                        <td><a href="https://dbdiagram.io/d" target="_blank" rel="noopener noreferrer">dbdiagram.io <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mockaroo</td>
+                                        <td>Generación de datos aleatorios para bases de datos y simulación de APIs.</td>
+                                        <td><a href="https://www.mockaroo.com/" target="_blank" rel="noopener noreferrer">mockaroo.com <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 4 -->
+                <section id="ingles" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">04</span>
+                        <h2 class="bm-section__title"><i class="bi bi-translate section-icon"></i> Recursos para inglés técnico</h2>
+                    </div>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Plataforma</th>
+                                        <th>Descripción</th>
+                                        <th>Enlace</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Test-English</td>
+                                        <td>Ejercicios de gramática, vocabulario y comprensión lectora por niveles (A1-C2).</td>
+                                        <td><a href="https://test-english.com/" target="_blank" rel="noopener noreferrer">test-english.com <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Lingoclip</td>
+                                        <td>Aprende inglés a través de letras de canciones con ejercicios interactivos de listening y vocabulario.</td>
+                                        <td><a href="https://lingoclip.app/" target="_blank" rel="noopener noreferrer">lingoclip.app <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 5 -->
+                <section id="guias" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">05</span>
+                        <h2 class="bm-section__title"><i class="bi bi-journal-text section-icon"></i> Guías y documentación</h2>
+                    </div>
+
+                    <h3>Elaboración de objetivos</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Recurso</th>
+                                        <th>Descripción</th>
+                                        <th>Enlace</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cómo redactar objetivos</td>
+                                        <td>Guía sobre características y redacción de objetivos para proyectos.</td>
+                                        <td><a href="https://bibliotecas.duoc.cl/elaboracion-de-documentos-o-informes/como-redactar-los-objetivos-de-tu-proyecto-o-investigacion" target="_blank" rel="noopener noreferrer">Duoc UC <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3 class="mt-4">Casos de uso y UML</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Recurso</th>
+                                        <th>Descripción</th>
+                                        <th>Enlace</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Diagramas de casos de uso</td>
+                                        <td>Artículo explicativo con ejemplos de diagramas.</td>
+                                        <td><a href="https://es.venngage.com/blog/diagramas-de-casos-de-uso/" target="_blank" rel="noopener noreferrer">Venngage <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Curso de casos de uso</td>
+                                        <td>Lista de reproducción en YouTube sobre casos de uso.</td>
+                                        <td><a href="https://www.youtube.com/watch?v=fJa3cshrFWs&list=PL_sKnfG3FScO5mJLVUEIxYceuO1bv3JjP" target="_blank" rel="noopener noreferrer">YouTube <i class="bi bi-youtube text-danger"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Curso de UML</td>
+                                        <td>Lista de reproducción en YouTube sobre UML.</td>
+                                        <td><a href="https://www.youtube.com/playlist?list=PLU8oAlHdN5BmmxXT0C2HO0bLRHZFWKbhH" target="_blank" rel="noopener noreferrer">YouTube <i class="bi bi-youtube text-danger"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3 class="mt-4">Modelos de negocio, costos y seguridad</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Recurso</th>
+                                        <th>Descripción</th>
+                                        <th>Enlace</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Propuesta de valor</td>
+                                        <td>Presentación interactiva sobre cómo crear una propuesta de valor.</td>
+                                        <td><a href="https://view.genially.com/67290959eb0137db147248fc/presentation-m15pptx" target="_blank" rel="noopener noreferrer">Genially <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Modelo de negocio</td>
+                                        <td>Presentación sobre implementación de modelos de negocio.</td>
+                                        <td><a href="https://view.genially.com/67290814925076bdc1c17e23/presentation-m12pptx" target="_blank" rel="noopener noreferrer">Genially <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Identificando necesidades</td>
+                                        <td>Video sobre técnicas para identificar necesidades del cliente.</td>
+                                        <td><a href="https://youtu.be/vX3lcnBIyb8?si=V-uoyAcH6eQCWsZV" target="_blank" rel="noopener noreferrer">YouTube <i class="bi bi-youtube text-danger"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Plantilla de presupuesto</td>
+                                        <td>Guía y plantilla para propuestas de presupuesto.</td>
+                                        <td><a href="https://asana.com/es/resources/budget-proposal-template" target="_blank" rel="noopener noreferrer">Asana <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Costos de desarrollo</td>
+                                        <td>Artículos sobre estimación de costos (Neontri / OpenXcell).</td>
+                                        <td><a href="https://neontri.com/blog/software-development-costs/" target="_blank" rel="noopener noreferrer">Neontri</a> / <a href="https://www.openxcell.com/blog/software-development-costs/" target="_blank" rel="noopener noreferrer">OpenXcell</a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Matriz de riesgos</td>
+                                        <td>Video explicativo sobre cómo crear una matriz de riesgos.</td>
+                                        <td><a href="https://www.youtube.com/watch?v=zGoeh9UcABY" target="_blank" rel="noopener noreferrer">YouTube <i class="bi bi-youtube text-danger"></i></a></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Guías de seguridad</td>
+                                        <td>Recursos sobre seguridad en APIs y SQL injection.</td>
+                                        <td><a href="https://portswigger.net/" target="_blank" rel="noopener noreferrer">PortSwigger <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem;"></i></a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 6 -->
+                <section id="enlaces" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">06</span>
+                        <h2 class="bm-section__title"><i class="bi bi-link-45deg section-icon"></i> Enlaces rápidos</h2>
+                        <p class="bm-section__sub">Accesos directos agrupados por categoría.</p>
+                    </div>
+
+                    <div class="quick-links-grid">
+                        <!-- Cursos -->
+                        <div class="quick-link-card">
+                            <div class="quick-link-header"><i class="bi bi-mortarboard text-accent"></i> Plataformas de cursos</div>
+                            <ul class="quick-link-list">
+                                <li><a href="https://www.coursera.org/" target="_blank" rel="noopener noreferrer">Coursera</a></li>
+                                <li><a href="https://www.edx.org/" target="_blank" rel="noopener noreferrer">edX</a></li>
+                                <li><a href="https://www.netacad.com/es" target="_blank" rel="noopener noreferrer">NetAcad</a></li>
+                                <li><a href="https://learndigital.withgoogle.com/activate/" target="_blank" rel="noopener noreferrer">Google Actívate</a></li>
+                                <li><a href="https://skillsbuild.org/" target="_blank" rel="noopener noreferrer">IBM SkillsBuild</a></li>
+                                <li><a href="https://www.argentina.gob.ar/economia/conocimiento/argentina-programa" target="_blank" rel="noopener noreferrer">Argentina Programa</a></li>
+                                <li><a href="https://capacitateparaelempleo.org/" target="_blank" rel="noopener noreferrer">Fundación Carlos Slim</a></li>
+                                <li><a href="https://www.crehana.com/cursos-gratis/" target="_blank" rel="noopener noreferrer">Crehana</a></li>
+                                <li><a href="https://sena.edu.co/" target="_blank" rel="noopener noreferrer">SENA Virtual</a></li>
+                                <li><a href="https://e.huawei.com/en/talent/ict-academy/#/home" target="_blank" rel="noopener noreferrer">Academia Huawei</a></li>
+                                <li><a href="https://www.udemy.com/" target="_blank" rel="noopener noreferrer">Udemy</a></li>
+                                <li><a href="https://www.linkedin.com/learning/" target="_blank" rel="noopener noreferrer">LinkedIn Learning</a></li>
+                                <li><a href="https://platzi.com/" target="_blank" rel="noopener noreferrer">Platzi</a></li>
+                                <li><a href="https://openwebinars.net/" target="_blank" rel="noopener noreferrer">OpenWebinars</a></li>
+                                <li><a href="https://www.freecodecamp.org/espanol/" target="_blank" rel="noopener noreferrer">FreeCodeCamp</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- YouTube y Retos -->
+                        <div class="quick-link-card">
+                            <div class="quick-link-header"><i class="bi bi-play-circle text-danger"></i> Canales y Retos</div>
+                            <ul class="quick-link-list">
+                                <li><a href="https://www.youtube.com/@institutoweb/playlists" target="_blank" rel="noopener noreferrer">Instituto Web</a></li>
+                                <li><a href="https://www.youtube.com/@pildorasdeprogramacion" target="_blank" rel="noopener noreferrer">Píldoras de Programación</a></li>
+                                <li><a href="https://www.youtube.com/@LiskovProject" target="_blank" rel="noopener noreferrer">Liskov Project</a></li>
+                                <li><a href="https://retosdeprogramacion.com/ejercicios/" target="_blank" rel="noopener noreferrer">Retos de Programación</a></li>
+                                <li><a href="https://phet.colorado.edu/es/simulations/browse" target="_blank" rel="noopener noreferrer">PhET Simulaciones</a></li>
+                                <li><a href="https://www.walter-fendt.de/html5/phes/index.html" target="_blank" rel="noopener noreferrer">Walter Fendt</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Herramientas y APIs -->
+                        <div class="quick-link-card">
+                            <div class="quick-link-header"><i class="bi bi-tools text-success"></i> Herramientas y APIs</div>
+                            <ul class="quick-link-list">
+                                <li><a href="https://github.com/floci-io/floci" target="_blank" rel="noopener noreferrer">Floci (AWS)</a></li>
+                                <li><a href="https://localai.io/installation/docker/" target="_blank" rel="noopener noreferrer">LocalAI (Docker)</a></li>
+                                <li><a href="https://dbdiagram.io/d" target="_blank" rel="noopener noreferrer">dbdiagram.io</a></li>
+                                <li><a href="https://www.mockaroo.com/" target="_blank" rel="noopener noreferrer">Mockaroo</a></li>
+                                <li><a href="https://publicapis.io/" target="_blank" rel="noopener noreferrer">Public APIs</a></li>
+                                <li><a href="https://fakestoreapi.com/" target="_blank" rel="noopener noreferrer">Fake Store API</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Inglés y Guías -->
+                        <div class="quick-link-card">
+                            <div class="quick-link-header"><i class="bi bi-book text-warning"></i> Inglés y Guías</div>
+                            <ul class="quick-link-list">
+                                <li><a href="https://test-english.com/" target="_blank" rel="noopener noreferrer">Test-English</a></li>
+                                <li><a href="https://lingoclip.app/" target="_blank" rel="noopener noreferrer">Lingoclip</a></li>
+                                <li><a href="https://bibliotecas.duoc.cl/elaboracion-de-documentos-o-informes/como-redactar-los-objetivos-de-tu-proyecto-o-investigacion" target="_blank" rel="noopener noreferrer">Objetivos (Duoc)</a></li>
+                                <li><a href="https://es.venngage.com/blog/diagramas-de-casos-de-uso/" target="_blank" rel="noopener noreferrer">Casos de Uso</a></li>
+                                <li><a href="https://view.genially.com/67290959eb0137db147248fc/presentation-m15pptx" target="_blank" rel="noopener noreferrer">Propuesta de Valor</a></li>
+                                <li><a href="https://view.genially.com/67290814925076bdc1c17e23/presentation-m12pptx" target="_blank" rel="noopener noreferrer">Modelo de Negocio</a></li>
+                                <li><a href="https://youtu.be/vX3lcnBIyb8?si=V-uoyAcH6eQCWsZV" target="_blank" rel="noopener noreferrer">Necesidades del Cliente</a></li>
+                                <li><a href="https://asana.com/es/resources/budget-proposal-template" target="_blank" rel="noopener noreferrer">Presupuesto</a></li>
+                                <li><a href="https://www.openxcell.com/blog/software-development-costs/" target="_blank" rel="noopener noreferrer">Costos</a></li>
+                                <li><a href="https://www.youtube.com/watch?v=zGoeh9UcABY" target="_blank" rel="noopener noreferrer">Matriz de Riesgos</a></li>
+                                <li><a href="https://portswigger.net/" target="_blank" rel="noopener noreferrer">PortSwigger</a></li>
+                                <li><a href="https://www.eloquentjavascript.es/" target="_blank" rel="noopener noreferrer">Eloquent JS</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Botón volver arriba -->
+    <button class="bm-top" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../Assets/templates.js"></script>
+
+</body>
+
+</html>
