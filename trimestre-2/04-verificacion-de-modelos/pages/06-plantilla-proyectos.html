@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plantilla para Proyectos de Software · Trimestre 2 · ADSO</title>
+    <meta name="description" content="Plantilla general para la elaboración y documentación de proyectos de software, desde la introducción hasta la implantación.">
+
+    <!-- Anti-FOUC -->
+    <script>try { var t = localStorage.getItem('adso-theme'); if (t && t !== 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+
+    <!-- Fuentes y librerías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto (Ajustados a la profundidad de 3 carpetas) -->
+    <link rel="stylesheet" href="../../../Assets/style.css">
+    <link rel="stylesheet" href="../../../Assets/templates.css">
+
+    <!-- Estilos específicos para esta página -->
+    <style>
+        /* Animación de hover para las filas de las tablas */
+        .bm-table tbody tr {
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        
+        .bm-table tbody tr:hover {
+            background-color: rgba(var(--color-accent-rgb), 0.08) !important;
+            transform: translateX(4px);
+        }
+
+        /* Estilo para los placeholders de la plantilla */
+        .template-note {
+            background: rgba(var(--color-accent-2-rgb), 0.05);
+            border: 1px dashed rgba(var(--color-accent-2-rgb), 0.4);
+            border-left: 4px solid var(--color-accent-2);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            margin: 1.5rem 0;
+            font-style: italic;
+            color: var(--color-text-secondary);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .template-note i {
+            color: var(--color-accent-2);
+            font-size: 1.25rem;
+            margin-top: 0.1rem;
+        }
+
+        .template-note p {
+            margin: 0;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de progreso -->
+    <div class="bm-progress" aria-hidden="true">
+        <div class="bm-progress-bar"></div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0">
+                <a href="../../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt="" class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../../../sitemap.html">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO EDITORIAL -->
+        <section class="bm-hero">
+            <div class="bm-hero__bg">
+                <div class="bm-hero__grid"></div>
+                <div class="bm-hero__glow"></div>
+            </div>
+            <div class="bm-hero__inner">
+                <div class="bm-hero__eyebrow">
+                    <span class="bm-dot"></span> Trimestre 2 · Recursos
+                </div>
+                <h1 class="bm-hero__title">
+                    Plantilla para <br>
+                    <span class="gradient-text">Proyectos de Software</span>
+                </h1>
+                <p class="bm-hero__lead">
+                    Documento guía para la elaboración de proyectos de software. Sirve como plantilla para documentar de manera completa y organizada todas las fases de un proyecto, desde la introducción hasta la implantación y conclusiones.
+                </p>
+            </div>
+        </section>
+
+        <!-- LAYOUT PRINCIPAL -->
+        <div class="bm-layout">
+            
+            <!-- TABLA DE CONTENIDO (STICKY) -->
+            <aside class="bm-toc" id="bm-toc">
+                <div class="bm-toc__inner">
+                    <div class="bm-toc__header">
+                        <span class="bm-toc__label">En esta página</span>
+                        <button class="bm-toc__toggle" aria-label="Abrir índice" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <nav class="bm-toc__nav">
+                        <ul class="bm-toc__list">
+                            <li><a href="#resumen" class="bm-toc__link"><span class="bm-toc__num">00</span> Resumen y Abstract</a></li>
+                            <li><a href="#introduccion" class="bm-toc__link"><span class="bm-toc__num">01</span> Introducción</a></li>
+                            <li><a href="#planteamiento" class="bm-toc__link"><span class="bm-toc__num">02</span> Planteamiento del problema</a></li>
+                            <li><a href="#objetivos" class="bm-toc__link"><span class="bm-toc__num">03</span> Objetivos</a></li>
+                            <li><a href="#matriz-riesgo" class="bm-toc__link"><span class="bm-toc__num">04</span> Matriz de riesgo</a></li>
+                            <li><a href="#elicitacion" class="bm-toc__link"><span class="bm-toc__num">05</span> Elicitación de requisitos</a></li>
+                            <li><a href="#especificacion" class="bm-toc__link"><span class="bm-toc__num">06</span> Especificación de requerimientos</a></li>
+                            <li><a href="#analisis" class="bm-toc__link"><span class="bm-toc__num">07</span> Análisis de la especificación</a></li>
+                            <li><a href="#diseno" class="bm-toc__link"><span class="bm-toc__num">08</span> Diseño de la solución</a></li>
+                            <li><a href="#construccion" class="bm-toc__link"><span class="bm-toc__num">09</span> Construcción (Base de datos)</a></li>
+                            <li><a href="#codificacion" class="bm-toc__link"><span class="bm-toc__num">10</span> Codificación</a></li>
+                            <li><a href="#pruebas" class="bm-toc__link"><span class="bm-toc__num">11</span> Pruebas del software</a></li>
+                            <li><a href="#despliegue" class="bm-toc__link"><span class="bm-toc__num">12</span> Plan de despliegue</a></li>
+                            <li><a href="#implantacion" class="bm-toc__link"><span class="bm-toc__num">13</span> Implantación</a></li>
+                            <li><a href="#buenas-practicas" class="bm-toc__link"><span class="bm-toc__num">14</span> Buenas prácticas</a></li>
+                            <li><a href="#conclusiones" class="bm-toc__link"><span class="bm-toc__num">15</span> Conclusiones</a></li>
+                            <li><a href="#glosario" class="bm-toc__link"><span class="bm-toc__num">16</span> Glosario</a></li>
+                            <li><a href="#anexos" class="bm-toc__link"><span class="bm-toc__num">17</span> Anexos y Bibliografía</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <article class="bm-content">
+                
+                <!-- RESUMEN Y ABSTRACT -->
+                <section id="resumen" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <h2 class="bm-section__title">Resumen</h2>
+                    </div>
+                    <p>El resumen debe presentar de manera concisa el contexto, el problema, los objetivos, la metodología empleada y los resultados esperados del proyecto. Debe ser redactado en tiempo pasado y no exceder las 200 palabras.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con el resumen del proyecto]</p>
+                    </div>
+
+                    <h3 class="mt-4">Palabras clave</h3>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Listar palabras clave separadas por comas que representen los conceptos principales del proyecto]</p>
+                    </div>
+
+                    <h3 class="mt-4">Abstract</h3>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Traducción del resumen al inglés]</p>
+                    </div>
+
+                    <h3 class="mt-4">Keywords</h3>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Traducción de las palabras clave al inglés]</p>
+                    </div>
+                </section>
+
+                <!-- 1. INTRODUCCIÓN -->
+                <section id="introduccion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">01</span>
+                        <h2 class="bm-section__title">Introducción</h2>
+                    </div>
+                    <p>La introducción presenta el contexto general del proyecto, la problemática que se aborda, los objetivos principales, la justificación y la estructura del documento. Debe captar el interés del lector y ofrecer una visión panorámica de lo que se desarrollará.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Redactar introducción según el proyecto]</p>
+                    </div>
+                </section>
+
+                <!-- 2. PLANTEAMIENTO DEL PROBLEMA -->
+                <section id="planteamiento" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">02</span>
+                        <h2 class="bm-section__title">Planteamiento del problema</h2>
+                    </div>
+                    
+                    <h3>2.1. Descripción del problema</h3>
+                    <p>Esta sección describe detalladamente la situación actual que motiva el proyecto. Se deben identificar las deficiencias, limitaciones y consecuencias de la situación problemática.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con la descripción del problema: contexto, situación actual, deficiencias, causas y consecuencias]</p>
+                    </div>
+
+                    <h3>2.2. Justificación del proyecto</h3>
+                    <p>Expone las razones por las cuales el proyecto es necesario y beneficioso. Se deben resaltar los impactos positivos en términos de eficiencia, productividad, reducción de costos, mejora de la calidad, etc.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con la justificación del proyecto]</p>
+                    </div>
+                </section>
+
+                <!-- 3. OBJETIVOS -->
+                <section id="objetivos" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">03</span>
+                        <h2 class="bm-section__title">Objetivos</h2>
+                    </div>
+                    
+                    <h3>3.1. Objetivo general</h3>
+                    <p>Describe el propósito principal del proyecto. Debe ser claro, medible y alcanzable. Responde a la pregunta: ¿qué se va a lograr con este proyecto?</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con el objetivo general]</p>
+                    </div>
+
+                    <h3>3.2. Objetivos específicos</h3>
+                    <p>Lista de metas concretas que contribuyen al logro del objetivo general. Cada objetivo específico debe ser una acción verificable y estar asociado a una fase del proyecto.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con al menos 3-6 objetivos específicos]</p>
+                    </div>
+                    <ol class="bm-list bm-list--ordered">
+                        <li>[Objetivo específico 1]</li>
+                        <li>[Objetivo específico 2]</li>
+                        <li>[Objetivo específico 3]</li>
+                    </ol>
+
+                    <h3>3.3. Alcance del proyecto</h3>
+                    <p>Define los límites del proyecto: qué se va a incluir y qué no. Describe las funcionalidades, módulos, usuarios y plataformas que cubre la solución. También se deben mencionar las funcionalidades que quedarán fuera de esta versión.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con el alcance: funcionalidades incluidas, usuarios, plataformas, exclusiones]</p>
+                    </div>
+                </section>
+
+                <!-- 4. MATRIZ DE RIESGO -->
+                <section id="matriz-riesgo" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">04</span>
+                        <h2 class="bm-section__title">Matriz de riesgo</h2>
+                    </div>
+                    <p>La matriz de riesgo permite identificar, evaluar y priorizar los riesgos que pueden afectar el proyecto.</p>
+                    
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Riesgo</th>
+                                        <th>Probabilidad</th>
+                                        <th>Impacto</th>
+                                        <th>Nivel</th>
+                                        <th>Estrategia de mitigación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>[Descripción del riesgo]</td>
+                                        <td>Alta/Media/Baja</td>
+                                        <td>Alto/Medio/Bajo</td>
+                                        <td>[Resultante]</td>
+                                        <td>[Acciones para reducir el riesgo]</td>
+                                    </tr>
+                                    <tr>
+                                        <td>...</td>
+                                        <td>...</td>
+                                        <td>...</td>
+                                        <td>...</td>
+                                        <td>...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con los riesgos identificados y sus respectivas estrategias]</p>
+                    </div>
+                </section>
+
+                <!-- 5. ELICITACIÓN DE REQUISITOS -->
+                <section id="elicitacion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">05</span>
+                        <h2 class="bm-section__title">Elicitación de requisitos</h2>
+                    </div>
+                    
+                    <h3>5.1. Identificación de procesos</h3>
+                    <p>Describe los procesos que se llevan a cabo en el contexto del problema y que serán soportados por el software. Se deben identificar las actividades, actores y flujos de trabajo.</p>
+
+                    <h3>5.2. Recolección de la información</h3>
+                    <p>Describe cómo se recopiló la información de las fuentes involucradas para entender las necesidades del cliente.</p>
+
+                    <h3>5.3. Técnica de recolección de la información</h3>
+                    <p>Explica y justifica las técnicas utilizadas (entrevistas, encuestas, observación, talleres, etc.).</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Técnica</th>
+                                        <th>Descripción</th>
+                                        <th>Ventajas</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Entrevista</td>
+                                        <td>Método cualitativo para profundizar en opiniones y experiencias.</td>
+                                        <td>Profundidad, flexibilidad, observación no verbal.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Encuesta</td>
+                                        <td>Método cuantitativo para recopilar datos de una gran cantidad de personas.</td>
+                                        <td>Escalabilidad, estandarización, anonimato.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Observación</td>
+                                        <td>Recopilación de datos en el entorno natural sin influencia de preguntas.</td>
+                                        <td>Datos en tiempo real, contexto natural, menos sesgo.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Taller</td>
+                                        <td>Sesión grupal para generar ideas y consensuar requisitos.</td>
+                                        <td>Colaboración, generación de ideas, validación conjunta.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>5.4. Diseño de los formatos de recolección</h3>
+                    <h3>5.5. Aplicación de la técnica de recolección</h3>
+                    <h3>5.6. Análisis de la información recolectada</h3>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con los formatos, aplicación y análisis de la información recolectada]</p>
+                    </div>
+                </section>
+
+                <!-- 6. ESPECIFICACIÓN DE REQUERIMIENTOS -->
+                <section id="especificacion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">06</span>
+                        <h2 class="bm-section__title">Especificación de requerimientos</h2>
+                    </div>
+                    
+                    <h3>6.1. Requerimientos funcionales</h3>
+                    <p>Lista de funcionalidades específicas que el sistema debe ofrecer. Se numeran y se describen claramente.</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RF-001</td>
+                                        <td>[Nombre]</td>
+                                        <td>[Descripción]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>6.2. Requerimientos no funcionales</h3>
+                    <p>Lista de atributos de calidad y restricciones que debe cumplir el sistema (rendimiento, seguridad, usabilidad, disponibilidad, etc.).</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RNF-001</td>
+                                        <td>[Nombre]</td>
+                                        <td>[Descripción]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>6.3. Requerimientos normativos</h3>
+                    <p>Requerimientos derivados de leyes, regulaciones o estándares que el sistema debe cumplir.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con los requerimientos normativos]</p>
+                    </div>
+
+                    <h3>6.4. Reglas del negocio</h3>
+                    <p>Reglas que reflejan las políticas y restricciones del negocio, y que el sistema debe implementar.</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Regla</th>
+                                        <th>Propósito</th>
+                                        <th>Resultado esperado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RN-001</td>
+                                        <td>[Regla]</td>
+                                        <td>[Propósito]</td>
+                                        <td>[Resultado esperado]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>6.5. Propuesta técnica</h3>
+                    <h4>6.5.1. Cronograma</h4>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con el cronograma de actividades]</p>
+                    </div>
+
+                    <h4>6.5.2. Costos estimados</h4>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con los costos estimados del proyecto]</p>
+                    </div>
+
+                    <h4>6.5.3. Requisitos de hardware</h4>
+                    <h4>6.5.4. Requisitos de software</h4>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con los requisitos técnicos de hardware y software]</p>
+                    </div>
+                </section>
+
+                <!-- 7. ANÁLISIS DE LA ESPECIFICACIÓN -->
+                <section id="analisis" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">07</span>
+                        <h2 class="bm-section__title">Análisis de la especificación de requisitos</h2>
+                    </div>
+                    <p>Esta sección incluye los artefactos de análisis: prototipos, historias de usuario, casos de uso, diagramas de actividades, secuencias y el modelo de dominio.</p>
+                    <ul class="bm-list">
+                        <li>7.1. Alternativas de solución (prototipos, mockups)</li>
+                        <li>7.2. Historias de usuario</li>
+                        <li>7.3. Diagrama de casos de uso y extensibilidad</li>
+                        <li>7.4. Diagramas de actividades</li>
+                        <li>7.5. Diagrama de secuencias</li>
+                        <li>7.6. Modelo de dominio (diagrama de clases)</li>
+                    </ul>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Insertar aquí los diagramas y descripciones correspondientes]</p>
+                    </div>
+                </section>
+
+                <!-- 8. DISEÑO DE LA SOLUCIÓN -->
+                <section id="diseno" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">08</span>
+                        <h2 class="bm-section__title">Diseño de la solución del software</h2>
+                    </div>
+                    <p>Describe la metodología aplicada, arquitectura, patrones de diseño, diagrama de despliegue, interfaces de usuario, mapa de navegación y políticas de seguridad.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con los artefactos de diseño]</p>
+                    </div>
+                </section>
+
+                <!-- 9. CONSTRUCCIÓN -->
+                <section id="construccion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">09</span>
+                        <h2 class="bm-section__title">Construcción del software (Base de datos)</h2>
+                    </div>
+                    <p>Incluye el Modelo Entidad-Relación (MER), Modelo de Datos (ER), Modelo Relacional (MR), Objetos de la base de datos, Diccionario de Datos y Esquemas de seguridad.</p>
+                    
+                    <h4>9.1.5. Diccionario de datos</h4>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tabla</th>
+                                        <th>Campo</th>
+                                        <th>Tipo</th>
+                                        <th>Tamaño</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>[Tabla]</td>
+                                        <td>[Campo]</td>
+                                        <td>[Tipo]</td>
+                                        <td>[Tamaño]</td>
+                                        <td>[Descripción]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con los diagramas y el diccionario de datos]</p>
+                    </div>
+                </section>
+
+                <!-- 10. CODIFICACIÓN -->
+                <section id="codificacion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">10</span>
+                        <h2 class="bm-section__title">Codificación del software</h2>
+                    </div>
+                    <p>Describe la implementación del front-end, estándares de codificación, código fuente, servicios web y control de versiones.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con la descripción de la codificación]</p>
+                    </div>
+                </section>
+
+                <!-- 11. PRUEBAS -->
+                <section id="pruebas" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">11</span>
+                        <h2 class="bm-section__title">Pruebas del software</h2>
+                    </div>
+                    <p>Incluye la planeación, ejecución y corrección de pruebas unitarias y de sistema.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con los informes de pruebas y correcciones]</p>
+                    </div>
+                </section>
+
+                <!-- 12. PLAN DE DESPLIEGUE -->
+                <section id="despliegue" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">12</span>
+                        <h2 class="bm-section__title">Plan de despliegue</h2>
+                    </div>
+                    <p>Describe el plan para desplegar el sistema en el entorno de producción, incluyendo hosting, dominio, subdominio, costos, herramientas, plataforma y seguridad.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con el plan de despliegue]</p>
+                    </div>
+                </section>
+
+                <!-- 13. IMPLANTACIÓN -->
+                <section id="implantacion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">13</span>
+                        <h2 class="bm-section__title">Implantación del software</h2>
+                    </div>
+                    <p>Describe el plan de implantación, capacitación, manual de usuario, copias de seguridad y garantías.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con el plan de implantación]</p>
+                    </div>
+                </section>
+
+                <!-- 14. BUENAS PRÁCTICAS -->
+                <section id="buenas-practicas" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">14</span>
+                        <h2 class="bm-section__title">Adopción de buenas prácticas</h2>
+                    </div>
+                    <p>Describe las buenas prácticas adoptadas en el proceso de desarrollo (documentación, revisiones de código, pruebas continuas, etc.).</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con las buenas prácticas]</p>
+                    </div>
+                </section>
+
+                <!-- 15. CONCLUSIONES -->
+                <section id="conclusiones" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">15</span>
+                        <h2 class="bm-section__title">Conclusiones</h2>
+                    </div>
+                    <p>Presenta las conclusiones del proyecto, destacando los logros, las lecciones aprendidas y las recomendaciones para trabajos futuros.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Completar con las conclusiones]</p>
+                    </div>
+                </section>
+
+                <!-- 16. GLOSARIO -->
+                <section id="glosario" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">16</span>
+                        <h2 class="bm-section__title">Glosario</h2>
+                    </div>
+                    <p>Lista de términos técnicos utilizados en el documento con sus definiciones.</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Término</th>
+                                        <th>Definición</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>[Término 1]</td>
+                                        <td>[Definición]</td>
+                                    </tr>
+                                    <tr>
+                                        <td>[Término 2]</td>
+                                        <td>[Definición]</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 17. ANEXOS Y BIBLIOGRAFÍA -->
+                <section id="anexos" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">17</span>
+                        <h2 class="bm-section__title">Anexos</h2>
+                    </div>
+                    <p>Incluye información complementaria como formatos de encuesta, entrevistas, diagramas ampliados, etc.</p>
+                    <div class="template-note">
+                        <i class="bi bi-pencil-square"></i>
+                        <p>[Listar los anexos]</p>
+                    </div>
+
+                    <h3 class="mt-5">Bibliografía y cibergrafía</h3>
+                    <p>Lista de referencias bibliográficas y fuentes en línea consultadas para la elaboración del proyecto, en formato APA o según el estándar requerido.</p>
+                    <ul class="bm-list">
+                        <li>[Referencia 1]</li>
+                        <li>[Referencia 2]</li>
+                    </ul>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Botón volver arriba -->
+    <button class="bm-top" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../Assets/templates.js"></script>
+
+</body>
+
+</html>
