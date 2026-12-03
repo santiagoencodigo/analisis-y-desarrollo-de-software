@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Guía de Estructura de Investigación · Trimestre 3 · ADSO</title>
+    <meta name="description" content="Estructura estándar de un informe de investigación aplicado al desarrollo de software: objetivos, planteamiento, metodología y resultados.">
+
+    <!-- Anti-FOUC -->
+    <script>try { var t = localStorage.getItem('adso-theme'); if (t && t !== 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+
+    <!-- Fuentes y librerías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto (Ajustados a la profundidad de 3 carpetas) -->
+    <link rel="stylesheet" href="../../../Assets/style.css">
+    <link rel="stylesheet" href="../../../Assets/templates.css">
+
+    <!-- Estilos específicos para esta página -->
+    <style>
+        /* Animación de hover para las listas de contenido */
+        .bm-list li {
+            transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+        }
+        
+        .bm-list li:hover {
+            transform: translateX(5px);
+            border-color: rgba(var(--color-accent-rgb), 0.4);
+            background-color: rgba(var(--color-accent-rgb), 0.05);
+        }
+
+        /* Iconos en los títulos de sección */
+        .section-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-right: 0.75rem;
+            vertical-align: text-bottom;
+        }
+
+        /* Etiquetas para Propósito y Contenido */
+        .guide-label {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+
+        .label-purpose {
+            background: rgba(var(--color-accent-rgb), 0.1);
+            color: var(--color-accent);
+            border: 1px solid rgba(var(--color-accent-rgb), 0.3);
+        }
+
+        .label-content {
+            background: rgba(var(--color-accent-2-rgb), 0.1);
+            color: var(--color-accent-2);
+            border: 1px solid rgba(var(--color-accent-2-rgb), 0.3);
+        }
+
+        /* Tarjeta contenedora para subsecciones */
+        .sub-section-card {
+            background: rgba(var(--color-bg-secondary-rgb), 0.5);
+            border-left: 3px solid var(--color-border);
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .sub-section-card:hover {
+            border-left-color: var(--color-accent);
+        }
+
+        .sub-section-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+            color: var(--color-text-primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de progreso -->
+    <div class="bm-progress" aria-hidden="true">
+        <div class="bm-progress-bar"></div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0">
+                <a href="../../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt="" class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../../../sitemap.html">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO EDITORIAL -->
+        <section class="bm-hero">
+            <div class="bm-hero__bg">
+                <div class="bm-hero__grid"></div>
+                <div class="bm-hero__glow"></div>
+            </div>
+            <div class="bm-hero__inner">
+                <div class="bm-hero__eyebrow">
+                    <span class="bm-dot"></span> Trimestre 3 · Investigación
+                </div>
+                <h1 class="bm-hero__title">
+                    Guía de estructura para <br>
+                    <span class="gradient-text">Informes de Investigación</span>
+                </h1>
+                <p class="bm-hero__lead">
+                    Estructura estándar de un informe de investigación aplicado al desarrollo de software. Cada sección describe qué debe contener y por qué es relevante para la viabilidad y el éxito del proyecto.
+                </p>
+            </div>
+        </section>
+
+        <!-- LAYOUT PRINCIPAL -->
+        <div class="bm-layout">
+            
+            <!-- TABLA DE CONTENIDO (STICKY) -->
+            <aside class="bm-toc" id="bm-toc">
+                <div class="bm-toc__inner">
+                    <div class="bm-toc__header">
+                        <span class="bm-toc__label">En esta página</span>
+                        <button class="bm-toc__toggle" aria-label="Abrir índice" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <nav class="bm-toc__nav">
+                        <ul class="bm-toc__list">
+                            <li><a href="#introduccion" class="bm-toc__link"><span class="bm-toc__num">01</span> Introducción</a></li>
+                            <li><a href="#planteamiento" class="bm-toc__link"><span class="bm-toc__num">02</span> Planteamiento del problema</a></li>
+                            <li><a href="#objetivos" class="bm-toc__link"><span class="bm-toc__num">03</span> Objetivos</a></li>
+                            <li><a href="#justificacion" class="bm-toc__link"><span class="bm-toc__num">04</span> Justificación</a></li>
+                            <li><a href="#alcance" class="bm-toc__link"><span class="bm-toc__num">05</span> Alcance y delimitación</a></li>
+                            <li><a href="#marco-referencia" class="bm-toc__link"><span class="bm-toc__num">06</span> Marco de referencia</a></li>
+                            <li><a href="#metodologia" class="bm-toc__link"><span class="bm-toc__num">07</span> Metodología</a></li>
+                            <li><a href="#resultados" class="bm-toc__link"><span class="bm-toc__num">08</span> Resultados</a></li>
+                            <li><a href="#conclusiones" class="bm-toc__link"><span class="bm-toc__num">09</span> Conclusiones</a></li>
+                            <li><a href="#referencias" class="bm-toc__link"><span class="bm-toc__num">10</span> Referencias y anexos</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <article class="bm-content">
+                
+                <!-- SECCIÓN 1 -->
+                <section id="introduccion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">01</span>
+                        <h2 class="bm-section__title"><i class="bi bi-door-open section-icon"></i> Introducción</h2>
+                    </div>
+
+                    <span class="guide-label label-purpose"><i class="bi bi-bullseye me-1"></i> Propósito</span>
+                    <p>Situar al lector en el contexto del proyecto, presentar el problema general que motiva la investigación y anunciar los objetivos y la estructura del documento.</p>
+
+                    <span class="guide-label label-content"><i class="bi bi-list-task me-1"></i> Contenido mínimo</span>
+                    <ul class="bm-list">
+                        <li>Contexto general del sector o área de aplicación.</li>
+                        <li>Descripción breve del problema que se aborda.</li>
+                        <li>Propósito de la investigación (qué se busca lograr).</li>
+                        <li>Metodología resumida que se empleará.</li>
+                        <li>Estructura del documento (qué secciones lo componen).</li>
+                    </ul>
+                </section>
+
+                <!-- SECCIÓN 2 -->
+                <section id="planteamiento" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">02</span>
+                        <h2 class="bm-section__title"><i class="bi bi-exclamation-triangle section-icon"></i> Planteamiento del problema</h2>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>2.1 Descripción del problema</h3>
+                        <span class="guide-label label-purpose">Propósito</span>
+                        <p>Describir la situación actual que motiva el proyecto, identificando las deficiencias, limitaciones y consecuencias.</p>
+                        <span class="guide-label label-content">Contenido</span>
+                        <ul class="bm-list">
+                            <li>Contexto del problema (dónde ocurre, a quiénes afecta).</li>
+                            <li>Descripción detallada de la situación problemática.</li>
+                            <li>Evidencias o datos que respalden la existencia del problema.</li>
+                            <li>Consecuencias de no resolverlo.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>2.2 Formulación del problema</h3>
+                        <span class="guide-label label-purpose">Propósito</span>
+                        <p>Plantear una pregunta concreta y precisa que guíe la investigación.</p>
+                        <span class="guide-label label-content">Contenido</span>
+                        <ul class="bm-list">
+                            <li>Una pregunta clara, específica y acotada.</li>
+                            <li>Relación directa con la descripción del problema.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>2.3 Subpreguntas</h3>
+                        <span class="guide-label label-purpose">Propósito</span>
+                        <p>Desglosar la pregunta principal en preguntas más específicas que orienten cada fase de la investigación.</p>
+                        <span class="guide-label label-content">Contenido</span>
+                        <ul class="bm-list">
+                            <li>Preguntas secundarias que aborden aspectos particulares del problema (percepción de usuarios, dificultades técnicas, viabilidad, etc.).</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 3 -->
+                <section id="objetivos" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">03</span>
+                        <h2 class="bm-section__title"><i class="bi bi-flag section-icon"></i> Objetivos</h2>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>3.1 Objetivo general</h3>
+                        <span class="guide-label label-purpose">Propósito</span>
+                        <p>Definir el fin último de la investigación en términos claros y medibles.</p>
+                        <span class="guide-label label-content">Contenido</span>
+                        <ul class="bm-list">
+                            <li>Un verbo en infinitivo (diseñar, desarrollar, analizar, proponer, etc.).</li>
+                            <li>El objeto de estudio (ej. una aplicación móvil, un sistema de registro).</li>
+                            <li>El contexto o población objetivo.</li>
+                        </ul>
+                        <div class="bm-callout mt-3">
+                            <em>"¿Qué se quiere lograr con esta investigación?"</em>
+                        </div>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>3.2 Objetivos específicos</h3>
+                        <span class="guide-label label-purpose">Propósito</span>
+                        <p>Descomponer el objetivo general en metas concretas y verificables.</p>
+                        <span class="guide-label label-content">Contenido</span>
+                        <ul class="bm-list">
+                            <li>Lista de objetivos específicos (máximo 5–6).</li>
+                            <li>Cada uno debe ser una acción concreta que contribuya al objetivo general.</li>
+                            <li>Deben estar alineados con las fases de la investigación (diagnóstico, diseño, validación, etc.).</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 4 -->
+                <section id="justificacion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">04</span>
+                        <h2 class="bm-section__title"><i class="bi bi-check2-square section-icon"></i> Justificación</h2>
+                    </div>
+
+                    <span class="guide-label label-purpose">Propósito</span>
+                    <p>Explicar por qué el proyecto es necesario y qué beneficios aporta.</p>
+
+                    <span class="guide-label label-content">Contenido</span>
+                    <ul class="bm-list">
+                        <li>Razones de peso (eficiencia, reducción de costos, mejora de experiencia, sostenibilidad).</li>
+                        <li>Beneficios cuantitativos y cualitativos.</li>
+                        <li>Sustento con fuentes o investigaciones previas.</li>
+                    </ul>
+
+                    <div class="bm-callout bm-callout--amber">
+                        La justificación debe convencer a los stakeholders de que el proyecto vale la pena. No basta con decir "es importante"; hay que demostrarlo con argumentos técnicos y de negocio.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 5 -->
+                <section id="alcance" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">05</span>
+                        <h2 class="bm-section__title"><i class="bi bi-bounding-box section-icon"></i> Alcance y delimitación</h2>
+                    </div>
+
+                    <span class="guide-label label-purpose">Propósito</span>
+                    <p>Definir los límites del proyecto: qué se va a hacer y qué no.</p>
+
+                    <span class="guide-label label-content">Contenido</span>
+                    <ul class="bm-list">
+                        <li>Funcionalidades incluidas y excluidas.</li>
+                        <li>Usuarios y plataformas cubiertas.</li>
+                        <li>Ubicación geográfica o institucional (si aplica).</li>
+                        <li>Fases del proyecto que se abordan (investigación, diseño, desarrollo, pruebas, etc.).</li>
+                    </ul>
+
+                    <div class="bm-callout bm-callout--amber">
+                        Delimitar es tan importante como describir. Un alcance mal definido lleva a un proyecto interminable o a resultados insatisfactorios.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 6 -->
+                <section id="marco-referencia" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">06</span>
+                        <h2 class="bm-section__title"><i class="bi bi-book section-icon"></i> Marco de referencia</h2>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>6.1 Antecedentes</h3>
+                        <span class="guide-label label-purpose">Propósito</span>
+                        <p>Identificar investigaciones o proyectos previos relacionados con el problema o soluciones similares.</p>
+                        <span class="guide-label label-content">Contenido</span>
+                        <ul class="bm-list">
+                            <li>Estudios, tesis o proyectos que hayan abordado problemas similares.</li>
+                            <li>Soluciones tecnológicas existentes en el mercado.</li>
+                            <li>Lecciones aprendidas de experiencias previas.</li>
+                        </ul>
+                        <div class="bm-callout mt-3">
+                            Los antecedentes demuestran que el problema no es nuevo y que hay soluciones que pueden servir de referencia. También ayudan a evitar "reinventar la rueda".
+                        </div>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>6.2 Marco teórico conceptual</h3>
+                        <span class="guide-label label-purpose">Propósito</span>
+                        <p>Definir y explicar los conceptos clave que sustentan la investigación.</p>
+                        <span class="guide-label label-content">Contenido</span>
+                        <ul class="bm-list">
+                            <li>Definiciones de términos técnicos y conceptuales.</li>
+                            <li>Teorías o modelos relevantes.</li>
+                            <li>Referencias a fuentes confiables.</li>
+                        </ul>
+                        <div class="bm-callout mt-3">
+                            Este apartado da solidez académica a la investigación. Cada concepto debe estar relacionado con el problema y la solución propuesta.
+                        </div>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>6.3 Marco contextual</h3>
+                        <span class="guide-label label-purpose">Propósito</span>
+                        <p>Describir el entorno específico donde se desarrollará el proyecto.</p>
+                        <span class="guide-label label-content">Contenido</span>
+                        <ul class="bm-list">
+                            <li>Características de la organización o institución.</li>
+                            <li>Dinámicas del sector o área de aplicación.</li>
+                            <li>Perfil de los usuarios o beneficiarios.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>6.4 Marco legal</h3>
+                        <span class="guide-label label-purpose">Propósito</span>
+                        <p>Identificar leyes, decretos o normativas que afectan el proyecto.</p>
+                        <span class="guide-label label-content">Contenido</span>
+                        <ul class="bm-list">
+                            <li>Leyes de protección de datos (ej. Ley 1581 de 2012).</li>
+                            <li>Políticas institucionales (ej. Cero Papel).</li>
+                            <li>Normas de seguridad, facturación electrónica, propiedad intelectual, etc.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 7 -->
+                <section id="metodologia" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">07</span>
+                        <h2 class="bm-section__title"><i class="bi bi-gear section-icon"></i> Metodología</h2>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>7.1 Tipo de investigación</h3>
+                        <p><strong>Propósito:</strong> Definir el enfoque general de la investigación.</p>
+                        <ul class="bm-list">
+                            <li>Exploratoria, descriptiva, correlacional o explicativa.</li>
+                            <li>Enfoque cualitativo, cuantitativo o mixto.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>7.2 Diseño de investigación</h3>
+                        <p><strong>Propósito:</strong> Describir cómo se organiza el trabajo de investigación.</p>
+                        <ul class="bm-list">
+                            <li>Metodología de trabajo (ej. SCRUM adaptado, fases del ciclo de vida del software).</li>
+                            <li>Iteraciones, entregables y momentos de validación.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>7.3 Población y muestra</h3>
+                        <p><strong>Propósito:</strong> Definir el universo de estudio y la muestra que se utilizará.</p>
+                        <ul class="bm-list">
+                            <li>Descripción de la población objetivo.</li>
+                            <li>Tamaño y características de la muestra.</li>
+                            <li>Tipo de muestreo (probabilístico, por conveniencia, intencional, etc.).</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>7.4 Fuentes de información</h3>
+                        <p><strong>Propósito:</strong> Identificar las fuentes que alimentarán la investigación.</p>
+                        <ul class="bm-list">
+                            <li><strong>Primarias:</strong> Encuestas, entrevistas, observación directa.</li>
+                            <li><strong>Secundarias:</strong> Artículos, tesis, documentos institucionales.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>7.5 Técnicas e instrumentos</h3>
+                        <p><strong>Propósito:</strong> Describir las técnicas de recolección de datos y los instrumentos diseñados.</p>
+                        <ul class="bm-list">
+                            <li>Técnicas (encuesta, entrevista, observación, taller).</li>
+                            <li>Instrumentos (cuestionarios, guías de observación, listas de verificación).</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>7.6 Validez y confiabilidad</h3>
+                        <p><strong>Propósito:</strong> Asegurar que los datos recolectados sean creíbles y verificables.</p>
+                        <ul class="bm-list">
+                            <li>Fuentes confiables y revisadas académicamente.</li>
+                            <li>Aplicación estructurada de instrumentos.</li>
+                            <li>Registro y trazabilidad de la información.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>7.7 Procesamiento de la información</h3>
+                        <p><strong>Propósito:</strong> Explicar cómo se procesarán y analizarán los datos.</p>
+                        <ul class="bm-list">
+                            <li>Herramientas (Google Forms, Excel, software estadístico).</li>
+                            <li>Tipo de análisis (descriptivo, inferencial, cualitativo).</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 8 -->
+                <section id="resultados" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">08</span>
+                        <h2 class="bm-section__title"><i class="bi bi-bar-chart section-icon"></i> Resultados</h2>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>8.1 Recolección de información</h3>
+                        <p><strong>Propósito:</strong> Presentar los datos obtenidos durante la fase de campo.</p>
+                        <ul class="bm-list">
+                            <li>Tablas, gráficos y estadísticas.</li>
+                            <li>Evidencias de observación.</li>
+                            <li>Descripción de hallazgos iniciales.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>8.2 Análisis de resultados</h3>
+                        <p><strong>Propósito:</strong> Interpretar los datos recolectados y extraer conclusiones.</p>
+                        <ul class="bm-list">
+                            <li>Identificación de patrones y tendencias.</li>
+                            <li>Relación con el problema planteado.</li>
+                            <li>Validación o refutación de hipótesis.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-section-card">
+                        <h3>8.3 a 8.6 Artefactos técnicos (si aplica)</h3>
+                        <p>Dependiendo del enfoque del proyecto, esta sección puede incluir:</p>
+                        <ul class="bm-list">
+                            <li><strong>8.3 Requerimientos funcionales:</strong> Lista numerada de funcionalidades del sistema.</li>
+                            <li><strong>8.4 Requerimientos no funcionales:</strong> Atributos de calidad (rendimiento, seguridad, usabilidad).</li>
+                            <li><strong>8.5 Casos de uso:</strong> Actores, diagramas y descripciones textuales.</li>
+                            <li><strong>8.6 Diseño de interfaz / prototipo:</strong> Mockups, wireframes y descripción de flujos.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 9 -->
+                <section id="conclusiones" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">09</span>
+                        <h2 class="bm-section__title"><i class="bi bi-journal-check section-icon"></i> Conclusiones y recomendaciones</h2>
+                    </div>
+
+                    <span class="guide-label label-purpose">Propósito</span>
+                    <p>Resumir los hallazgos clave y ofrecer orientaciones para el futuro.</p>
+
+                    <span class="guide-label label-content">Contenido</span>
+                    <ul class="bm-list">
+                        <li>Logros alcanzados.</li>
+                        <li>Limitaciones encontradas.</li>
+                        <li>Lecciones aprendidas.</li>
+                        <li>Recomendaciones para trabajos futuros o implementación.</li>
+                    </ul>
+                </section>
+
+                <!-- SECCIÓN 10 -->
+                <section id="referencias" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">10</span>
+                        <h2 class="bm-section__title"><i class="bi bi-link-45deg section-icon"></i> Referencias y anexos</h2>
+                    </div>
+
+                    <span class="guide-label label-purpose">Propósito</span>
+                    <p>Documentar las fuentes consultadas y adjuntar material complementario.</p>
+
+                    <span class="guide-label label-content">Contenido</span>
+                    <ul class="bm-list">
+                        <li>Lista de referencias.</li>
+                        <li>Anexos: cuestionarios, guías de observación, mockups, enlaces a prototipos.</li>
+                    </ul>
+
+                    <div class="bm-callout bm-callout--amber mt-4">
+                        <strong>* Esta guía es una referencia estructural. Cada sección debe adaptarse al contexto específico de cada proyecto de software.</strong>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Botón volver arriba -->
+    <button class="bm-top" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../Assets/templates.js"></script>
+
+</body>
+
+</html>
