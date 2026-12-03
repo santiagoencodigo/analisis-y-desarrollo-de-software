@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Introducción a la Investigación · Trimestre 3 · ADSO</title>
+    <meta name="description" content="Conceptos clave de la investigación aplicada al desarrollo de software: proceso, fuentes, enfoques, metodologías y Design Thinking.">
+
+    <!-- Anti-FOUC -->
+    <script>try { var t = localStorage.getItem('adso-theme'); if (t && t !== 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+
+    <!-- Fuentes y librerías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto (Ajustados a la profundidad de 3 carpetas) -->
+    <link rel="stylesheet" href="../../../Assets/style.css">
+    <link rel="stylesheet" href="../../../Assets/templates.css">
+
+    <!-- Estilos específicos para esta página -->
+    <style>
+        /* Animación de hover para las filas de las tablas */
+        .bm-table tbody tr {
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        
+        .bm-table tbody tr:hover {
+            background-color: rgba(var(--color-accent-rgb), 0.08) !important;
+            transform: translateX(4px);
+        }
+
+        /* Iconos en los títulos de sección */
+        .section-icon {
+            font-size: 1.4rem;
+            color: var(--color-accent);
+            margin-right: 0.5rem;
+            vertical-align: text-bottom;
+        }
+
+        /* Grid para Design Thinking */
+        .design-thinking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .dt-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dt-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(var(--color-accent-rgb), 0.5);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            background: var(--color-bg-primary);
+        }
+
+        .dt-card i {
+            font-size: 2rem;
+            color: var(--color-accent-2);
+            margin-bottom: 0.75rem;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .dt-card:hover i {
+            transform: scale(1.15);
+        }
+
+        .dt-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .dt-card p {
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            margin: 0;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de progreso -->
+    <div class="bm-progress" aria-hidden="true">
+        <div class="bm-progress-bar"></div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0">
+                <a href="../../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt="" class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../../../sitemap.html">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO EDITORIAL -->
+        <section class="bm-hero">
+            <div class="bm-hero__bg">
+                <div class="bm-hero__grid"></div>
+                <div class="bm-hero__glow"></div>
+            </div>
+            <div class="bm-hero__inner">
+                <div class="bm-hero__eyebrow">
+                    <span class="bm-dot"></span> Trimestre 3 · Investigación
+                </div>
+                <h1 class="bm-hero__title">
+                    Introducción a la <br>
+                    <span class="gradient-text">Investigación Aplicada</span>
+                </h1>
+                <p class="bm-hero__lead">
+                    La investigación es una competencia fundamental en el desarrollo de software, ya que permite comprender problemas, validar soluciones y tomar decisiones basadas en información confiable. Este documento introduce los conceptos clave.
+                </p>
+            </div>
+        </section>
+
+        <!-- LAYOUT PRINCIPAL -->
+        <div class="bm-layout">
+            
+            <!-- TABLA DE CONTENIDO (STICKY) -->
+            <aside class="bm-toc" id="bm-toc">
+                <div class="bm-toc__inner">
+                    <div class="bm-toc__header">
+                        <span class="bm-toc__label">En esta página</span>
+                        <button class="bm-toc__toggle" aria-label="Abrir índice" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <nav class="bm-toc__nav">
+                        <ul class="bm-toc__list">
+                            <li><a href="#utilidad" class="bm-toc__link"><span class="bm-toc__num">01</span> ¿Para qué sirve?</a></li>
+                            <li><a href="#proceso" class="bm-toc__link"><span class="bm-toc__num">02</span> El proceso de investigación</a></li>
+                            <li><a href="#fuentes" class="bm-toc__link"><span class="bm-toc__num">03</span> Fuentes de información</a></li>
+                            <li><a href="#criterios" class="bm-toc__link"><span class="bm-toc__num">04</span> Criterios de evaluación</a></li>
+                            <li><a href="#enfoques" class="bm-toc__link"><span class="bm-toc__num">05</span> Enfoques de investigación</a></li>
+                            <li><a href="#problema" class="bm-toc__link"><span class="bm-toc__num">06</span> Problema y pregunta</a></li>
+                            <li><a href="#niveles" class="bm-toc__link"><span class="bm-toc__num">07</span> Niveles de investigación</a></li>
+                            <li><a href="#hipotesis" class="bm-toc__link"><span class="bm-toc__num">08</span> Hipótesis, universo y muestra</a></li>
+                            <li><a href="#tecnicas" class="bm-toc__link"><span class="bm-toc__num">09</span> Técnicas e instrumentos</a></li>
+                            <li><a href="#muestreo" class="bm-toc__link"><span class="bm-toc__num">10</span> Tipos de muestreo</a></li>
+                            <li><a href="#design-thinking" class="bm-toc__link"><span class="bm-toc__num">11</span> Design Thinking y Benchmarking</a></li>
+                            <li><a href="#reflexion" class="bm-toc__link"><span class="bm-toc__num">12</span> Reflexión del proyecto</a></li>
+                            <li><a href="#conclusiones" class="bm-toc__link"><span class="bm-toc__num">13</span> Conclusiones</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <article class="bm-content">
+                
+                <!-- SECCIÓN 1 -->
+                <section id="utilidad" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">01</span>
+                        <h2 class="bm-section__title"><i class="bi bi-search section-icon"></i> ¿Para qué sirve la investigación?</h2>
+                    </div>
+
+                    <p>La investigación es una herramienta fundamental en el desarrollo de software porque permite:</p>
+                    <ul class="bm-list">
+                        <li><strong>Generar y recopilar información</strong> relevante para la toma de decisiones.</li>
+                        <li><strong>Comprender el contexto y las necesidades</strong> de los usuarios antes de construir una solución.</li>
+                        <li><strong>Validar hipótesis y suposiciones</strong> mediante datos concretos.</li>
+                        <li><strong>Documentar hallazgos</strong> que sirvan como base para futuros proyectos.</li>
+                    </ul>
+
+                    <div class="bm-callout">
+                        <strong>Nota:</strong> El hecho de memorizar información ocurre porque el cerebro considera que ciertos datos son útiles. Por eso, en investigación, lo importante es que la información recopilada sea realmente aplicable y relevante para el proyecto.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 2 -->
+                <section id="proceso" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">02</span>
+                        <h2 class="bm-section__title"><i class="bi bi-arrow-repeat section-icon"></i> El proceso de investigación</h2>
+                    </div>
+
+                    <p>Para conseguir información de manera efectiva, se debe seguir un proceso estructurado:</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Paso</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1. Observa</td>
+                                        <td>Identifica un fenómeno, problema o situación que merezca ser investigado.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2. Plantea una pregunta</td>
+                                        <td>Formula una pregunta clara y específica sobre lo que quieres averiguar.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3. Investiga</td>
+                                        <td>Busca información existente sobre el tema (fuentes primarias, secundarias y terciarias).</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4. Plantea una hipótesis</td>
+                                        <td>Propón una posible respuesta o explicación a tu pregunta de investigación.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5. Experimenta</td>
+                                        <td>Diseña y ejecuta experimentos, entrevistas, encuestas o pruebas para recopilar datos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>6. Valida</td>
+                                        <td>Compara los resultados obtenidos con tu hipótesis inicial.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>7. Documenta</td>
+                                        <td>Registra el proceso, los hallazgos y las conclusiones de manera clara y ordenada.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>8. Repite</td>
+                                        <td>Si es necesario, ajusta tu enfoque y repite el proceso para refinar los resultados.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bm-callout bm-callout--amber">
+                        <strong>Importante:</strong> Una investigación también es válida cuando la conclusión indica que una información es falsa. No se investiga solo para confirmar lo que ya se cree, sino para descubrir la verdad.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 3 -->
+                <section id="fuentes" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">03</span>
+                        <h2 class="bm-section__title"><i class="bi bi-journal-bookmark section-icon"></i> Fuentes de información</h2>
+                    </div>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo de fuente</th>
+                                        <th>Descripción</th>
+                                        <th>Ejemplos</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Primaria</td>
+                                        <td>Información obtenida de forma directa, sin intermediarios.</td>
+                                        <td>Entrevistas, encuestas, observación directa, experimentos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Secundaria</td>
+                                        <td>Información que ha sido procesada o interpretada por otros.</td>
+                                        <td>Libros, artículos de investigación, informes técnicos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Terciaria</td>
+                                        <td>Información que compila y resume fuentes primarias y secundarias.</td>
+                                        <td>Enciclopedias, bases de datos, índices bibliográficos.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 4 -->
+                <section id="criterios" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">04</span>
+                        <h2 class="bm-section__title"><i class="bi bi-check-circle section-icon"></i> Criterios para evaluar una idea</h2>
+                    </div>
+
+                    <p>Para determinar si una idea de investigación es viable y valiosa, se deben considerar los siguientes criterios:</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Criterio</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Conveniencia</td>
+                                        <td>¿Qué tan conveniente es realizar esta investigación? ¿Tiene utilidad práctica?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Relevancia social</td>
+                                        <td>¿A qué comunidad o grupo de personas beneficia?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Implicaciones prácticas</td>
+                                        <td>¿Qué problema concreto resuelve?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Valor teórico</td>
+                                        <td>¿Aporta nuevo conocimiento o llena un vacío existente?</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Metodología</td>
+                                        <td>¿Existen métodos adecuados para llevarla a cabo?</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bm-callout bm-callout--green">
+                        Si la idea cumple con al menos uno de estos criterios, ya es un punto de partida válido para una investigación.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 5 -->
+                <section id="enfoques" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">05</span>
+                        <h2 class="bm-section__title"><i class="bi bi-diagram-3 section-icon"></i> Enfoques de investigación</h2>
+                    </div>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Enfoque</th>
+                                        <th>Descripción</th>
+                                        <th>Instrumentos comunes</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cualitativo</td>
+                                        <td>Interpretación y comprensión de fenómenos a partir de cualidades y percepciones. Subjetivo pero profundo.</td>
+                                        <td>Entrevistas, testimonios, observaciones, historias de vida.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cuantitativo</td>
+                                        <td>Medición y cuantificación de datos mediante herramientas estadísticas y matemáticas. Objetivo y generalizable.</td>
+                                        <td>Encuestas, tests, análisis estadísticos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mixto</td>
+                                        <td>Combinación de los enfoques cualitativo y cuantitativo. Es el enfoque más común en investigaciones aplicadas.</td>
+                                        <td>Mezcla de entrevistas y encuestas, análisis de datos con interpretación cualitativa.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 6 -->
+                <section id="problema" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">06</span>
+                        <h2 class="bm-section__title"><i class="bi bi-question-circle section-icon"></i> El problema y la pregunta</h2>
+                    </div>
+
+                    <p>Toda investigación parte de un <strong>problema</strong> y una <strong>pregunta de investigación</strong> que guía el proceso.</p>
+
+                    <h3>Estructura básica</h3>
+                    <ol class="bm-list bm-list--ordered">
+                        <li><strong>Problema:</strong> Situación o necesidad que se desea comprender o resolver.</li>
+                        <li><strong>Pregunta de investigación:</strong> Formulación clara y específica del problema.</li>
+                        <li><strong>Objetivo general:</strong> El fin último de la investigación (¿qué se quiere lograr?).</li>
+                        <li><strong>Objetivos específicos:</strong> Pasos concretos para alcanzar el objetivo general (recomendado: máximo 5).</li>
+                    </ol>
+
+                    <div class="bm-callout">
+                        <strong>Ejemplo práctico:</strong><br><br>
+                        <ul>
+                            <li><strong>Problema:</strong> En muchas relaciones de pareja surgen dudas sobre la fidelidad, lo que genera conflictos.</li>
+                            <li><strong>Pregunta:</strong> ¿Qué indicadores personales y conductuales pueden ayudar a determinar si una persona es infiel?</li>
+                            <li><strong>Objetivo general:</strong> Analizar los indicadores de infidelidad en relaciones de pareja.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 7 -->
+                <section id="niveles" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">07</span>
+                        <h2 class="bm-section__title"><i class="bi bi-bar-chart-steps section-icon"></i> Niveles de investigación</h2>
+                    </div>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nivel</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Exploratorio</td>
+                                        <td>Observar, rastrear, preguntar y comparar fenómenos. Es el primer acercamiento al tema.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Descriptivo</td>
+                                        <td>Describir los hechos a partir de la exploración. Responde a preguntas como "¿qué pasó?" y "¿dónde?"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Analítico</td>
+                                        <td>Estudiar minuciosamente los hechos para establecer teorías y relaciones causales.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Explicativo / Interpretativo</td>
+                                        <td>Realizar experimentos para explicar fenómenos y probar hipótesis.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Argumentativo</td>
+                                        <td>Construir argumentos sólidos basados en hipótesis y evidencia experimental.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bm-callout bm-callout--amber">
+                        <strong>Nota:</strong> Si una investigación genera conocimiento completamente nuevo, se considera un aporte de nivel Nobel.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 8 -->
+                <section id="hipotesis" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">08</span>
+                        <h2 class="bm-section__title"><i class="bi bi-lightbulb section-icon"></i> Hipótesis, universo y muestra</h2>
+                    </div>
+
+                    <h3>Hipótesis</h3>
+                    <p>Una <strong>hipótesis</strong> es una suposición o explicación tentativa de un fenómeno. Surge a partir del nivel analítico y debe ser demostrable mediante experimentación.</p>
+                    
+                    <blockquote>
+                        "Si una persona presenta cambios significativos en su conducta, comunicación y rutinas habituales, es más probable que esté siendo infiel."
+                    </blockquote>
+
+                    <h3>Universo y muestra</h3>
+                    <ul class="bm-list">
+                        <li><strong>Universo finito:</strong> El conjunto completo de elementos o personas que son objeto de estudio.</li>
+                        <li><strong>Muestra:</strong> Una parte representativa de ese universo, a la cual se aplican los instrumentos de investigación.</li>
+                    </ul>
+
+                    <div class="bm-callout bm-callout--green">
+                        <strong>Importante:</strong> La investigación debe ser concreta y accesible. No puede ser infinita; debe tener un alcance definido.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 9 -->
+                <section id="tecnicas" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">09</span>
+                        <h2 class="bm-section__title"><i class="bi bi-clipboard-data section-icon"></i> Técnicas e instrumentos</h2>
+                    </div>
+
+                    <h3>Encuesta vs. Cuestionario</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Concepto</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Encuesta</td>
+                                        <td>Método que permite recopilar datos de un gran número de personas mediante preguntas estructuradas, generalmente con opciones de respuesta cerradas.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cuestionario</td>
+                                        <td>Instrumento que contiene preguntas abiertas, permitiendo respuestas más detalladas y cualitativas.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p><strong>Diferencia clave:</strong> La encuesta ofrece opciones limitadas (cuantitativa), mientras que el cuestionario permite respuestas libres (cualitativa).</p>
+
+                    <h3>Diseño de instrumentos</h3>
+                    <ol class="bm-list bm-list--ordered">
+                        <li><strong>Definir el objetivo</strong> de la recolección de datos.</li>
+                        <li><strong>Identificar las variables</strong> que se desean medir o explorar.</li>
+                        <li><strong>Redactar preguntas claras y sin ambigüedades.</strong></li>
+                        <li><strong>Validar el instrumento</strong> con una prueba piloto.</li>
+                        <li><strong>Aplicar el instrumento</strong> a la muestra seleccionada.</li>
+                        <li><strong>Analizar los resultados</strong> y extraer conclusiones.</li>
+                    </ol>
+                </section>
+
+                <!-- SECCIÓN 10 -->
+                <section id="muestreo" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">10</span>
+                        <h2 class="bm-section__title"><i class="bi bi-people section-icon"></i> Tipos de muestreo no probabilístico</h2>
+                    </div>
+
+                    <p>El <strong>muestreo no probabilístico</strong> es una técnica en la que el investigador selecciona la muestra según criterios subjetivos, sin que todos los elementos tengan la misma probabilidad de ser elegidos.</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo de muestreo</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Muestreo por cuotas</td>
+                                        <td>Se selecciona una muestra con características similares a las de la población objetivo (ej. por edad, género, ubicación).</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Muestreo intencional</td>
+                                        <td>El investigador selecciona a los participantes según su conocimiento o experiencia en el tema.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Muestreo de bola de nieve</td>
+                                        <td>Los participantes iniciales recomiendan a otros participantes. Es útil para poblaciones difíciles de localizar.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 11 -->
+                <section id="design-thinking" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">11</span>
+                        <h2 class="bm-section__title"><i class="bi bi-palette section-icon"></i> Design Thinking y Benchmarking</h2>
+                    </div>
+
+                    <p>El <strong>Design Thinking</strong> es una metodología centrada en el ser humano para resolver problemas complejos. Sus fases son:</p>
+
+                    <div class="design-thinking-grid">
+                        <div class="dt-card">
+                            <i class="bi bi-heart"></i>
+                            <h4>1. Empatizar</h4>
+                            <p>Comprender las necesidades y emociones de los usuarios.</p>
+                        </div>
+                        <div class="dt-card">
+                            <i class="bi bi-bullseye"></i>
+                            <h4>2. Definir</h4>
+                            <p>Sintetizar la información para definir el problema central.</p>
+                        </div>
+                        <div class="dt-card">
+                            <i class="bi bi-lightbulb"></i>
+                            <h4>3. Idear</h4>
+                            <p>Generar múltiples soluciones creativas.</p>
+                        </div>
+                        <div class="dt-card">
+                            <i class="bi bi-tools"></i>
+                            <h4>4. Prototipar</h4>
+                            <p>Construir versiones rápidas y económicas de las soluciones.</p>
+                        </div>
+                        <div class="dt-card">
+                            <i class="bi bi-check2-circle"></i>
+                            <h4>5. Testear</h4>
+                            <p>Probar los prototipos con usuarios y obtener retroalimentación.</p>
+                        </div>
+                    </div>
+
+                    <h3>Benchmarking</h3>
+                    <p>El <strong>Benchmarking</strong> es el proceso de comparar el proyecto o producto con soluciones existentes en el mercado o en la industria. Permite identificar:</p>
+                    <ul class="bm-list">
+                        <li>Buenas prácticas.</li>
+                        <li>Oportunidades de mejora.</li>
+                        <li>Diferenciadores competitivos.</li>
+                    </ul>
+                </section>
+
+                <!-- SECCIÓN 12 -->
+                <section id="reflexion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">12</span>
+                        <h2 class="bm-section__title"><i class="bi bi-journal-check section-icon"></i> Reflexión sobre el estado del proyecto</h2>
+                    </div>
+                    <p>En el contexto del desarrollo de software, la investigación se integra con el ciclo de vida del proyecto. Es importante preguntarse:</p>
+                    <ol class="bm-list bm-list--ordered">
+                        <li><strong>¿Cuál es el estado actual de mi proyecto?</strong></li>
+                        <li><strong>¿Qué artefactos o entregables se han generado hasta ahora?</strong></li>
+                        <li><strong>¿Cómo verificar si faltan artefactos o si los existentes son correctos?</strong></li>
+                    </ol>
+                    <p>La repetición y el cuestionamiento constante ayudan a aprender y a mejorar el proceso de desarrollo.</p>
+                </section>
+
+                <!-- SECCIÓN 13 -->
+                <section id="conclusiones" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">13</span>
+                        <h2 class="bm-section__title"><i class="bi bi-flag section-icon"></i> Conclusiones y próximos pasos</h2>
+                    </div>
+                    <p>La investigación es una herramienta esencial en el desarrollo de software que permite:</p>
+                    <ul class="bm-list">
+                        <li><strong>Comprender el problema</strong> antes de construir una solución.</li>
+                        <li><strong>Validar decisiones</strong> mediante datos y evidencia.</li>
+                        <li><strong>Documentar el proceso</strong> para futuras referencias.</li>
+                        <li><strong>Mejorar la calidad del producto</strong> final.</li>
+                    </ul>
+
+                    <div class="bm-callout bm-callout--green">
+                        <strong>Próximos pasos:</strong>
+                        <ul style="margin-top: 0.5rem; margin-bottom: 0;">
+                            <li>Profundizar en técnicas de investigación aplicadas al desarrollo de software.</li>
+                            <li>Aplicar los conceptos de Design Thinking y Benchmarking al proyecto formativo.</li>
+                            <li>Diseñar y aplicar instrumentos de investigación (encuestas, entrevistas) para recopilar información de usuarios.</li>
+                        </ul>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Botón volver arriba -->
+    <button class="bm-top" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../Assets/templates.js"></script>
+
+</body>
+
+</html>
