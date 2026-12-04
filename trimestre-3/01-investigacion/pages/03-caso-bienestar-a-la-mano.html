@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Caso Práctico: Bienestar a la Mano · ADSO</title>
+    <meta name="description" content="Caso práctico completo de investigación aplicada al desarrollo de software para el proyecto 'Bienestar a la Mano'.">
+
+    <!-- Anti-FOUC -->
+    <script>try { var t = localStorage.getItem('adso-theme'); if (t && t !== 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+
+    <!-- Fuentes y librerías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto (Ajustados a la profundidad de 3 carpetas) -->
+    <link rel="stylesheet" href="../../../Assets/style.css">
+    <link rel="stylesheet" href="../../../Assets/templates.css">
+
+    <!-- Estilos específicos para esta página -->
+    <style>
+        /* Animación de hover para las filas de las tablas */
+        .bm-table tbody tr {
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        
+        .bm-table tbody tr:hover {
+            background-color: rgba(var(--color-accent-rgb), 0.08) !important;
+            transform: translateX(4px);
+        }
+
+        /* Iconos en los títulos de sección */
+        .section-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-right: 0.75rem;
+            vertical-align: text-bottom;
+        }
+
+        /* Tarjeta para el objetivo general */
+        .objective-card {
+            background: linear-gradient(135deg, rgba(var(--color-accent-rgb), 0.08) 0%, var(--color-bg-secondary) 100%);
+            border: 1px solid rgba(var(--color-accent-rgb), 0.3);
+            border-left: 4px solid var(--color-accent);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .objective-card h4 {
+            color: var(--color-accent);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        /* Caja para las referencias */
+        .reference-list p {
+            padding-left: 2rem;
+            text-indent: -2rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de progreso -->
+    <div class="bm-progress" aria-hidden="true">
+        <div class="bm-progress-bar"></div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0">
+                <a href="../../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt="" class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../../../sitemap.html">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO EDITORIAL -->
+        <section class="bm-hero">
+            <div class="bm-hero__bg">
+                <div class="bm-hero__grid"></div>
+                <div class="bm-hero__glow"></div>
+            </div>
+            <div class="bm-hero__inner">
+                <div class="bm-hero__eyebrow">
+                    <span class="bm-dot"></span> Investigación Aplicada · Caso Práctico
+                </div>
+                <h1 class="bm-hero__title">
+                    Proyecto: <br>
+                    <span class="gradient-text">Bienestar a la Mano</span>
+                </h1>
+                <p class="bm-hero__lead">
+                    Caso práctico completo de investigación aplicada al desarrollo de software. Ilustra cómo se construye un proyecto desde cero, identificando un problema real, diseñando instrumentos y proponiendo una solución tecnológica.
+                </p>
+                <div class="bm-hero__meta">
+                    <div class="bm-meta-item">
+                        <span class="bm-meta-label">Autores</span>
+                        <span class="bm-meta-value">Santiago Muñeton y Paula Herrera</span>
+                    </div>
+                    <div class="bm-meta-item">
+                        <span class="bm-meta-label">Programa</span>
+                        <span class="bm-meta-value">ADSO</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAYOUT PRINCIPAL -->
+        <div class="bm-layout">
+            
+            <!-- TABLA DE CONTENIDO (STICKY) -->
+            <aside class="bm-toc" id="bm-toc">
+                <div class="bm-toc__inner">
+                    <div class="bm-toc__header">
+                        <span class="bm-toc__label">En esta página</span>
+                        <button class="bm-toc__toggle" aria-label="Abrir índice" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <nav class="bm-toc__nav">
+                        <ul class="bm-toc__list">
+                            <li><a href="#introduccion" class="bm-toc__link"><span class="bm-toc__num">01</span> Introducción al caso</a></li>
+                            <li><a href="#problema" class="bm-toc__link"><span class="bm-toc__num">02</span> El problema de investigación</a></li>
+                            <li><a href="#objetivos" class="bm-toc__link"><span class="bm-toc__num">03</span> Objetivos</a></li>
+                            <li><a href="#justificacion" class="bm-toc__link"><span class="bm-toc__num">04</span> Justificación</a></li>
+                            <li><a href="#alcance" class="bm-toc__link"><span class="bm-toc__num">05</span> Alcance y delimitación</a></li>
+                            <li><a href="#marco-referencia" class="bm-toc__link"><span class="bm-toc__num">06</span> Marco de referencia</a></li>
+                            <li><a href="#metodologia" class="bm-toc__link"><span class="bm-toc__num">07</span> Metodología</a></li>
+                            <li><a href="#resultados" class="bm-toc__link"><span class="bm-toc__num">08</span> Resultados</a></li>
+                            <li><a href="#conclusiones" class="bm-toc__link"><span class="bm-toc__num">09</span> Conclusiones</a></li>
+                            <li><a href="#referencias" class="bm-toc__link"><span class="bm-toc__num">10</span> Referencias</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <article class="bm-content">
+                
+                <!-- SECCIÓN 1 -->
+                <section id="introduccion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">01</span>
+                        <h2 class="bm-section__title"><i class="bi bi-folder-plus section-icon"></i> Introducción al caso</h2>
+                    </div>
+
+                    <h3>Contexto del proyecto</h3>
+                    <p>El caso de estudio se centra en una institución educativa de carácter público, con alta población estudiantil, donde los aprendices deben cumplir con 40 horas de bienestar institucional como parte de su formación. Actualmente, este registro se realiza mediante un <strong>formato físico (hoja de papel)</strong> que los aprendices deben llevar a cada actividad de bienestar para obtener la firma del encargado.</p>
+
+                    <div class="bm-callout bm-callout--amber">
+                        Este proceso manual ha presentado múltiples dificultades: pérdida de hojas, deterioro por manipulación constante, demoras en la validación de firmas, errores humanos y falta de respaldo digital. La situación genera frustración, pérdida de tiempo y una carga administrativa innecesaria.
+                    </div>
+
+                    <h3>Propósito de la investigación</h3>
+                    <p>Ante esta problemática, se planteó la necesidad de investigar la viabilidad de una aplicación móvil que digitalice el registro de horas de bienestar, facilitando la validación, el seguimiento y el control tanto para los aprendices como para el área de bienestar.</p>
+
+                    <div class="bm-callout">
+                        Este caso no solo documenta los resultados, sino que permite entender cómo se construye una investigación desde cero: cómo se identifica un problema, se diseñan instrumentos, se recolectan datos, se analizan y se proponen soluciones.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 2 -->
+                <section id="problema" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">02</span>
+                        <h2 class="bm-section__title"><i class="bi bi-exclamation-triangle section-icon"></i> El problema de investigación</h2>
+                    </div>
+
+                    <h3>2.1 Descripción del problema</h3>
+                    <p>Durante las primeras observaciones y entrevistas informales, se identificó que muchos aprendices olvidan traer su hoja a las actividades, otras están arrugadas o sucias, y en algunos casos se han extraviado o mojado. Además, los instructores o encargados tienen dificultades para validar las asistencias de manera rápida.</p>
+                    
+                    <p>El problema no es solo la pérdida de hojas, sino la <strong>falta de un sistema confiable</strong> que permita a los aprendices y al área de bienestar llevar un control efectivo de las horas. El método actual es frágil, propenso a errores y no ofrece trazabilidad.</p>
+
+                    <h4>Evidencias del problema:</h4>
+                    <ul class="bm-list">
+                        <li>Pérdida y deterioro frecuente de las hojas físicas.</li>
+                        <li>Demoras en la obtención de firmas, generando filas y desorden.</li>
+                        <li>Falta de respaldo digital de la información.</li>
+                        <li>Dificultad para el área de bienestar al consolidar datos de múltiples fichas.</li>
+                    </ul>
+
+                    <h3>2.2 Formulación del problema</h3>
+                    <div class="bm-callout bm-callout--green">
+                        <em>"¿Cómo puede una aplicación móvil facilitar, organizar y optimizar el registro de las horas de bienestar de los aprendices, reduciendo los errores y limitaciones del proceso manual actual?"</em>
+                    </div>
+
+                    <h3>2.3 Subpreguntas</h3>
+                    <ul class="bm-list">
+                        <li>¿Qué percepciones tienen los aprendices sobre el proceso físico actual?</li>
+                        <li>¿Qué dificultades se presentan con mayor frecuencia durante la validación manual?</li>
+                        <li>¿Qué características y funcionalidades debería incluir la aplicación para garantizar su facilidad de uso y confiabilidad?</li>
+                        <li>¿Cómo impactaría la digitalización en la eficiencia del área de bienestar?</li>
+                    </ul>
+                </section>
+
+                <!-- SECCIÓN 3 -->
+                <section id="objetivos" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">03</span>
+                        <h2 class="bm-section__title"><i class="bi bi-flag section-icon"></i> Objetivos</h2>
+                    </div>
+
+                    <div class="objective-card">
+                        <h4><i class="bi bi-bullseye me-2"></i> 3.1 Objetivo general</h4>
+                        <p class="mb-0">"Diseñar y proponer una aplicación móvil que permita digitalizar, organizar y optimizar el proceso de registro y validación de las horas de bienestar, facilitando el control, reduciendo errores y mejorando la eficiencia del área de bienestar institucional."</p>
+                    </div>
+
+                    <h3 class="mt-4">3.2 Objetivos específicos</h3>
+                    <ol class="bm-list bm-list--ordered">
+                        <li>Analizar el proceso actual de registro manual, identificando sus principales limitaciones, errores y dificultades.</li>
+                        <li>Recolectar y evaluar las percepciones, necesidades y expectativas de los aprendices frente al uso de una herramienta digital.</li>
+                        <li>Determinar los criterios funcionales y técnicos necesarios para el diseño de la aplicación, asegurando facilidad de uso, seguridad y confiabilidad.</li>
+                        <li>Proponer una estructura funcional que permita la validación digital de asistencias (por QR o confirmación directa), el seguimiento de horas y el acceso a reportes.</li>
+                        <li>Promover la reducción del uso de papel y la implementación de procesos digitales sostenibles.</li>
+                    </ol>
+                </section>
+
+                <!-- SECCIÓN 4 -->
+                <section id="justificacion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">04</span>
+                        <h2 class="bm-section__title"><i class="bi bi-check2-square section-icon"></i> Justificación</h2>
+                    </div>
+
+                    <p>El desarrollo de la aplicación surge como respuesta a una problemática real y cotidiana. El sistema manual actual genera pérdida de tiempo, errores y desorganización. La digitalización permitiría:</p>
+
+                    <ul class="bm-list">
+                        <li><strong>Centralizar la información</strong>, evitando pérdidas y duplicaciones.</li>
+                        <li><strong>Automatizar el registro</strong>, reduciendo tiempos de espera.</li>
+                        <li><strong>Garantizar trazabilidad</strong>, con historial de asistencia y reportes.</li>
+                        <li><strong>Reducir el uso de papel</strong>, alineándose con políticas de eficiencia administrativa.</li>
+                    </ul>
+
+                    <div class="bm-callout">
+                        La justificación no solo se basa en la conveniencia, sino en la necesidad institucional de modernizar procesos y mejorar la experiencia de los usuarios. Además, se alinea con las tendencias de transformación digital en la educación.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 5 -->
+                <section id="alcance" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">05</span>
+                        <h2 class="bm-section__title"><i class="bi bi-bounding-box section-icon"></i> Alcance y delimitación</h2>
+                    </div>
+
+                    <h3>5.1 Alcance</h3>
+                    <p>El proyecto abarca el <strong>diseño y planteamiento</strong> de la aplicación, incluyendo:</p>
+                    <ul class="bm-list">
+                        <li>Identificación del problema.</li>
+                        <li>Recolección y análisis de información mediante encuestas y observación.</li>
+                        <li>Definición de requerimientos funcionales y no funcionales.</li>
+                        <li>Modelado de casos de uso.</li>
+                        <li>Diseño de interfaz (prototipo).</li>
+                    </ul>
+                    <p>No incluye el desarrollo completo de la aplicación ni su implementación institucional. El alcance se limita a la fase de investigación y diseño.</p>
+
+                    <h3>5.2 Delimitación</h3>
+                    <ul class="bm-list">
+                        <li><strong>Geográfica:</strong> Se limita a un centro de formación específico.</li>
+                        <li><strong>Poblacional:</strong> Los resultados corresponden a un grupo de aprendices de un programa particular.</li>
+                        <li><strong>Temática:</strong> Se enfoca exclusivamente en el registro de horas de bienestar, sin abordar otros procesos administrativos.</li>
+                    </ul>
+                </section>
+
+                <!-- SECCIÓN 6 -->
+                <section id="marco-referencia" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">06</span>
+                        <h2 class="bm-section__title"><i class="bi bi-book section-icon"></i> Marco de referencia</h2>
+                    </div>
+
+                    <h3>6.1 Antecedentes</h3>
+                    <p>Se identificaron tres investigaciones previas relevantes:</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Estudio</th>
+                                        <th>Aporte</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Chávez y Tucto (2020)</td>
+                                        <td>Implementación de app móvil para registro de asistencia, reduciendo tiempos de registro entre 60% y 70%.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sánchez et al. (2019)</td>
+                                        <td>App con tecnología RFID para eventos académicos, demostrando la efectividad de la digitalización.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Rengifo y Orocollo (2025)</td>
+                                        <td>App con QR y geolocalización para control de asistencia aeroportuaria, mejorando trazabilidad y reduciendo fraudes.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>6.2 Marco teórico conceptual</h3>
+                    <ul class="bm-list">
+                        <li><strong>Transformación digital en la educación:</strong> Modernización de procesos mediante tecnologías que agilicen tareas y mejoren la experiencia del usuario.</li>
+                        <li><strong>Sistemas basados en códigos QR:</strong> Permiten registrar asistencia de forma rápida, segura y sin intervención manual.</li>
+                        <li><strong>Aplicaciones móviles como herramientas de gestión:</strong> Centralizan servicios y facilitan el acceso a la información.</li>
+                    </ul>
+
+                    <h3>6.3 Marco contextual</h3>
+                    <p>El contexto es una institución educativa con alta población estudiantil. Aunque se han implementado algunos procesos digitales, muchos trámites aún dependen del papel. Esto genera ineficiencias y pérdida de información.</p>
+
+                    <h3>6.4 Marco legal</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Norma</th>
+                                        <th>Implicación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Ley 1581 de 2012</td>
+                                        <td>Protección de datos personales (Habeas Data).</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Decreto 1377 de 2013</td>
+                                        <td>Reglamentación de la ley de protección de datos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Directiva Presidencial 04 de 2012</td>
+                                        <td>Política Cero Papel en la administración pública.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ley 527 de 1999</td>
+                                        <td>Validez de mensajes de datos y firmas electrónicas.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 7 -->
+                <section id="metodologia" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">07</span>
+                        <h2 class="bm-section__title"><i class="bi bi-gear section-icon"></i> Metodología</h2>
+                    </div>
+
+                    <h3>7.1 Tipo de investigación</h3>
+                    <p>La investigación es <strong>exploratoria y descriptiva</strong>. El enfoque mixto (cuantitativo y cualitativo) permite obtener tanto datos medibles como percepciones profundas.</p>
+
+                    <h3>7.2 Diseño de investigación</h3>
+                    <p>Se utilizó una metodología basada en <strong>SCRUM</strong>, adaptada al contexto académico, con iteraciones semanales y retroalimentación continua.</p>
+
+                    <h3>7.3 Población y muestra</h3>
+                    <p><strong>Población:</strong> Todos los aprendices del centro de formación.<br>
+                    <strong>Muestra:</strong> Grupo de 30 aprendices de un programa específico, seleccionados por muestreo por conveniencia.</p>
+
+                    <h3>7.4 Fuentes de información</h3>
+                    <p><strong>Primarias:</strong> Encuestas y observación directa.<br>
+                    <strong>Secundarias:</strong> Literatura académica, tesis y documentos institucionales.</p>
+
+                    <h3>7.5 Técnicas e instrumentos</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Técnica</th>
+                                        <th>Instrumento</th>
+                                        <th>Propósito</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Encuesta estructurada</td>
+                                        <td>Cuestionario de 15 preguntas (Google Forms)</td>
+                                        <td>Recopilar datos cuantitativos sobre uso de tecnología, experiencia con el proceso actual y aceptación de la solución.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Observación directa</td>
+                                        <td>Guía tipo checklist y notas de campo</td>
+                                        <td>Registrar comportamientos, dificultades y problemas reales durante las actividades.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 8 -->
+                <section id="resultados" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">08</span>
+                        <h2 class="bm-section__title"><i class="bi bi-bar-chart section-icon"></i> Resultados</h2>
+                    </div>
+
+                    <h3>8.1 Recolección de información (Encuesta)</h3>
+                    <p>Los resultados más relevantes fueron:</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Hallazgo</th>
+                                        <th>Dato</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Tenencia de teléfono móvil</td>
+                                        <td>100% de los encuestados.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Frecuencia de uso de apps</td>
+                                        <td>Alta (frecuentemente).</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pérdida o daño de hoja física</td>
+                                        <td>Común.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Percepción del proceso actual</td>
+                                        <td>No es fácil; requiere mejora.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Aceptación de una app móvil</td>
+                                        <td>Alta.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Preocupaciones principales</td>
+                                        <td>Privacidad de datos y facilidad de uso.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>8.3 Requerimientos funcionales</h3>
+                    <p>A partir del análisis, se definieron 14 requerimientos funcionales. A continuación, algunos de los más destacados:</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RF-01</td>
+                                        <td>Registro de asistencia mediante QR</td>
+                                        <td>Escaneo de código QR único por actividad.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-02</td>
+                                        <td>Validación automática del aprendiz</td>
+                                        <td>Verifica nombre, documento y ficha.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-04</td>
+                                        <td>Prevención de registros duplicados</td>
+                                        <td>Impide doble registro en la misma actividad.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-10</td>
+                                        <td>Exportación de reportes</td>
+                                        <td>Descarga en PDF o Excel.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RF-12</td>
+                                        <td>Historial de participación</td>
+                                        <td>Consulta de todas las actividades asistidas.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>8.4 Requerimientos no funcionales</h3>
+                    <p>Se definieron 12 requerimientos no funcionales. Algunos ejemplos:</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Nombre</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>RNF-01</td>
+                                        <td>Seguridad de datos</td>
+                                        <td>Cifrado, consentimiento y tratamiento adecuado.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RNF-03</td>
+                                        <td>Usabilidad intuitiva</td>
+                                        <td>Interfaz fácil de usar para usuarios no expertos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RNF-04</td>
+                                        <td>Rendimiento</td>
+                                        <td>Registro en menos de 2 segundos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>RNF-10</td>
+                                        <td>Reducción de uso de papel</td>
+                                        <td>Eliminar completamente el proceso manual.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>8.5 Casos de uso</h3>
+                    <p>Se modelaron 9 casos de uso principales:</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Código</th>
+                                        <th>Nombre</th>
+                                        <th>Actor principal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>CU-LOGIN-01</td>
+                                        <td>Autenticación de usuario</td>
+                                        <td>Aprendiz, Funcionario, Administrador</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CU-ACT-02</td>
+                                        <td>Crear actividad</td>
+                                        <td>Funcionario de Bienestar</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CU-QR-04</td>
+                                        <td>Registrar asistencia mediante QR</td>
+                                        <td>Aprendiz</td>
+                                    </tr>
+                                    <tr>
+                                        <td>CU-REP-07</td>
+                                        <td>Exportar reportes</td>
+                                        <td>Funcionario / Administrador</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>8.6 Diseño de interfaz (prototipo)</h3>
+                    <p>Se desarrolló un prototipo de baja fidelidad con las siguientes pantallas clave:</p>
+                    <ul class="bm-list">
+                        <li><strong>Login:</strong> Acceso al sistema con credenciales.</li>
+                        <li><strong>Centro de navegación:</strong> Acceso a módulos principales.</li>
+                        <li><strong>Registro de asistencia:</strong> Escaneo de QR y validación.</li>
+                        <li><strong>Eventos y programación:</strong> Visualización de actividades activas.</li>
+                        <li><strong>Perfil e historial:</strong> Consulta de datos personales y asistencia.</li>
+                    </ul>
+                </section>
+
+                <!-- SECCIÓN 9 -->
+                <section id="conclusiones" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">09</span>
+                        <h2 class="bm-section__title"><i class="bi bi-journal-check section-icon"></i> Conclusiones y recomendaciones</h2>
+                    </div>
+
+                    <h3>9.1 Conclusiones</h3>
+                    <ol class="bm-list bm-list--ordered">
+                        <li>El sistema manual actual es insuficiente: genera pérdida de datos, demoras y frustración.</li>
+                        <li>Existe una alta disposición a adoptar una solución digital, siempre que sea intuitiva y segura.</li>
+                        <li>La aplicación "Bienestar a la Mano" responde a una necesidad real y tiene viabilidad técnica y social.</li>
+                        <li>El proceso de investigación permitió comprender a fondo el problema y definir una solución alineada con las necesidades de los usuarios.</li>
+                    </ol>
+
+                    <h3>9.2 Recomendaciones</h3>
+                    <div class="bm-callout bm-callout--green">
+                        <ul style="margin-bottom: 0;">
+                            <li><strong>Para la institución:</strong> Considerar la implementación de la aplicación como parte de la modernización de procesos administrativos.</li>
+                            <li><strong>Para futuros desarrollos:</strong> Realizar pruebas de usabilidad con un prototipo funcional antes de la implementación definitiva.</li>
+                            <li><strong>Para la investigación:</strong> Incorporar técnicas adicionales como entrevistas semiestructuradas para obtener una visión más completa.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 10 -->
+                <section id="referencias" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">10</span>
+                        <h2 class="bm-section__title"><i class="bi bi-link-45deg section-icon"></i> Referencias</h2>
+                    </div>
+
+                    <div class="reference-list">
+                        <p>López, M., & Ramírez, J. (2022). Transformación digital y optimización del tiempo en entornos educativos: una perspectiva desde la gestión institucional. <em>Revista Colombiana de Innovación Educativa, 18</em>(2), 45–60.</p>
+                        <p>Mejía Delgado. (2021). <em>La transformación digital en las instituciones educativas permite automatizar tareas repetitivas, reducir tiempos de respuesta y fortalecer la comunicación entre los actores del proceso formativo</em> (p. 73).</p>
+                        <p>Chávez Aguirre, J. C., & Tucto Mego, C. A. (2020). <em>Implementación de una aplicación móvil de registro de asistencia para reducir el tiempo en el proceso de ingreso y salida del personal en organizaciones</em>. Tesis de pregrado, Universidad Privada del Norte.</p>
+                        <p>Sánchez Sandoval, J., Anguiano Cabrera, E., & Martín Guerrero, L. J. (2019). Diseño y desarrollo de una aplicación móvil apoyada con tecnología RFID para el registro de asistencia en eventos académicos del ITESI. <em>Jóvenes en la Ciencia, 5</em>(2).</p>
+                        <p>Rengifo Bautista, D. F., & Orocollo Munaylla, R. R. (2025). <em>Aplicación móvil para el registro y control de asistencia del personal de la Dirección de Operaciones en el sector aeroportuario</em> (Trabajo de suficiencia profesional). Universidad Peruana de Ciencias Aplicadas.</p>
+                        <p>Sandoval Román, E. T. (2025). <em>Sistema de registro de asistencia del personal docente y administrativo de la I.E.P. Jesús de Nazareth – Cañete</em> (Tesis de licenciatura). Universidad Católica Los Ángeles de Chimbote.</p>
+                        <p>Institución Universitaria Pascual Bravo. (2020). <em>Plan de eficiencia administrativa y cero papel</em>. Universidad de Antioquia.</p>
+                    </div>
+
+                    <div class="bm-callout bm-callout--amber mt-4">
+                        <em>Este caso práctico demuestra cómo una investigación bien estructurada puede transformar un problema cotidiano en una solución tecnológica viable, alineada con las necesidades reales de los usuarios.</em>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Botón volver arriba -->
+    <button class="bm-top" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../Assets/templates.js"></script>
+
+</body>
+
+</html>
