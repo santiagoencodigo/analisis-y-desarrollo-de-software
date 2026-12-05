@@ -41,9 +41,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
     <!-- Estilos del proyecto + template -->
@@ -54,7 +52,6 @@
     <style>
         /* ==========================================
            GRID DE PROYECTOS — responsive auto-adaptable
-           Desktop: 3 columnas · Tablet: 2 · Móvil: 1
            ========================================== */
         .q2-grid {
             display: grid;
@@ -65,14 +62,12 @@
             padding: 0 var(--container-pad);
         }
 
-        /* Tablet: 2 columnas */
         @media (min-width: 640px) {
             .q2-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
-        /* Escritorio: 3 columnas */
         @media (min-width: 1024px) {
             .q2-grid {
                 grid-template-columns: repeat(3, 1fr);
@@ -80,11 +75,42 @@
             }
         }
 
-        /* Ultra-wide: sigue en 3 columnas pero con más aire */
         @media (min-width: 1440px) {
             .q2-grid {
                 gap: 1.5rem;
             }
+        }
+
+        /* Separadores de Sección */
+        .section-divider {
+            max-width: var(--container-max);
+            margin: 5rem auto 3rem;
+            padding: 0 var(--container-pad);
+            text-align: center;
+        }
+
+        .section-divider h2 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-divider .subtitle {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-divider p {
+            font-size: 1rem;
+            color: var(--color-text-secondary);
+            max-width: 700px;
+            margin: 0 auto;
         }
     </style>
 </head>
@@ -175,13 +201,13 @@
 
                 <h1 id="hero-title" class="bm-hero__title">
                     <span class="gradient-text">Trimestre 2</span>
-                    Análisis y Desarrollo de Software
+                    Lógica, Modelos y Análisis
                 </h1>
 
                 <p class="bm-hero__lead">
-                    Programación en Python, ejercicios de pseudocódigo, modelos de software
-                    y reglas de consistencia. Profundización en lógica de programación y
-                    estructuras de datos.
+                    Explora el ecosistema completo del segundo trimestre: desde la lógica de programación 
+                    en Python y PSeInt, pasando por la gestión de proyectos y metodologías ágiles, hasta 
+                    la verificación de modelos y reglas de consistencia en el análisis de software.
                 </p>
 
                 <div class="bm-hero__meta" role="list">
@@ -191,45 +217,40 @@
                     </div>
                     <div class="bm-meta-item" role="listitem">
                         <span class="bm-meta-label">Enfoque</span>
-                        <span class="bm-meta-value">Python · Pseudocódigo · Modelos</span>
+                        <span class="bm-meta-value">Python · Modelos · Gestión</span>
                     </div>
                     <div class="bm-meta-item" role="listitem">
                         <span class="bm-meta-label">Contenido</span>
-                        <span class="bm-meta-value">Recursos del trimestre</span>
+                        <span class="bm-meta-value">14 Recursos del trimestre</span>
                     </div>
                 </div>
 
-                <!-- Actualiza el número de "Recursos" a medida que agregues cards -->
                 <div class="bm-hero__stats" aria-label="Resumen del trimestre">
                     <div class="bm-stat">
                         <span class="bm-stat-value">2</span>
                         <span class="bm-stat-label">Trimestre</span>
                     </div>
                     <div class="bm-stat">
-                        <span class="bm-stat-value">1</span>
-                        <span class="bm-stat-label">Recursos</span>
+                        <span class="bm-stat-value">14</span>
+                        <span class="bm-stat-label">Proyectos</span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ========================================== -->
-        <!-- PROYECTOS / RECURSOS                       -->
+        <!-- SECCIÓN 1: LÓGICA Y ALGORITMIA             -->
         <!-- ========================================== -->
-        <section id="proyectos" class="projects-section" aria-labelledby="proyectos-title">
+        <section id="proyectos" class="projects-section" aria-labelledby="proyectos-title" style="padding-top: 4rem;">
             <div class="projects-header">
-                <h2 id="proyectos-title" class="projects-title">Recursos · Trimestre 2</h2>
+                <h2 id="proyectos-title" class="projects-title">Fundamentos de Programación</h2>
                 <p class="projects-description">
-                    Explora los recursos que componen el segundo trimestre del Tecnólogo
-                    en Análisis y Desarrollo de Software.
+                    Ejercicios prácticos de lógica, pseudocódigo y estructuras de datos implementadas en Python.
                 </p>
             </div>
 
             <div class="q2-grid">            
-
-                <!-- ============================================ -->
-                <!-- CARD 1: Ejercicios de Pseudocódigo           -->
-                <!-- ============================================ -->
+                <!-- CARD 1: Pseudocódigo -->
                 <article class="project-card bm-reveal" id="card-pseudocodigo">
                     <div class="card-image-wrapper">
                         <img src="../Assets/img/trimestre-2/01-speudocodigo.png"
@@ -266,9 +287,7 @@
                     </div>
                 </article>
 
-                <!-- ============================================ -->
-                <!-- CARD 2: Algoritmia y Estructuras de Datos    -->
-                <!-- ============================================ -->
+                <!-- CARD 2: Algoritmia -->
                 <article class="project-card bm-reveal" id="card-algoritmia">
                     <div class="card-image-wrapper">
                         <img src="../Assets/img/trimestre-2/02-algoritmia-y-estructuras-de-datos.PNG"
@@ -304,43 +323,204 @@
                         </a>
                     </div>
                 </article>
+            </div>
+        </section>
 
-                <!-- ============================================ -->
-                <!-- CARD 3: Planeación de Actividades            -->
-                <!-- ============================================ -->
-                <article class="project-card bm-reveal" id="card-planeacion">
+        <!-- ========================================== -->
+        <!-- DIVISOR: PLANEACIÓN                        -->
+        <!-- ========================================== -->
+        <div class="section-divider bm-reveal">
+            <span class="subtitle"><i class="fa-solid fa-list-check me-2"></i> Gestión y Metodologías</span>
+            <h2>Planeación de Actividades de Análisis</h2>
+            <p>Explora los conceptos fundamentales para planificar proyectos informáticos, desde la ingeniería de software y los modelos de ciclo de vida, hasta la implementación de metodologías ágiles como Scrum, XP y RUP.</p>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN 2: PLANEACIÓN (6 Cards)            -->
+        <!-- ========================================== -->
+        <section class="projects-section">
+            <div class="q2-grid">
+                <!-- Card 3 -->
+                <article class="project-card bm-reveal">
                     <div class="card-image-wrapper">
-                        <img src="../Assets/img/trimestre-2/03-planeacion-de-actividades-de-analisis.png"
-                            alt="Portada del proyecto Planeación de Actividades" loading="lazy" decoding="async">
-                        <div class="image-overlay">
-                            <span class="overlay-icon" aria-hidden="true">
-                                <i class="fa-solid fa-calendar-check"></i>
-                            </span>
-                            <span class="overlay-text">Ver proyecto</span>
-                        </div>
-                        <div class="project-badge">Gestión</div>
+                        <img src="../Assets/img/trimestre-2/03-planeacion-de-actividades/01-planear-actividades-analisis.png" alt="Planear Actividades" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-clipboard-list"></i></span><span class="overlay-text">Ver proyecto</span></div>
                     </div>
                     <div class="card-content">
-                        <h3 class="project-name">03 · Planeación de Actividades</h3>
-                        <p class="project-description">
-                            Materiales sobre ingeniería de software, modelos de ciclo de vida, 
-                            metodologías tradicionales (RUP) y ágiles (Scrum, XP), además de 
-                            herramientas para la gestión de proyectos como Jira y Trello.
-                        </p>
-                        <ul class="project-tags">
-                            <li class="tag"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Planeación</li>
-                            <li class="tag"><i class="fa-solid fa-arrows-spin" aria-hidden="true"></i> Scrum</li>
-                            <li class="tag"><i class="fa-solid fa-bolt" aria-hidden="true"></i> Ágil</li>
-                        </ul>
-                        <a href="./03-planeacion-de-actividades/index.html" class="card-button">
-                            <span class="button-icon" aria-hidden="true">
-                                <i class="fa-solid fa-eye"></i>
-                            </span>
-                            Ver proyecto
-                            <span class="button-arrow" aria-hidden="true">
-                                <i class="fa-solid fa-arrow-right"></i>
-                            </span>
-                        </a>
+                        <h3 class="project-name">03 · Planear Actividades</h3>
+                        <p class="project-description">Fundamentos de ingeniería de software, componentes, etapas del desarrollo, la crisis del software y perfiles en proyectos de TI.</p>
+                        <ul class="project-tags"><li class="tag">Ingeniería</li><li class="tag">TI</li></ul>
+                        <a href="./03-planeacion-de-actividades/pages/01-planear-actividades-analisis.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 4 -->
+                <article class="project-card bm-reveal">
+                    <div class="card-image-wrapper">
+                        <img src="../Assets/img/trimestre-2/03-planeacion-de-actividades/02-planificacion-scrum.png" alt="Planificación Scrum" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-arrows-spin"></i></span><span class="overlay-text">Ver proyecto</span></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="project-name">04 · Planificación Scrum</h3>
+                        <p class="project-description">Pilares, roles (PO, SM, Dev Team), eventos (Sprint, Daily) y artefactos (Product Backlog, Incremento) del marco Scrum.</p>
+                        <ul class="project-tags"><li class="tag">Scrum</li><li class="tag">Ágil</li></ul>
+                        <a href="./03-planeacion-de-actividades/pages/02-planificacion-scrum.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 5 -->
+                <article class="project-card bm-reveal">
+                    <div class="card-image-wrapper">
+                        <img src="../Assets/img/trimestre-2/03-planeacion-de-actividades/03-modelos-ciclo-de-vida-software.png" alt="Ciclo de Vida" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-arrows-left-right-to-line"></i></span><span class="overlay-text">Ver proyecto</span></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="project-name">05 · Modelos de Ciclo de Vida</h3>
+                        <p class="project-description">Análisis de modelos: Cascada, V, Iterativo, Incremental, Espiral y Prototipos. Ventajas, desventajas y cuándo utilizarlos.</p>
+                        <ul class="project-tags"><li class="tag">Cascada</li><li class="tag">Espiral</li></ul>
+                        <a href="./03-planeacion-de-actividades/pages/03-modelos-ciclo-de-vida-software.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 6 -->
+                <article class="project-card bm-reveal">
+                    <div class="card-image-wrapper">
+                        <img src="../Assets/img/trimestre-2/03-planeacion-de-actividades/04-proceso-unificado-racional.png" alt="Proceso Unificado (RUP)" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-diagram-project"></i></span><span class="overlay-text">Ver proyecto</span></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="project-name">06 · Proceso Unificado (RUP)</h3>
+                        <p class="project-description">Fases (Incepción, Elaboración, Construcción, Transición), disciplinas y roles de la metodología tradicional pesada RUP.</p>
+                        <ul class="project-tags"><li class="tag">RUP</li><li class="tag">Tradicional</li></ul>
+                        <a href="./03-planeacion-de-actividades/pages/04-proceso-unificado-racional.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 7 -->
+                <article class="project-card bm-reveal">
+                    <div class="card-image-wrapper">
+                        <img src="../Assets/img/trimestre-2/03-planeacion-de-actividades/05-metodologias-agiles.png" alt="Metodologías Ágiles" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-bolt"></i></span><span class="overlay-text">Ver proyecto</span></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="project-name">07 · Metodologías Ágiles</h3>
+                        <p class="project-description">Manifiesto Ágil, Programación Extrema (XP), RAD y Design Thinking. Comparativa para seleccionar la mejor opción.</p>
+                        <ul class="project-tags"><li class="tag">XP</li><li class="tag">Design</li></ul>
+                        <a href="./03-planeacion-de-actividades/pages/05-metodologias-agiles.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 8 -->
+                <article class="project-card bm-reveal">
+                    <div class="card-image-wrapper">
+                        <img src="../Assets/img/trimestre-2/03-planeacion-de-actividades/06-planeacion-proyectos-informaticos-png.PNG" alt="Planeación de Proyectos" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-chart-gantt"></i></span><span class="overlay-text">Ver proyecto</span></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="project-name">08 · Planeación de Proyectos</h3>
+                        <p class="project-description">Elementos del proyecto, administración, estructuras organizacionales, ciclo de planificación y diagramas de Gantt.</p>
+                        <ul class="project-tags"><li class="tag">Gantt</li><li class="tag">Gestión</li></ul>
+                        <a href="./03-planeacion-de-actividades/pages/06-planeacion-proyectos-informaticos.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- DIVISOR: VERIFICACIÓN                      -->
+        <!-- ========================================== -->
+        <div class="section-divider bm-reveal">
+            <span class="subtitle"><i class="fa-solid fa-check-double me-2"></i> Calidad y Consistencia</span>
+            <h2>Verificación de Modelos</h2>
+            <p>Materiales, apuntes y ejercicios relacionados con la verificación y validación de modelos de software. Aborda desde los conceptos fundamentales de verificación hasta casos prácticos y reglas de consistencia en OCL.</p>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN 3: VERIFICACIÓN (6 Cards)          -->
+        <!-- ========================================== -->
+        <section class="projects-section">
+            <div class="q2-grid">
+                <!-- Card 9 -->
+                <article class="project-card bm-reveal">
+                    <div class="card-image-wrapper">
+                        <img src="../Assets/img/trimestre-2/04-verificacion-de-modelos/01-verificacion-modelos.png" alt="Verificación de Modelos" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></span><span class="overlay-text">Ver proyecto</span></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="project-name">09 · Verificación de Modelos</h3>
+                        <p class="project-description">Fundamentos de verificación, reglas de negocio, casos de uso, diagramas de clases y consistencia en el análisis.</p>
+                        <ul class="project-tags"><li class="tag">UML</li><li class="tag">Análisis</li></ul>
+                        <a href="./04-verificacion-de-modelos/pages/01-verificacion-modelos.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 10 -->
+                <article class="project-card bm-reveal">
+                    <div class="card-image-wrapper">
+                        <img src="../Assets/img/trimestre-2/04-verificacion-de-modelos/02-reglas-de-consistencia.png" alt="Reglas de Consistencia" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-scale-balanced"></i></span><span class="overlay-text">Ver proyecto</span></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="project-name">10 · Reglas de Consistencia</h3>
+                        <p class="project-description">Uso de OCL (Object Constraint Language) para verificar la consistencia entre diagramas de clases, casos de uso e interfaces.</p>
+                        <ul class="project-tags"><li class="tag">OCL</li><li class="tag">UML</li></ul>
+                        <a href="./04-verificacion-de-modelos/pages/02-reglas-de-consistencia.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 11 -->
+                <article class="project-card bm-reveal">
+                    <div class="card-image-wrapper">
+                        <img src="../Assets/img/trimestre-2/04-verificacion-de-modelos/03-modelado-de-funciones.png" alt="Modelado de Funciones" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-cubes-stacked"></i></span><span class="overlay-text">Ver proyecto</span></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="project-name">11 · Modelado de Funciones</h3>
+                        <p class="project-description">Requisitos verificables, reglas de negocio, criterios SMART, DFD y el uso de herramientas como DRAW.IO.</p>
+                        <ul class="project-tags"><li class="tag">SMART</li><li class="tag">DFD</li></ul>
+                        <a href="./04-verificacion-de-modelos/pages/03-modelado-de-funciones.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 12 -->
+                <article class="project-card bm-reveal">
+                    <div class="card-image-wrapper">
+                        <img src="../Assets/img/trimestre-2/04-verificacion-de-modelos/04-modelado-de-funciones-caso-clinica-dental.png" alt="Caso Clínica Dental" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-tooth"></i></span><span class="overlay-text">Ver proyecto</span></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="project-name">12 · Caso Clínica Dental</h3>
+                        <p class="project-description">Caso práctico completo de modelado de funciones aplicado a la Clínica Dental Sonrisa Perfecta, con requerimientos y casos de uso.</p>
+                        <ul class="project-tags"><li class="tag">Caso Práctico</li><li class="tag">Requerimientos</li></ul>
+                        <a href="./04-verificacion-de-modelos/pages/04-modelado-de-funciones-caso-clinica-dental.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 13 -->
+                <article class="project-card bm-reveal">
+                    <div class="card-image-wrapper">
+                        <img src="../Assets/img/trimestre-2/04-verificacion-de-modelos/05-recursos.png" alt="Recursos Complementarios" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-book-open"></i></span><span class="overlay-text">Ver proyecto</span></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="project-name">13 · Recursos Complementarios</h3>
+                        <p class="project-description">Recopilación de plataformas de cursos, herramientas (simuladores, APIs), canales de YouTube y guías de inglés técnico.</p>
+                        <ul class="project-tags"><li class="tag">Herramientas</li><li class="tag">Aprendizaje</li></ul>
+                        <a href="./04-verificacion-de-modelos/pages/05-recursos.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                    </div>
+                </article>
+
+                <!-- Card 14 -->
+                <article class="project-card bm-reveal">
+                    <div class="card-image-wrapper">
+                        <img src="../Assets/img/trimestre-2/04-verificacion-de-modelos/06-plantilla-proyectos.png" alt="Plantilla de Proyectos" loading="lazy">
+                        <div class="image-overlay"><span class="overlay-icon"><i class="fa-solid fa-file-lines"></i></span><span class="overlay-text">Ver proyecto</span></div>
+                    </div>
+                    <div class="card-content">
+                        <h3 class="project-name">14 · Plantilla de Proyectos</h3>
+                        <p class="project-description">Guía y plantilla general para documentar proyectos de software, desde la introducción y análisis hasta la implantación.</p>
+                        <ul class="project-tags"><li class="tag">Plantilla</li><li class="tag">Documentación</li></ul>
+                        <a href="./04-verificacion-de-modelos/pages/06-plantilla-proyectos.html" class="card-button">Ver proyecto <i class="fa-solid fa-arrow-right ms-2"></i></a>
                     </div>
                 </article>
             </div>
@@ -350,7 +530,7 @@
     <!-- ============================================== -->
     <!-- FOOTER                                         -->
     <!-- ============================================== -->
-    <footer role="contentinfo" id="footer" class="bg-hero">
+    <footer role="contentinfo" id="footer" class="bg-hero mt-5">
         <style>
             #footer .footer-grid {
                 display: grid;
@@ -439,7 +619,7 @@
                 <ul class="footer-links">
                     <li><a href="../index.html" class="footer-link">Inicio ADSO</a></li>
                     <li><a href="#inicio" class="footer-link">Volver arriba</a></li>
-                    <li><a href="#proyectos" class="footer-link">Recursos</a></li>
+                    <li><a href="#proyectos" class="footer-link">Proyectos</a></li>
                     <li><a href="../sitemap.html" class="footer-link">Mapa de sitio</a></li>
                 </ul>
             </div>
