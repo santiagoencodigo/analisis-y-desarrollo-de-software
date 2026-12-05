@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diseño de Investigación · Trimestre 3 · ADSO</title>
+    <meta name="description" content="Planificación y diseño de una investigación aplicada al desarrollo de software: tipos, métodos, muestreo y técnicas de recolección (Design Thinking).">
+
+    <!-- Anti-FOUC -->
+    <script>try { var t = localStorage.getItem('adso-theme'); if (t && t !== 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+
+    <!-- Fuentes y librerías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto (Ajustados a la profundidad de 3 carpetas) -->
+    <link rel="stylesheet" href="../../../Assets/style.css">
+    <link rel="stylesheet" href="../../../Assets/templates.css">
+
+    <!-- Estilos específicos para esta página -->
+    <style>
+        /* Animación de hover para las filas de las tablas */
+        .bm-table tbody tr {
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        
+        .bm-table tbody tr:hover {
+            background-color: rgba(var(--color-accent-rgb), 0.08) !important;
+            transform: translateX(4px);
+        }
+
+        /* Iconos en los títulos de sección */
+        .section-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-right: 0.75rem;
+            vertical-align: text-bottom;
+        }
+
+        /* Grid para las fases de investigación */
+        .phase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            margin: 1.5rem 0;
+        }
+
+        .phase-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+        }
+
+        .phase-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(var(--color-accent-rgb), 0.5);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .phase-card .number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--color-accent-2);
+            background: rgba(var(--color-accent-2-rgb), 0.1);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .phase-card i {
+            font-size: 2rem;
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .phase-card h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .phase-card p {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            margin: 0;
+        }
+
+        /* Estilo especial para Insights */
+        .insight-box {
+            background: linear-gradient(135deg, rgba(var(--color-accent-2-rgb), 0.1) 0%, var(--color-bg-secondary) 100%);
+            border-left: 4px solid var(--color-accent-2);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        
+        .insight-box i {
+            position: absolute;
+            top: -10px;
+            left: -12px;
+            background: var(--color-bg-primary);
+            color: var(--color-accent-2);
+            font-size: 1.5rem;
+            padding: 4px;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de progreso -->
+    <div class="bm-progress" aria-hidden="true">
+        <div class="bm-progress-bar"></div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0">
+                <a href="../../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt="" class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../../../sitemap.html">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO EDITORIAL -->
+        <section class="bm-hero">
+            <div class="bm-hero__bg">
+                <div class="bm-hero__grid"></div>
+                <div class="bm-hero__glow"></div>
+            </div>
+            <div class="bm-hero__inner">
+                <div class="bm-hero__eyebrow">
+                    <span class="bm-dot"></span> Trimestre 3 · Investigación Aplicada
+                </div>
+                <h1 class="bm-hero__title">
+                    Diseño de <br>
+                    <span class="gradient-text">Investigación</span>
+                </h1>
+                <p class="bm-hero__lead">
+                    Cómo planificar y diseñar una investigación aplicada al desarrollo de software. Abordaje de tipos de investigación, métodos de recolección de datos, diseños y técnicas de muestreo para validar problemas y definir soluciones viables.
+                </p>
+            </div>
+        </section>
+
+        <!-- LAYOUT PRINCIPAL -->
+        <div class="bm-layout">
+            
+            <!-- TABLA DE CONTENIDO (STICKY) -->
+            <aside class="bm-toc" id="bm-toc">
+                <div class="bm-toc__inner">
+                    <div class="bm-toc__header">
+                        <span class="bm-toc__label">En esta página</span>
+                        <button class="bm-toc__toggle" aria-label="Abrir índice" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <nav class="bm-toc__nav">
+                        <ul class="bm-toc__list">
+                            <li><a href="#introduccion" class="bm-toc__link"><span class="bm-toc__num">01</span> Introducción</a></li>
+                            <li><a href="#tipos" class="bm-toc__link"><span class="bm-toc__num">02</span> Tipos de investigación</a></li>
+                            <li><a href="#diseno-metodos" class="bm-toc__link"><span class="bm-toc__num">03</span> Diseño y métodos</a></li>
+                            <li><a href="#muestreo" class="bm-toc__link"><span class="bm-toc__num">04</span> Técnicas de muestreo</a></li>
+                            <li><a href="#planificacion" class="bm-toc__link"><span class="bm-toc__num">05</span> Planificación</a></li>
+                            <li><a href="#tecnicas" class="bm-toc__link"><span class="bm-toc__num">06</span> Recolección de info</a></li>
+                            <li><a href="#aplicacion" class="bm-toc__link"><span class="bm-toc__num">07</span> Aplicación en software</a></li>
+                            <li><a href="#referencias" class="bm-toc__link"><span class="bm-toc__num">08</span> Referencias</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <article class="bm-content">
+                
+                <!-- SECCIÓN 1 -->
+                <section id="introduccion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">01</span>
+                        <h2 class="bm-section__title"><i class="bi bi-compass section-icon"></i> Introducción al diseño</h2>
+                    </div>
+
+                    <p>Una vez que se ha definido el planteamiento del problema, el alcance de la investigación y las preguntas a responder, el siguiente paso es diseñar la forma en que se obtendrá la información necesaria.</p>
+
+                    <div class="bm-callout">
+                        <strong>Diseño de investigación:</strong> Es un plan o estrategia que se desarrolla para obtener la información requerida en una investigación. El investigador combina métodos y técnicas de manera lógica para abordar el problema de forma eficiente.
+                    </div>
+
+                    <div class="bm-callout bm-callout--amber">
+                        <strong>Métodos de investigación:</strong> Son las estrategias, procesos o técnicas utilizadas en la recolección de datos o evidencias para el análisis, con el fin de descubrir información nueva o crear un mejor entendimiento sobre un tema.
+                    </div>
+
+                    <p>En el contexto del desarrollo de software, el diseño de investigación es crucial porque permite validar que el problema existe, entender las necesidades reales de los usuarios y definir requisitos basados en evidencia, no en suposiciones.</p>
+                </section>
+
+                <!-- SECCIÓN 2 -->
+                <section id="tipos" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">02</span>
+                        <h2 class="bm-section__title"><i class="bi bi-diagram-3 section-icon"></i> Tipos de investigación</h2>
+                    </div>
+
+                    <h3>2.1 Según sus datos empleados</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cualitativa</td>
+                                        <td>Se enfoca en entender palabras, ideas y experiencias. Utiliza preguntas abiertas, entrevistas, observaciones y estudios de caso. Es flexible y depende del juicio del investigador.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cuantitativa</td>
+                                        <td>Se enfoca en números y estadísticas para entender frecuencias, promedios y correlaciones. Utiliza encuestas estructuradas, experimentos y muestreo probabilístico.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mixta</td>
+                                        <td>Combina enfoques cualitativos y cuantitativos. Es el enfoque más común en investigaciones aplicadas, ya que permite obtener tanto datos medibles como percepciones profundas.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>2.2 Según su propósito</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Investigación aplicada</td>
+                                        <td>Busca encontrar estrategias para lograr un objetivo específico y ponerlo en práctica.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Investigación aplicada tecnológica</td>
+                                        <td>Se utiliza para generar nuevo conocimiento y ponerlo en práctica con el propósito de favorecer la vida de las personas. Es el tipo más relevante para el desarrollo de software.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>2.3 Según su profundidad</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Investigación exploratoria</td>
+                                        <td>Busca identificar y comprender un fenómeno poco documentado. Es el primer acercamiento a un problema.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Investigación descriptiva</td>
+                                        <td>Se enfoca en realizar un informe detallado sobre el fenómeno de estudio, sus características y configuración. No le importan ni las causas ni las consecuencias, solo quiere tener una visión clara para entender su naturaleza.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>2.4 Según la manipulación de variables</h3>
+                    <div class="bm-callout">
+                        <strong>Investigación no experimental:</strong> El investigador no puede controlar, manipular o alterar las variables. Se basa en la interpretación, la observación o las interacciones para llegar a una conclusión.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 3 -->
+                <section id="diseno-metodos" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">03</span>
+                        <h2 class="bm-section__title"><i class="bi bi-sliders section-icon"></i> Diseño y métodos</h2>
+                    </div>
+
+                    <h3>3.1 Métodos de análisis cualitativo</h3>
+                    <p>El análisis cualitativo se usa para entender palabras, ideas y experiencias. Se aplica a información recolectada de preguntas abiertas en encuestas, entrevistas, reseñas literarias, estudios de caso y otras fuentes textuales.</p>
+                    <ul class="bm-list">
+                        <li>Utiliza métodos de muestreo no probabilísticos.</li>
+                        <li>Es flexible y depende del juicio del investigador.</li>
+                        <li>Requiere reflexión cuidadosa sobre las elecciones y suposiciones.</li>
+                    </ul>
+
+                    <h3>3.2 Métodos de análisis cuantitativo</h3>
+                    <p>El análisis cuantitativo usa números y estadísticas para entender frecuencias, promedios y correlaciones (en estudios descriptivos) o relaciones de causa y efecto (en experimentos).</p>
+                    <ul class="bm-list">
+                        <li>Utiliza métodos de muestreo probabilístico (aleatorio).</li>
+                        <li>Los datos se recolectan y analizan en forma estadística válida.</li>
+                        <li>Permite generalizar resultados a poblaciones más amplias.</li>
+                    </ul>
+
+                    <h3>3.3 Enfoque mixto</h3>
+                    <p>El enfoque mixto combina métodos cualitativos y cuantitativos, permitiendo:</p>
+                    <ul class="bm-list">
+                        <li>Obtener datos medibles (cuantitativos) y percepciones profundas (cualitativos).</li>
+                        <li>Validar hallazgos desde múltiples perspectivas.</li>
+                        <li>Abordar problemas complejos desde diferentes ángulos.</li>
+                    </ul>
+
+                    <div class="bm-callout bm-callout--green">
+                        <strong>Recomendación:</strong> Para proyectos de software, el enfoque mixto es el más adecuado, ya que permite cuantificar necesidades (ej. porcentaje de usuarios que experimentan un problema) y al mismo tiempo entender las razones detrás de esas necesidades.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 4 -->
+                <section id="muestreo" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">04</span>
+                        <h2 class="bm-section__title"><i class="bi bi-people section-icon"></i> Técnicas de muestreo</h2>
+                    </div>
+
+                    <p>El <strong>muestreo no probabilístico</strong> es una técnica en la que el investigador selecciona muestras basadas en un juicio subjetivo, no al azar. Es más útil para estudios exploratorios y cuando no es posible extraer una muestra aleatoria por consideraciones de tiempo o costo.</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Descripción</th>
+                                        <th>Ejemplo en proyectos de software</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Muestreo por conveniencia</td>
+                                        <td>Se seleccionan sujetos disponibles fácilmente por su velocidad, costo-efectividad y facilidad de acceso.</td>
+                                        <td>Encuestar a compañeros de clase o colegas de trabajo.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Muestreo consecutivo</td>
+                                        <td>Se elige una persona o grupo, se investiga durante un periodo, se analizan resultados y se pasa a otro sujeto o grupo si es necesario.</td>
+                                        <td>Realizar entrevistas piloto con un usuario, ajustar el instrumento y luego aplicar a más usuarios.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Muestreo por cuotas</td>
+                                        <td>Se divide la población en temas o grupos y se selecciona una muestra de cada grupo.</td>
+                                        <td>Asegurar que la muestra incluya usuarios de diferentes roles (administradores, operarios, clientes).</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Muestreo intencional</td>
+                                        <td>Los investigadores eligen solo a quienes creen que son los adecuados según atributos y representación de la población.</td>
+                                        <td>Seleccionar a usuarios con experiencia previa en el problema para obtener información más rica.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Muestreo de bola de nieve</td>
+                                        <td>Se pide a los sujetos adecuados que ayuden a buscar a sujetos similares, formando una muestra de buen tamaño.</td>
+                                        <td>Contactar a un usuario experto que recomiende a otros usuarios con características similares.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 5 -->
+                <section id="planificacion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">05</span>
+                        <h2 class="bm-section__title"><i class="bi bi-lightbulb section-icon"></i> Planificación de métodos</h2>
+                    </div>
+
+                    <p>Planificar los métodos de investigación implica seleccionar las herramientas más adecuadas para responder las preguntas planteadas. En el contexto del <strong>Design Thinking</strong>, la fase de inspiración se recorre en cuatro pasos:</p>
+
+                    <div class="phase-grid">
+                        <div class="phase-card">
+                            <span class="number">PASO 1</span>
+                            <i class="bi bi-question-circle"></i>
+                            <h4>Entender el reto</h4>
+                            <p>¿Qué quiero solucionar? ¿Qué sé? ¿Qué no sé? ¿Cuáles son las barreras?</p>
+                        </div>
+                        <div class="phase-card">
+                            <span class="number">PASO 2</span>
+                            <i class="bi bi-tools"></i>
+                            <h4>Seleccionar métodos</h4>
+                            <p>Entrevistas, encuestas, observación, benchmarking, diarios de usuario, mapas de empatía.</p>
+                        </div>
+                        <div class="phase-card">
+                            <span class="number">PASO 3</span>
+                            <i class="bi bi-play-circle"></i>
+                            <h4>Ejecutar</h4>
+                            <p>Aplicar métodos, ser flexible, registrar información y buscar patrones.</p>
+                        </div>
+                        <div class="phase-card">
+                            <span class="number">PASO 4</span>
+                            <i class="bi bi-stars"></i>
+                            <h4>Capturar Insights</h4>
+                            <p>Revelaciones clave que dan visibilidad y claridad a información oculta.</p>
+                        </div>
+                    </div>
+
+                    <div class="insight-box">
+                        <i class="bi bi-lightbulb-fill"></i>
+                        <h4 class="h6 fw-bold mb-2 text-warning">¿Qué es un Insight?</h4>
+                        <p class="mb-0 text-light">Un insight no es solo un dato, es una interpretación que abre nuevas posibilidades. Por ejemplo, no es suficiente saber que "los usuarios pierden sus hojas", el insight es que "los usuarios necesitan un respaldo digital de su información porque confían más en lo que está en su teléfono que en un papel".</p>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 6 -->
+                <section id="tecnicas" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">06</span>
+                        <h2 class="bm-section__title"><i class="bi bi-clipboard-data section-icon"></i> Técnicas de recolección</h2>
+                    </div>
+
+                    <h3>6.1 Entrevistas</h3>
+                    <p>Las entrevistas son el corazón del proceso de Design Thinking. Debes aprender de la gente, porque cada persona es experta en su vida y en lo que siente.</p>
+                    <ol class="bm-list bm-list--ordered">
+                        <li>Definir la audiencia objetivo.</li>
+                        <li>Crear una guía de entrevistas (preguntas abiertas, no sesgadas).</li>
+                        <li>Realizar la entrevista en un ambiente cómodo.</li>
+                        <li>Registrar las respuestas (notas, audio, video).</li>
+                    </ol>
+                    <div class="bm-callout">
+                        <strong>Consejo:</strong> Las entrevistas deben ser conversaciones, no interrogatorios. El objetivo es entender, no juzgar.
+                    </div>
+
+                    <h3>6.2 Aprender de los expertos</h3>
+                    <p>Identificar a expertos en la materia y planificar una conversación para aprender de su experiencia. Úsalo cuando necesites entender un tema complejo o cuando los usuarios no tengan claridad.</p>
+
+                    <h3>6.3 Inmersión en el contexto</h3>
+                    <p>Una forma ideal para entender una situación es vivirla por ti mismo. Planifica las observaciones, identifica variables y realiza un <strong>Customer Journey Map</strong> (mapa de la experiencia vivida).</p>
+
+                    <h3>6.4 Inspiración por analogía</h3>
+                    <p>Se pueden encontrar paralelismos que ayuden a encontrar nuevas ideas. Realiza un brainstorming de experiencias análogas, busca situaciones similares y experimenta para capturar aprendizajes.</p>
+
+                    <h3>6.5 Otras técnicas</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Técnica</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Diario de usuario</td>
+                                        <td>Registro de comportamientos y experiencias diarias.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Un día de fotos</td>
+                                        <td>El usuario documenta visualmente su experiencia.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>What, how, why</td>
+                                        <td>Observaciones concretas de una situación.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Mapa de empatía</td>
+                                        <td>Comportamientos y sentimientos para entender al usuario.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 7 -->
+                <section id="aplicacion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">07</span>
+                        <h2 class="bm-section__title"><i class="bi bi-code-square section-icon"></i> Aplicación en software</h2>
+                    </div>
+
+                    <p>Los conceptos de diseño de investigación y planificación de métodos se aplican directamente al desarrollo de software en las siguientes etapas:</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Etapa del proyecto</th>
+                                        <th>Aplicación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Elicitación de requisitos</td>
+                                        <td>Entrevistas, encuestas y observación para entender necesidades reales.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Validación de problemas</td>
+                                        <td>Investigación descriptiva para confirmar que el problema existe y es significativo.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Diseño de solución</td>
+                                        <td>Prototipado y pruebas de usabilidad con usuarios reales.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Evaluación de impacto</td>
+                                        <td>Análisis de datos para medir la efectividad de la solución.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bm-callout bm-callout--amber mt-4">
+                        <strong>Conexión:</strong> En el documento anterior se abordó el "por qué" investigar y la estructura general. Este documento complementa ese enfoque al explicar el <strong>"cómo"</strong> diseñar y planificar la investigación.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 8 -->
+                <section id="referencias" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">08</span>
+                        <h2 class="bm-section__title"><i class="bi bi-link-45deg section-icon"></i> Referencias</h2>
+                    </div>
+
+                    <ul class="bm-list">
+                        <li>Muguira, A. (s.f). <em>Tipos de investigación y sus características</em>: https://www.questionpro.com/blog/es/tipos-de-investigacion-de-mercados/</li>
+                        <li>Sánchez, P. (s.f). <em>Métodos de investigación: Qué son y cómo elegirlos</em>: https://www.questionpro.com/blog/es/metodos-de-investigacion/</li>
+                    </ul>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Botón volver arriba -->
+    <button class="bm-top" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../Assets/templates.js"></script>
+
+</body>
+
+</html>
