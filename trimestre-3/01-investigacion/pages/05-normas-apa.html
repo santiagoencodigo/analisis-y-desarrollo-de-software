@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Normas APA (7ª edición) · Trimestre 3 · ADSO</title>
+    <meta name="description" content="Guía práctica sobre las Normas APA (7ª edición) aplicadas a informes de investigación en desarrollo de software. Simulación visual incluida.">
+
+    <!-- Anti-FOUC -->
+    <script>try { var t = localStorage.getItem('adso-theme'); if (t && t !== 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+
+    <!-- Fuentes y librerías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto (Ajustados a la profundidad de 3 carpetas) -->
+    <link rel="stylesheet" href="../../../Assets/style.css">
+    <link rel="stylesheet" href="../../../Assets/templates.css">
+
+    <!-- Estilos específicos para esta página -->
+    <style>
+        /* Animación de hover para las filas de las tablas */
+        .bm-table tbody tr {
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        
+        .bm-table tbody tr:hover {
+            background-color: rgba(var(--color-accent-rgb), 0.08) !important;
+            transform: translateX(4px);
+        }
+
+        /* Iconos en los títulos de sección */
+        .section-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-right: 0.75rem;
+            vertical-align: text-bottom;
+        }
+
+        /* =========================================
+           SIMULADOR DE NORMAS APA (CSS Embebido)
+           ========================================= */
+        .apa-simulation {
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+            border-radius: 8px;
+            padding: 2.54rem; /* Simula 1 pulgada de margen */
+            margin: 2rem 0;
+            position: relative;
+            font-family: 'Times New Roman', Times, serif; /* Tipografía APA */
+            font-size: 1.05rem; /* ~12pt */
+            line-height: 2; /* Doble espacio */
+            text-align: left; /* Alineado a la izquierda */
+            color: var(--color-text-primary);
+        }
+
+        .apa-simulation::before {
+            content: 'Documento de ejemplo (APA 7)';
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--color-accent);
+            color: #fff;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Número de página (esquina superior derecha) */
+        .apa-simulation .page-number {
+            position: absolute;
+            top: 1rem;
+            right: 2.54rem;
+            font-size: 0.9rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Párrafos con sangría de primera línea */
+        .apa-simulation p {
+            text-indent: 1.27cm; /* Media pulgada */
+            margin-bottom: 0;
+        }
+
+        /* Estilos de Títulos APA */
+        .apa-sim-h1 {
+            text-align: center;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            margin-bottom: 0;
+        }
+        .apa-sim-h2 {
+            text-align: left;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            margin-bottom: 0;
+        }
+        .apa-sim-h3 {
+            text-align: left;
+            font-weight: bold;
+            font-style: italic;
+            margin-top: 1.5rem;
+            margin-bottom: 0;
+        }
+        .apa-sim-h4 {
+            text-align: left;
+            font-weight: bold;
+            text-indent: 1.27cm;
+            margin-top: 1.5rem;
+            margin-bottom: 0;
+        }
+        .apa-sim-h5 {
+            text-align: left;
+            font-weight: bold;
+            font-style: italic;
+            text-indent: 1.27cm;
+            margin-top: 1.5rem;
+            margin-bottom: 0;
+        }
+
+        /* Tablas APA */
+        .apa-table-title {
+            font-weight: bold;
+            text-align: left;
+            margin-top: 1.5rem;
+            margin-bottom: 0;
+        }
+        .apa-table-subtitle {
+            font-style: italic;
+            text-align: left;
+            margin-bottom: 0.5rem;
+        }
+        .apa-sim-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        .apa-sim-table th {
+            border-top: 2px solid var(--color-text-primary);
+            border-bottom: 1px solid var(--color-text-primary);
+            padding: 0.5rem;
+            text-align: left;
+            text-transform: uppercase;
+            font-weight: normal;
+        }
+        .apa-sim-table td {
+            padding: 0.5rem;
+            border-bottom: 1px solid rgba(var(--color-text-secondary-rgb), 0.2);
+        }
+        .apa-sim-table tr:last-child td {
+            border-bottom: 2px solid var(--color-text-primary);
+        }
+        
+        /* Nota al pie de tabla */
+        .apa-sim-note {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            text-indent: 0;
+        }
+
+        /* Referencias con sangría francesa */
+        .apa-sim-ref {
+            padding-left: 1.27cm;
+            text-indent: -1.27cm;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Diagrama de IA */
+        .ai-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            background: var(--color-bg-secondary);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+            margin: 1.5rem 0;
+        }
+        .ai-node {
+            flex: 1;
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-accent);
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            min-width: 120px;
+            position: relative;
+        }
+        .ai-arrow {
+            color: var(--color-accent);
+            font-size: 1.5rem;
+        }
+        @media (max-width: 768px) {
+            .ai-diagram { flex-direction: column; }
+            .ai-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de progreso -->
+    <div class="bm-progress" aria-hidden="true">
+        <div class="bm-progress-bar"></div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0">
+                <a href="../../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt="" class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../../../sitemap.html">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO EDITORIAL -->
+        <section class="bm-hero">
+            <div class="bm-hero__bg">
+                <div class="bm-hero__grid"></div>
+                <div class="bm-hero__glow"></div>
+            </div>
+            <div class="bm-hero__inner">
+                <div class="bm-hero__eyebrow">
+                    <span class="bm-dot"></span> Trimestre 3 · Investigación Aplicada
+                </div>
+                <h1 class="bm-hero__title">
+                    Normas <span class="gradient-text">APA (7ª edición)</span>
+                </h1>
+                <p class="bm-hero__lead">
+                    Guía práctica sobre el estándar de la American Psychological Association para la presentación de informes de investigación en el contexto del desarrollo de software.
+                </p>
+            </div>
+        </section>
+
+        <!-- LAYOUT PRINCIPAL -->
+        <div class="bm-layout">
+            
+            <!-- TABLA DE CONTENIDO (STICKY) -->
+            <aside class="bm-toc" id="bm-toc">
+                <div class="bm-toc__inner">
+                    <div class="bm-toc__header">
+                        <span class="bm-toc__label">En esta página</span>
+                        <button class="bm-toc__toggle" aria-label="Abrir índice" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <nav class="bm-toc__nav">
+                        <ul class="bm-toc__list">
+                            <li><a href="#formato" class="bm-toc__link"><span class="bm-toc__num">01</span> Formato general</a></li>
+                            <li><a href="#niveles" class="bm-toc__link"><span class="bm-toc__num">02</span> Niveles de títulos</a></li>
+                            <li><a href="#citas" class="bm-toc__link"><span class="bm-toc__num">03</span> Citas y referencias</a></li>
+                            <li><a href="#tablas" class="bm-toc__link"><span class="bm-toc__num">04</span> Tablas y figuras</a></li>
+                            <li><a href="#bibliografia" class="bm-toc__link"><span class="bm-toc__num">05</span> Lista de referencias</a></li>
+                            <li><a href="#ia" class="bm-toc__link"><span class="bm-toc__num">06</span> Uso de IA (ChatGPT)</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <article class="bm-content">
+                
+                <!-- SECCIÓN 1 -->
+                <section id="formato" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">01</span>
+                        <h2 class="bm-section__title"><i class="bi bi-file-earmark-text section-icon"></i> Formato general</h2>
+                    </div>
+
+                    <h3>1.1 Papel y márgenes</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Elemento</th>
+                                        <th>Especificación</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Tamaño de papel</td>
+                                        <td>Carta (21.59 cm × 27.94 cm)</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Márgenes</td>
+                                        <td>2.54 cm en todos los lados (superior, inferior, derecho, izquierdo)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>1.2 Tipografía</h3>
+                    <p>La 7ª edición permite varias fuentes. Se recomienda <strong>Times New Roman de 12 puntos</strong> por su legibilidad y aceptación académica. Otras opciones válidas incluyen Calibri (11 pt), Arial (11 pt), Lucida Sans Unicode (10 pt) o Georgia (11 pt).</p>
+
+                    <h3>1.3 Espaciado y alineación (Simulación visual)</h3>
+                    <p>A continuación, se muestra cómo debe verse un párrafo bajo las normas APA estrictas:</p>
+                    
+                    <div class="apa-simulation">
+                        <span class="page-number">1</span>
+                        <div class="apa-sim-h1">Título del Trabajo de Investigación</div>
+                        
+                        <p>Este es un ejemplo de un párrafo redactado bajo las normas APA. Como se puede observar, el texto tiene un interlineado doble, está alineado a la izquierda (no justificado) y la primera línea de cada párrafo cuenta con una sangría de 1.27 centímetros (media pulgada). Es importante recordar que no se debe utilizar la barra espaciadora para crear esta sangría, sino la configuración del procesador de texto.</p>
+                        
+                        <p>El objetivo de estas reglas es garantizar la uniformidad y claridad en la comunicación científica, permitiendo que cualquier lector pueda enfocarse en el contenido sin distracciones visuales. Además, el uso correcto de los márgenes de 2.54 cm asegura un espacio en blanco adecuado para la lectura y la impresión.</p>
+                    </div>
+
+                    <h3>1.5 Portada</h3>
+                    <p>La portada debe incluir el título (en negrita, centrado, minúsculas excepto iniciales), nombres del estudiante e instructor, e institución. <strong>No</strong> debe tener logos, bordes, marcas de agua ni colores.</p>
+                </section>
+
+                <!-- SECCIÓN 2 -->
+                <section id="niveles" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">02</span>
+                        <h2 class="bm-section__title"><i class="bi bi-list-ol section-icon"></i> Estilos de títulos y niveles</h2>
+                    </div>
+
+                    <p>Las normas APA definen cinco niveles de títulos. Los conectores (y, de, para) no llevan mayúscula.</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nivel</th>
+                                        <th>Formato</th>
+                                        <th>Alineación</th>
+                                        <th>Negrita</th>
+                                        <th>Cursiva</th>
+                                        <th>Sangría</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Título en Mayúsculas</td>
+                                        <td>Centrado</td>
+                                        <td>Sí</td>
+                                        <td>No</td>
+                                        <td>No</td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Título en Mayúsculas</td>
+                                        <td>Izquierda</td>
+                                        <td>Sí</td>
+                                        <td>No</td>
+                                        <td>No</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Título en Mayúsculas</td>
+                                        <td>Izquierda</td>
+                                        <td>Sí</td>
+                                        <td>Sí</td>
+                                        <td>No</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4</td>
+                                        <td>Título en Mayúsculas</td>
+                                        <td>Izquierda</td>
+                                        <td>Sí</td>
+                                        <td>No</td>
+                                        <td>1.27 cm</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5</td>
+                                        <td>Título en Mayúsculas</td>
+                                        <td>Izquierda</td>
+                                        <td>Sí</td>
+                                        <td>Sí</td>
+                                        <td>1.27 cm</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p>Veamos cómo se aplican en un documento real:</p>
+                    <div class="apa-simulation">
+                        <div class="apa-sim-h1">Nivel 1: Centrado, Negrita</div>
+                        <p>Texto del párrafo después del título de nivel 1.</p>
+                        
+                        <div class="apa-sim-h2">Nivel 2: Alineado a la izquierda, Negrita</div>
+                        <p>Texto del párrafo después del título de nivel 2.</p>
+
+                        <div class="apa-sim-h3">Nivel 3: Alineado a la izquierda, Negrita y Cursiva</div>
+                        <p>Texto del párrafo después del título de nivel 3.</p>
+
+                        <div class="apa-sim-h4">Nivel 4: Sangría, Negrita, punto final. Texto continúa aquí.</div>
+
+                        <div class="apa-sim-h5">Nivel 5: Sangría, Negrita, Cursiva, punto final. Texto continúa aquí.</div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 3 -->
+                <section id="citas" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">03</span>
+                        <h2 class="bm-section__title"><i class="bi bi-quote section-icon"></i> Citas y referencias</h2>
+                    </div>
+
+                    <h3>3.1 Citas en el texto</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Formato</th>
+                                        <th>Ejemplo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cita narrativa</td>
+                                        <td>El autor se menciona en la oración, seguido del año entre paréntesis.</td>
+                                        <td><em>Según Pérez (2023), la transformación digital...</em></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cita parentética</td>
+                                        <td>El autor y el año se colocan entre paréntesis al final de la oración.</td>
+                                        <td><em>La transformación digital ha revolucionado la educación (Pérez, 2023).</em></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>3.2 Citas textuales</h3>
+                    <p>Las citas de <strong>menos de 40 palabras</strong> se integran en el texto entre comillas dobles. Las de <strong>40 palabras o más</strong> se escriben en un bloque independiente, sin comillas, con sangría de 1.27 cm y a espacio y medio (1.5).</p>
+                </section>
+
+                <!-- SECCIÓN 4 -->
+                <section id="tablas" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">04</span>
+                        <h2 class="bm-section__title"><i class="bi bi-table section-icon"></i> Tablas y figuras</h2>
+                    </div>
+
+                    <p>El formato APA para tablas requiere un número en negrita, un título en cursiva y una nota al pie. <strong>No se deben usar bordes verticales</strong>.</p>
+
+                    <div class="apa-simulation">
+                        <div class="apa-table-title">Tabla 1</div>
+                        <div class="apa-table-subtitle">Ejemplo de tabla corta o con poca información</div>
+                        
+                        <table class="apa-sim-table">
+                            <thead>
+                                <tr>
+                                    <th>Intervalo de edades</th>
+                                    <th>F</th>
+                                    <th>M</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1 a 2 años</td>
+                                    <td>23</td>
+                                    <td>19</td>
+                                    <td>42</td>
+                                </tr>
+                                <tr>
+                                    <td>3 a 4 años</td>
+                                    <td>31</td>
+                                    <td>27</td>
+                                    <td>58</td>
+                                </tr>
+                                <tr>
+                                    <td>5 a 6 años</td>
+                                    <td>38</td>
+                                    <td>33</td>
+                                    <td>71</td>
+                                </tr>
+                                <tr>
+                                    <td>7 a 8 años</td>
+                                    <td>51</td>
+                                    <td>48</td>
+                                    <td>99</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="apa-sim-note"><em>Nota.</em> Esta tabla muestra el intervalo de años y géneros encontrados en el estudio de caso. Fuente: Autoría propia.</div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 5 -->
+                <section id="bibliografia" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">05</span>
+                        <h2 class="bm-section__title"><i class="bi bi-journal-bookmark section-icon"></i> Lista de referencias</h2>
+                    </div>
+
+                    <p>La lista va al final del documento, en página separada, título centrado en negrita. Debe tener <strong>sangría francesa</strong> (primera línea al margen, siguientes con sangría de 1.27 cm) y orden alfabético.</p>
+
+                    <div class="apa-simulation">
+                        <div class="apa-sim-h1">Referencias</div>
+                        <div class="apa-sim-ref">Apellido, A. A. (Año). <em>Título del libro</em>. Editorial.</div>
+                        <div class="apa-sim-ref">Apellido, A. A. (Año). Título del artículo. <em>Nombre de la Revista</em>, <em>volumen</em>(número), páginas.</div>
+                        <div class="apa-sim-ref">Nombre de la Institución. (Año). <em>Título del documento</em>. Recuperado de https://www.ejemplo.com</div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 6 -->
+                <section id="ia" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">06</span>
+                        <h2 class="bm-section__title"><i class="bi bi-robot section-icon"></i> Uso de IA en investigaciones</h2>
+                    </div>
+
+                    <p>La inteligencia artificial (como ChatGPT) debe ser una <strong>herramienta de apoyo</strong>, no un sustituto del pensamiento crítico. El modelo ideal de uso es:</p>
+
+                    <div class="ai-diagram">
+                        <div class="ai-node">
+                            <i class="bi bi-pencil-square d-block mb-2 fs-4 text-accent"></i>
+                            Redacción generada por IA
+                        </div>
+                        <i class="bi bi-arrow-right ai-arrow"></i>
+                        <div class="ai-node">
+                            <i class="bi bi-eye d-block mb-2 fs-4 text-accent"></i>
+                            Lectura (revisión, análisis)
+                        </div>
+                        <i class="bi bi-arrow-right ai-arrow"></i>
+                        <div class="ai-node">
+                            <i class="bi bi-search d-block mb-2 fs-4 text-accent"></i>
+                            Verificación (fundamentación)
+                        </div>
+                    </div>
+                    <p class="text-center text-muted" style="font-size: 0.9rem;">El resultado final es <strong>Nuevo conocimiento validado y enriquecido</strong>.</p>
+
+                    <h3>Cómo citar ChatGPT</h3>
+                    <div class="bm-callout">
+                        <strong>En el texto:</strong> <br>
+                        "El texto generado por ChatGPT indicó que, se trata de una pregunta clásica... (OpenAI, 2023)."
+                    </div>
+                    <div class="bm-callout bm-callout--amber">
+                        <strong>En la lista de referencias:</strong> <br>
+                        OpenAI. (2023). ChatGPT (versión del 15 de julio) [Modelo de lenguaje de gran tamaño]. https://chat.openai.com/chat
+                    </div>
+
+                    <h4>Buenas prácticas con IA</h4>
+                    <ul class="bm-list">
+                        <li><strong>Contrastar fuentes:</strong> Verificar la información con fuentes confiables.</li>
+                        <li><strong>Análisis crítico:</strong> Evaluar las respuestas antes de incorporarlas.</li>
+                        <li><strong>Solicitudes concretas:</strong> Formular preguntas específicas.</li>
+                        <li><strong>Inspiración, no competencia:</strong> Usarlo como apoyo, no como reemplazo.</li>
+                    </ul>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Botón volver arriba -->
+    <button class="bm-top" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../Assets/templates.js"></script>
+
+</body>
+
+</html>
