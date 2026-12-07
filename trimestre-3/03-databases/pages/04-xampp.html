@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>XAMPP y Bases de Datos · Trimestre 3 · ADSO</title>
+    <meta name="description" content="Apuntes personales sobre XAMPP: instalación, configuración, MariaDB, MySQL Workbench, normalización, archivos .sql, consola y sintaxis SQL.">
+
+    <!-- Anti-FOUC -->
+    <script>try { var t = localStorage.getItem('adso-theme'); if (t && t !== 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+
+    <!-- Fuentes y librerías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto (Ajustados a la profundidad de 3 carpetas) -->
+    <link rel="stylesheet" href="../../../Assets/style.css">
+    <link rel="stylesheet" href="../../../Assets/templates.css">
+
+    <!-- Estilos específicos para esta página -->
+    <style>
+        /* Animación de hover para las filas de las tablas */
+        .bm-table tbody tr {
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        
+        .bm-table tbody tr:hover {
+            background-color: rgba(var(--color-accent-rgb), 0.08) !important;
+            transform: translateX(4px);
+        }
+
+        /* Iconos en los títulos de sección */
+        .section-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-right: 0.75rem;
+            vertical-align: text-bottom;
+        }
+
+        /* Bloques de código y ASCII */
+        .bm-content pre {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--color-text-primary);
+        }
+        
+        .bm-content code {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.85em;
+            background: rgba(var(--color-text-secondary-rgb), 0.1);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            color: var(--color-accent-2);
+        }
+        
+        .bm-content pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        /* Tarjetas para conceptos */
+        .concept-card {
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-left: 4px solid var(--color-accent);
+            border-radius: 0 8px 8px 0;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .concept-card:hover {
+            background: var(--color-bg-primary);
+            border-color: var(--color-accent-2);
+            transform: translateX(5px);
+        }
+
+        .concept-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de progreso -->
+    <div class="bm-progress" aria-hidden="true">
+        <div class="bm-progress-bar"></div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0">
+                <a href="../../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt="" class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../../../sitemap.html">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO EDITORIAL -->
+        <section class="bm-hero">
+            <div class="bm-hero__bg">
+                <div class="bm-hero__grid"></div>
+                <div class="bm-hero__glow"></div>
+            </div>
+            <div class="bm-hero__inner">
+                <div class="bm-hero__eyebrow">
+                    <span class="bm-dot"></span> Trimestre 3 · Bases de Datos
+                </div>
+                <h1 class="bm-hero__title">
+                    XAMPP y <br>
+                    <span class="gradient-text">Bases de Datos</span>
+                </h1>
+                <p class="bm-hero__lead">
+                    Apuntes personales sobre XAMPP enfocados en comprender su uso dentro del entorno de desarrollo de bases de datos. Instalación, configuración y manejo de MySQL/MariaDB localmente.
+                </p>
+            </div>
+        </section>
+
+        <!-- LAYOUT PRINCIPAL -->
+        <div class="bm-layout">
+            
+            <!-- TABLA DE CONTENIDO (STICKY) -->
+            <aside class="bm-toc" id="bm-toc">
+                <div class="bm-toc__inner">
+                    <div class="bm-toc__header">
+                        <span class="bm-toc__label">En esta página</span>
+                        <button class="bm-toc__toggle" aria-label="Abrir índice" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <nav class="bm-toc__nav">
+                        <ul class="bm-toc__list">
+                            <li><a href="#introduccion" class="bm-toc__link"><span class="bm-toc__num">01</span> Introducción a XAMPP</a></li>
+                            <li><a href="#que-es-bd" class="bm-toc__link"><span class="bm-toc__num">02</span> ¿Qué es una base de datos?</a></li>
+                            <li><a href="#entorno" class="bm-toc__link"><span class="bm-toc__num">03</span> Entorno de desarrollo</a></li>
+                            <li><a href="#mariadb" class="bm-toc__link"><span class="bm-toc__num">04</span> MariaDB</a></li>
+                            <li><a href="#workbench" class="bm-toc__link"><span class="bm-toc__num">05</span> MySQL Workbench</a></li>
+                            <li><a href="#normalizacion" class="bm-toc__link"><span class="bm-toc__num">06</span> Normalización</a></li>
+                            <li><a href="#archivo-sql" class="bm-toc__link"><span class="bm-toc__num">07</span> El archivo .sql</a></li>
+                            <li><a href="#consola" class="bm-toc__link"><span class="bm-toc__num">08</span> Consola SQL</a></li>
+                            <li><a href="#sintaxis" class="bm-toc__link"><span class="bm-toc__num">09</span> Sintaxis SQL</a></li>
+                            <li><a href="#procedimientos" class="bm-toc__link"><span class="bm-toc__num">10</span> Procedimientos</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <article class="bm-content">
+                
+                <!-- SECCIÓN 1 -->
+                <section id="introduccion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">01</span>
+                        <h2 class="bm-section__title"><i class="bi bi-box-seam section-icon"></i> Introducción a XAMPP</h2>
+                    </div>
+
+                    <p>XAMPP es un paquete de software que permite crear un <strong>servidor local</strong> en tu propio computador. Su principal función es ofrecer un entorno completo para desarrollar, probar y ejecutar sitios web o aplicaciones sin necesidad de tener una conexión a un servidor real en Internet.</p>
+                    
+                    <p>El nombre <strong>XAMPP</strong> proviene de sus componentes principales:</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Letra</th>
+                                        <th>Componente</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>X</td>
+                                        <td>Cross-platform</td>
+                                        <td>Funciona en varios sistemas operativos (Windows, Linux, Mac).</td>
+                                    </tr>
+                                    <tr>
+                                        <td>A</td>
+                                        <td>Apache</td>
+                                        <td>Servidor web que muestra las páginas.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M</td>
+                                        <td>MySQL / MariaDB</td>
+                                        <td>Sistema de gestión de bases de datos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>P</td>
+                                        <td>PHP</td>
+                                        <td>Lenguaje de programación que se ejecuta en el servidor.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>P</td>
+                                        <td>Perl</td>
+                                        <td>Otro lenguaje incluido para ciertos proyectos.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bm-callout">
+                        XAMPP convierte tu computadora en un <strong>laboratorio de desarrollo web</strong>, donde puedes crear y probar proyectos con PHP y bases de datos MySQL de manera segura, rápida y sin necesidad de estar en línea.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 2 -->
+                <section id="que-es-bd" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">02</span>
+                        <h2 class="bm-section__title"><i class="bi bi-hdd-network section-icon"></i> ¿Qué es una base de datos?</h2>
+                    </div>
+
+                    <p>Una base de datos es un sistema que almacena, organiza y gestiona información de forma estructurada para que pueda ser consultada, modificada o eliminada por una aplicación o por un usuario.</p>
+
+                    <div class="bm-callout bm-callout--amber">
+                        <strong>Ejemplo en un restaurante:</strong> Puede guardar información de los clientes, platos del menú, proveedores y empleados.<br>
+                        <strong>Ejemplo en un sistema escolar:</strong> Puede almacenar los profesores, sus horarios, sus estudiantes y sus notas.
+                    </div>
+
+                    <p>En lugar de guardar la información en muchos archivos separados, una base de datos la centraliza y la mantiene ordenada, normalmente en tablas (como en Excel, pero mucho más potentes).</p>
+
+                    <h3>2.1 Local vs. remoto</h3>
+                    <p>Cuando se instala XAMPP en un computador, se crea un <strong>entorno local</strong>, es decir, un pequeño servidor dentro del computador. Esto permite probar y desarrollar sitios web o sistemas con bases de datos <strong>sin necesidad de internet</strong>, de forma privada y segura.</p>
+
+                    <p><strong>Representación ASCII del panel de control de XAMPP:</strong></p>
+<pre><code>+----------------------------------------------------------+
+|                     XAMPP Control Panel                  |
++----------------------------------------------------------+
+| Module       | PID   | Port(s) | Actions                  |
++--------------+-------+---------+--------------------------+
+| [X] Apache   | 4321  | 80, 443 | [Stop] [Config] [Logs]   |
+| [X] MySQL    | 5678  | 3306    | [Stop] [Config] [Logs]   |
+| [ ] FileZilla|       | 21      | [Start] [Config] [Logs]  |
+| [ ] Mercury  |       | 25      | [Start] [Config] [Logs]  |
+| [ ] Tomcat   |       | 8080    | [Start] [Config] [Logs]  |
++--------------+-------+---------+--------------------------+
+|                 [Start] [Stop] [Quit]                     |
++----------------------------------------------------------+</code></pre>
+
+                    <p>Las <strong>bases de datos no locales</strong> están alojadas en servidores remotos (en internet o en la nube), permitiendo que varias personas o aplicaciones se conecten desde cualquier lugar.</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Descripción</th>
+                                        <th>Uso típico</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Local</td>
+                                        <td>Solo la PC que contiene el sistema puede correrlo.</td>
+                                        <td>Desarrollo y pruebas.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Remoto (no local)</td>
+                                        <td>Accesible para varios usuarios o sistemas en línea.</td>
+                                        <td>Producción.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>2.2 ¿Por qué es necesario un servidor remoto?</h3>
+                    <p>Un servidor remoto permite que una aplicación o base de datos sea accedida desde cualquier lugar del mundo. Mientras que un servidor local (como XAMPP) se usa para practicar y probar, el servidor remoto representa el <strong>entorno real</strong> donde viven las aplicaciones en Internet.</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Servidor Local</th>
+                                        <th>Servidor Remoto</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>= Entorno de Desarrollo = Localhost</td>
+                                        <td>= Entorno de Producción = tusitio.com</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tu aplicación solo funcionaría en tu propio computador.</td>
+                                        <td>Permite que usuarios reales interactúen con la aplicación.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Nadie más podría acceder a tus páginas, APIs o bases de datos.</td>
+                                        <td>Bases de datos activas y disponibles 24/7.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>No podrías implementar funciones reales como autenticación, backups, escalabilidad o conexión entre varios usuarios.</td>
+                                        <td>Conexión desde cualquier parte del mundo y simulación de entorno profesional.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bm-callout bm-callout--green">
+                        <strong>¿MySQL es dueño de algún data center?</strong> MySQL no es dueño de data centers; es una tecnología de base de datos. Sin embargo, Oracle Corporation es el dueño actual de MySQL y Oracle sí opera sus propios data centers para ofrecer servicios en la nube.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 3 -->
+                <section id="entorno" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">03</span>
+                        <h2 class="bm-section__title"><i class="bi bi-tools section-icon"></i> Entorno de desarrollo</h2>
+                    </div>
+
+                    <p>Un entorno de desarrollo de bases de datos es el conjunto de herramientas y configuraciones para crear, probar y mejorar las bases de datos <strong>antes de ponerlas en producción</strong>.</p>
+
+                    <p>Con XAMPP, tienes ese entorno completo porque incluye:</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Herramienta</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Apache</td>
+                                        <td>Servidor web.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>MySQL / MariaDB</td>
+                                        <td>Sistema gestor de bases de datos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PHP</td>
+                                        <td>Lenguaje de programación del lado del servidor.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>phpMyAdmin</td>
+                                        <td>Interfaz web para administrar MySQL/MariaDB.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 4 -->
+                <section id="mariadb" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">04</span>
+                        <h2 class="bm-section__title"><i class="bi bi-database-fill section-icon"></i> MariaDB</h2>
+                    </div>
+
+                    <p><strong>MariaDB</strong> es un sistema de gestión de bases de datos relacional (RDBMS), igual que MySQL, y de hecho nació como una alternativa libre y abierta a MySQL. Fue creada por los mismos desarrolladores originales de MySQL (liderados por Michael "Monty" Widenius) después de que Oracle Corporation comprara MySQL en 2010.</p>
+
+                    <p>Muchos temían que Oracle cerrara o limitara el proyecto, así que los creadores decidieron hacer un <strong>fork</strong> (una copia independiente del código original) y continuar desarrollándolo como software libre. <strong>Ese nuevo proyecto fue MariaDB.</strong></p>
+
+                    <div class="bm-callout bm-callout--amber">
+                        MySQL es "libre", pero con condiciones. Al inicio sí era software libre bajo licencia GPL, pero tras la compra de Oracle, MySQL maneja una <strong>licencia dual</strong>. MariaDB ofrece la misma compatibilidad sin el riesgo de que una empresa limite su uso.
+                    </div>
+
+                    <p>Por eso herramientas como <strong>XAMPP, WordPress, Wikipedia y Google Cloud SQL</strong> adoptaron MariaDB como su gestor predeterminado.</p>
+                </section>
+
+                <!-- SECCIÓN 5 -->
+                <section id="workbench" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">05</span>
+                        <h2 class="bm-section__title"><i class="bi bi-window-stack section-icon"></i> MySQL Workbench</h2>
+                    </div>
+
+                    <p>MySQL Workbench es una herramienta visual oficial desarrollada por Oracle para administrar, diseñar y desarrollar bases de datos MySQL. Funciona como un entorno integral (IDE) que permite trabajar con las bases de datos sin usar la terminal.</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Función</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Diseñar bases de datos</td>
+                                        <td>Crear diagramas EER visuales. Arrastrar entidades, definir claves y generar el SQL automáticamente.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Administrar servidores</td>
+                                        <td>Iniciar o detener el servidor. Revisar usuarios, permisos, logs, variables, etc.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Ejecutar consultas SQL</td>
+                                        <td>Escribir sentencias y ver los resultados en tablas interactivas.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Modelar y documentar</td>
+                                        <td>Importar o exportar modelos visuales. Sincronizar el modelo con una base real.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Migrar y respaldar</td>
+                                        <td>Crear backups, restaurar, importar o exportar bases de datos completas en formato <code>.sql</code>.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 6 -->
+                <section id="normalizacion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">06</span>
+                        <h2 class="bm-section__title"><i class="bi bi-layers section-icon"></i> Normalización de bases de datos</h2>
+                    </div>
+
+                    <p>La <strong>normalización</strong> es el proceso de organizar los datos en tablas de manera que se reduzca la redundancia (datos repetidos) y se garantice la integridad de la información.</p>
+
+                    <div class="concept-card">
+                        <h4>Primera Forma Normal (1FN)</h4>
+                        <p>Una tabla está en 1FN cuando:</p>
+                        <ul class="bm-list">
+                            <li>Cada campo contiene <strong>valores atómicos</strong> (únicos, no listas o conjuntos).</li>
+                            <li>No existen grupos repetidos de columnas.</li>
+                            <li>Cada tabla tiene una <strong>clave primaria (PK)</strong> que identifica de forma única cada registro.</li>
+                        </ul>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>Segunda Forma Normal (2FN)</h4>
+                        <p>Una tabla cumple con la 2FN cuando:</p>
+                        <ul class="bm-list">
+                            <li>Ya está en 1FN.</li>
+                            <li>Todos los atributos no clave dependen <strong>completamente</strong> de la clave primaria (y no solo de una parte de ella).</li>
+                        </ul>
+                    </div>
+
+                    <div class="concept-card">
+                        <h4>Tercera Forma Normal (3FN)</h4>
+                        <p>Una tabla cumple con la 3FN cuando:</p>
+                        <ul class="bm-list">
+                            <li>Ya cumple con la 2FN.</li>
+                            <li>No existen <strong>dependencias transitivas</strong> entre atributos no clave. Un campo no debe depender de otro campo que no sea clave.</li>
+                        </ul>
+                    </div>
+
+                    <div class="bm-callout">
+                        <strong>Nota:</strong> Una normalización excesiva puede generar muchas tablas relacionadas (JOINs), lo que vuelve las consultas más complejas y puede afectar el rendimiento en sistemas muy grandes.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 7 -->
+                <section id="archivo-sql" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">07</span>
+                        <h2 class="bm-section__title"><i class="bi bi-filetype-sql section-icon"></i> El archivo .sql</h2>
+                    </div>
+
+                    <p>El archivo <code>.sql</code> <strong>no es una base de datos en sí</strong>, sino una copia o instrucción para crearla. Contiene sentencias SQL como <code>CREATE DATABASE</code>, <code>CREATE TABLE</code>, <code>INSERT INTO</code>, etc.</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Elemento</th>
+                                        <th>Ubicación</th>
+                                        <th>Contenido</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Archivo .sql</td>
+                                        <td>Fuera del servidor</td>
+                                        <td>Instrucciones para crear la base de datos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Base de datos real</td>
+                                        <td>Dentro del servidor MySQL (<code>XAMPP/mysql/data</code>)</td>
+                                        <td>Tablas, registros, índices, etc.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p>Cuando se importa una base de datos en phpMyAdmin, lo que se hace es ejecutar todas las instrucciones que contiene el archivo, y MySQL crea la base real en su sistema.</p>
+                </section>
+
+                <!-- SECCIÓN 8 -->
+                <section id="consola" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">08</span>
+                        <h2 class="bm-section__title"><i class="bi bi-terminal section-icon"></i> Consola SQL</h2>
+                    </div>
+
+                    <p>Usar la consola SQL de phpMyAdmin es útil para hacer consultas rápidas y probar comandos SQL.</p>
+                    
+                    <p><strong>Ejemplo:</strong></p>
+<pre><code><span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> empleados <span class="sql-keyword">WHERE</span> cargo = <span class="sql-string">'Gerente'</span>;</code></pre>
+
+                    <div class="bm-callout">
+                        phpMyAdmin es solo una interfaz web para MySQL, pero el motor puede ser manejado desde cualquier cliente SQL, como MySQL Workbench (profesional, de Oracle) o la terminal.
+                    </div>
+
+                    <h3>¿Qué se puede hacer en la consola SQL?</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Categoría</th>
+                                        <th>Descripción</th>
+                                        <th>Sentencias</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>DDL (Data Definition Language)</td>
+                                        <td>Crear, modificar o eliminar estructuras.</td>
+                                        <td><code>CREATE TABLE</code>, <code>ALTER TABLE</code>, <code>DROP DATABASE</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>DML (Data Manipulation Language)</td>
+                                        <td>Manipular los datos dentro de las tablas.</td>
+                                        <td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>DQL (Data Query Language)</td>
+                                        <td>Consultar información.</td>
+                                        <td><code>SELECT</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>DCL (Data Control Language)</td>
+                                        <td>Asignar o quitar permisos a usuarios.</td>
+                                        <td><code>GRANT</code>, <code>REVOKE</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>TCL (Transaction Control Language)</td>
+                                        <td>Controlar transacciones.</td>
+                                        <td><code>COMMIT</code>, <code>ROLLBACK</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p><strong>Ejemplo de creación de tabla:</strong></p>
+<pre><code><span class="sql-keyword">CREATE TABLE</span> empleados (
+    id <span class="sql-keyword">INT PRIMARY KEY AUTO_INCREMENT</span>,
+    nombre <span class="sql-keyword">VARCHAR</span>(50),
+    cargo <span class="sql-keyword">VARCHAR</span>(50)
+);</code></pre>
+
+                    <p>MySQL crea físicamente la tabla dentro del motor (en sus propios archivos <code>.frm</code>, <code>.ibd</code>, etc. en la carpeta <code>data</code>).</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Archivo</th>
+                                        <th>Función</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>.frm</code></td>
+                                        <td>Describe cómo es la tabla.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>.ibd</code></td>
+                                        <td>Guarda lo que hay dentro de la tabla.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="bm-callout bm-callout--amber">
+                        Al crear tablas por medio de phpMyAdmin, <strong>no se guarda automáticamente</strong> esa información dentro del archivo <code>.sql</code>, pero sí se guarda dentro de la base de datos en MySQL. Para salvar esos cambios en un respaldo, se debe <strong>exportar</strong> la base de datos, creando un archivo <code>.sql</code>.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 9 -->
+                <section id="sintaxis" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">09</span>
+                        <h2 class="bm-section__title"><i class="bi bi-code-slash section-icon"></i> Sintaxis SQL</h2>
+                    </div>
+
+                    <p>Ejemplo de código SQL utilizado para consultar y manipular bases de datos relacionales.</p>
+
+                    <p><strong>Sintaxis básica de consulta:</strong></p>
+<pre><code><span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> customers
+<span class="sql-keyword">WHERE</span> Country = <span class="sql-string">'Germany'</span>;</code></pre>
+
+                    <h3>9.1 Comodín LIKE</h3>
+                    <p>El comodín <code>LIKE</code> sirve para filtrar la información y encontrar patrones. El símbolo <code>%</code> representa cualquier cantidad de caracteres.</p>
+<pre><code><span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> customers
+<span class="sql-keyword">WHERE</span> ContactName <span class="sql-keyword">LIKE</span> <span class="sql-string">'a%'</span>;</code></pre>
+                    <p>Busca los registros cuyo <code>ContactName</code> inicie con la letra "A".</p>
+
+                    <h3>9.2 Función IN</h3>
+                    <p>La función <code>IN</code> permite filtrar registros que coincidan con cualquiera de los valores especificados en una lista.</p>
+<pre><code><span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> customers
+<span class="sql-keyword">WHERE</span> Country <span class="sql-keyword">IN</span> (<span class="sql-string">'Germany'</span>, <span class="sql-string">'France'</span>, <span class="sql-string">'UK'</span>);</code></pre>
+
+                    <h3>9.3 Subconsultas</h3>
+                    <p>Permiten usar el resultado de una consulta como entrada de otra.</p>
+<pre><code><span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> customers
+<span class="sql-keyword">WHERE</span> Country <span class="sql-keyword">IN</span> (<span class="sql-keyword">SELECT</span> Country <span class="sql-keyword">FROM</span> suppliers);</code></pre>
+                    <p>Muestra los clientes cuyo país coincida con algún país de la tabla <code>suppliers</code>.</p>
+                </section>
+
+                <!-- SECCIÓN 10 -->
+                <section id="procedimientos" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">10</span>
+                        <h2 class="bm-section__title"><i class="bi bi-gear-fill section-icon"></i> Procedimientos almacenados</h2>
+                    </div>
+
+                    <p>Un <strong>procedimiento almacenado</strong> es una función definida por el usuario dentro del servidor MySQL, diseñada para recibir parámetros, ejecutar instrucciones SQL y devolver resultados. Es un bloque de código SQL predefinido que se guarda en el servidor y puede ejecutarse múltiples veces.</p>
+
+                    <h3>10.1 Tipos de parámetros</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>IN</td>
+                                        <td>Recibe un valor de entrada (solo lectura).</td>
+                                    </tr>
+                                    <tr>
+                                        <td>OUT</td>
+                                        <td>Devuelve un valor de salida (solo escritura).</td>
+                                    </tr>
+                                    <tr>
+                                        <td>INOUT</td>
+                                        <td>Permite tanto recibir como devolver un valor (lectura y escritura).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>10.2 Ejemplos de uso</h3>
+                    <p>Se pueden utilizar para enviar notificaciones automáticas, generar documentos, actualizar registros masivamente o realizar cálculos repetitivos.</p>
+
+                    <p><strong>Ejemplo básico:</strong></p>
+<pre><code><span class="sql-keyword">DELIMITER</span> $$
+
+<span class="sql-keyword">CREATE PROCEDURE</span> ListarProductos()
+<span class="sql-keyword">BEGIN</span>
+    <span class="sql-keyword">SELECT</span> id, nombre, precio, stock
+    <span class="sql-keyword">FROM</span> productos;
+<span class="sql-keyword">END</span> $$
+
+<span class="sql-keyword">DELIMITER</span> ;</code></pre>
+
+                    <p><strong>Cómo ejecutarlo:</strong></p>
+<pre><code><span class="sql-keyword">CALL</span> ListarProductos();</code></pre>
+                    
+                    <div class="bm-callout">
+                        El procedimiento <code>ListarProductos</code> encapsula una consulta frecuente. Al llamarlo con <code>CALL</code>, MySQL ejecuta la consulta y devuelve los resultados.
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Botón volver arriba -->
+    <button class="bm-top" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../Assets/templates.js"></script>
+
+</body>
+
+</html>
