@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sintaxis SQL · Trimestre 3 · ADSO</title>
+    <meta name="description"
+        content="Apuntes personales sobre sintaxis SQL: creación de bases de datos, tablas, inserción y edición de registros, procedimientos almacenados y triggers.">
+
+    <!-- Anti-FOUC -->
+    <script>try { var t = localStorage.getItem('adso-theme'); if (t && t !== 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+
+    <!-- Fuentes y librerías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto (Ajustados a la profundidad de 3 carpetas) -->
+    <link rel="stylesheet" href="../../../Assets/style.css">
+    <link rel="stylesheet" href="../../../Assets/templates.css">
+
+    <!-- Estilos específicos para esta página -->
+    <style>
+        /* Animación de hover para las filas de las tablas */
+        .bm-table tbody tr {
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .bm-table tbody tr:hover {
+            background-color: rgba(var(--color-accent-rgb), 0.08) !important;
+            transform: translateX(4px);
+        }
+
+        /* Iconos en los títulos de sección */
+        .section-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-right: 0.75rem;
+            vertical-align: text-bottom;
+        }
+
+        /* Bloques de código SQL */
+        .bm-content pre {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--color-text-primary);
+        }
+
+        .bm-content code {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.85em;
+            background: rgba(var(--color-text-secondary-rgb), 0.1);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            color: var(--color-accent-2);
+        }
+
+        .bm-content pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        /* Resaltado de sintaxis simple para SQL */
+        .sql-keyword {
+            color: #c678dd;
+            font-weight: bold;
+        }
+
+        /* Púrpura */
+        .sql-function {
+            color: #61afef;
+        }
+
+        /* Azul */
+        .sql-string {
+            color: #98c379;
+        }
+
+        /* Verde */
+        .sql-comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+
+        /* Gris */
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de progreso -->
+    <div class="bm-progress" aria-hidden="true">
+        <div class="bm-progress-bar"></div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0">
+                <a href="../../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt=""
+                        class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                    aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../../../sitemap.html">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO EDITORIAL -->
+        <section class="bm-hero">
+            <div class="bm-hero__bg">
+                <div class="bm-hero__grid"></div>
+                <div class="bm-hero__glow"></div>
+            </div>
+            <div class="bm-hero__inner">
+                <div class="bm-hero__eyebrow">
+                    <span class="bm-dot"></span> Trimestre 3 · Bases de Datos
+                </div>
+                <h1 class="bm-hero__title">
+                    Sintaxis <br>
+                    <span class="gradient-text">SQL</span>
+                </h1>
+                <p class="bm-hero__lead">
+                    Apuntes personales sobre SQL organizados y explicados para facilitar la comprensión de este tema.
+                    Desde la sintaxis fundamental hasta conceptos avanzados utilizados en el desarrollo de software.
+                </p>
+            </div>
+        </section>
+
+        <!-- LAYOUT PRINCIPAL -->
+        <div class="bm-layout">
+
+            <!-- TABLA DE CONTENIDO (STICKY) -->
+            <aside class="bm-toc" id="bm-toc">
+                <div class="bm-toc__inner">
+                    <div class="bm-toc__header">
+                        <span class="bm-toc__label">En esta página</span>
+                        <button class="bm-toc__toggle" aria-label="Abrir índice" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <nav class="bm-toc__nav">
+                        <ul class="bm-toc__list">
+                            <li><a href="#crear-bd" class="bm-toc__link"><span class="bm-toc__num">01</span> Crear base
+                                    de datos</a></li>
+                            <li><a href="#crear-tabla" class="bm-toc__link"><span class="bm-toc__num">02</span> Crear
+                                    tabla</a></li>
+                            <li><a href="#insertar" class="bm-toc__link"><span class="bm-toc__num">03</span> Insertar
+                                    registros</a></li>
+                            <li><a href="#editar" class="bm-toc__link"><span class="bm-toc__num">04</span> Editar
+                                    registros</a></li>
+                            <li><a href="#procedimientos" class="bm-toc__link"><span class="bm-toc__num">05</span>
+                                    Procedimientos</a></li>
+                            <li><a href="#triggers" class="bm-toc__link"><span class="bm-toc__num">06</span>
+                                    Triggers</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <article class="bm-content">
+
+                <!-- SECCIÓN 1 -->
+                <section id="crear-bd" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">01</span>
+                        <h2 class="bm-section__title"><i class="bi bi-database-add section-icon"></i> Crear base de
+                            datos</h2>
+                    </div>
+
+                    <p>Para crear una base de datos en MySQL, lo más común es hacerlo mediante el comando
+                        <code>CREATE DATABASE</code>. Este comando le indica al motor que reserve un espacio donde luego
+                        se podrán crear tablas, registros, vistas, procedimientos, etc.</p>
+
+                    <p><strong>Sintaxis básica:</strong></p>
+                    <pre><code><span class="sql-keyword">CREATE DATABASE</span> nombre_de_la_base;</code></pre>
+
+                    <p><strong>Ejemplo práctico:</strong></p>
+                    <pre><code><span class="sql-keyword">CREATE DATABASE</span> tienda;</code></pre>
+
+                    <div class="bm-callout">
+                        Este comando crea una base de datos llamada <code>tienda</code>, lista para empezar a trabajar.
+                    </div>
+
+                    <p>Después de crearla, es importante indicarle a MySQL que se desea trabajar dentro de ella. Para
+                        eso se utiliza el comando <code>USE</code>.</p>
+
+                    <pre><code><span class="sql-keyword">USE</span> tienda;</code></pre>
+
+                    <div class="bm-callout bm-callout--amber">
+                        Esto activa la base de datos y permite ejecutar comandos como <code>CREATE TABLE</code>,
+                        <code>INSERT</code>, <code>SELECT</code>, etc., directamente dentro de ella.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 2 -->
+                <section id="crear-tabla" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">02</span>
+                        <h2 class="bm-section__title"><i class="bi bi-table section-icon"></i> Crear una tabla</h2>
+                    </div>
+
+                    <p>Para crear una tabla en MySQL se utiliza el comando <code>CREATE TABLE</code>, donde se
+                        especifica el nombre de la tabla y los campos que la componen. Cada campo debe tener un tipo de
+                        dato que indique qué clase de información almacenará.</p>
+
+                    <p><strong>Sintaxis básica:</strong></p>
+                    <pre><code><span class="sql-keyword">CREATE TABLE</span> nombre_tabla (
+    columna1 tipo_dato,
+    columna2 tipo_dato,
+    ...
+);</code></pre>
+
+                    <p><strong>Ejemplo práctico:</strong></p>
+                    <pre><code><span class="sql-keyword">CREATE TABLE</span> productos (
+    id <span class="sql-keyword">INT</span>,
+    nombre <span class="sql-keyword">VARCHAR</span>(50),
+    precio <span class="sql-keyword">DECIMAL</span>(10,2),
+    stock <span class="sql-keyword">INT</span>,
+    fecha <span class="sql-keyword">DATETIME</span>
+);</code></pre>
+
+                    <div class="bm-callout">
+                        Esta instrucción crea la tabla <code>productos</code>, con columnas para el código
+                        (<code>id</code>), el nombre, el precio, la cantidad en inventario (<code>stock</code>) y la
+                        fecha.
+                    </div>
+
+                    <p><strong>Versión compacta:</strong> A veces, especialmente en ejemplos rápidos o documentación, se
+                        usa una versión en una sola línea:</p>
+                    <pre><code><span class="sql-keyword">CREATE TABLE</span> productos ( id <span class="sql-keyword">INT</span>, nombre <span class="sql-keyword">VARCHAR</span>(50), precio <span class="sql-keyword">DECIMAL</span>(10,2), stock <span class="sql-keyword">INT</span>, fecha <span class="sql-keyword">DATETIME</span> );</code></pre>
+                    <p>El funcionamiento es exactamente el mismo; la diferencia es solo estética.</p>
+                </section>
+
+                <!-- SECCIÓN 3 -->
+                <section id="insertar" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">03</span>
+                        <h2 class="bm-section__title"><i class="bi bi-plus-square section-icon"></i> Insertar registros
+                        </h2>
+                    </div>
+
+                    <p>Para agregar datos se utiliza el comando <code>INSERT INTO</code>. Se pueden insertar varios
+                        registros en un solo bloque.</p>
+
+                    <p><strong>Sintaxis básica:</strong></p>
+                    <pre><code><span class="sql-keyword">INSERT INTO</span> nombre_tabla (columna1, columna2, ...)
+<span class="sql-keyword">VALUES</span> (valor1, valor2, ...);</code></pre>
+
+                    <p><strong>Ejemplo práctico (múltiples registros):</strong></p>
+                    <pre><code><span class="sql-keyword">INSERT INTO</span> productos (nombre, precio, stock, fecha)
+<span class="sql-keyword">VALUES</span>
+    (<span class="sql-string">'Arroz'</span>, 3500.00, 50, <span class="sql-function">NOW()</span>),
+    (<span class="sql-string">'Huevos'</span>, 15000.00, 20, <span class="sql-function">NOW()</span>),
+    (<span class="sql-string">'Leche'</span>, 4500.00, 35, <span class="sql-function">NOW()</span>);</code></pre>
+
+                    <div class="bm-callout bm-callout--amber">
+                        <code>NOW()</code> es una función de MySQL que devuelve la fecha y hora actual del sistema. Es
+                        útil cuando se desea registrar automáticamente el momento en que se inserta el dato.
+                    </div>
+
+                    <p><strong>Insertar con fecha personalizada:</strong> Si se desea registrar una fecha específica, se
+                        puede hacer en el formato MySQL: <code>YYYY-MM-DD HH:MM:SS</code>.</p>
+                    <pre><code><span class="sql-keyword">INSERT INTO</span> productos (id, nombre, precio, stock, fecha)
+<span class="sql-keyword">VALUES</span> (2, <span class="sql-string">'mousepad'</span>, 20000, 30, <span class="sql-string">'2025-01-10 08:00:00'</span>);</code></pre>
+                    <p>Los valores numéricos no necesitan comillas; por ejemplo, es preferible escribir
+                        <code>20000</code> en lugar de <code>'20000'</code>.</p>
+                </section>
+
+                <!-- SECCIÓN 4 -->
+                <section id="editar" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">04</span>
+                        <h2 class="bm-section__title"><i class="bi bi-pencil-square section-icon"></i> Editar registros
+                        </h2>
+                    </div>
+
+                    <p>Para actualizar datos existentes se utiliza el comando <code>UPDATE</code>, indicando:</p>
+                    <ul class="bm-list">
+                        <li>Qué campo(s) se quiere(n) cambiar.</li>
+                        <li>Qué valor(es) nuevo(s) se asignará(n).</li>
+                        <li>Qué registro(s) se verá(n) afectado(s) mediante la cláusula <code>WHERE</code>.</li>
+                    </ul>
+
+                    <p><strong>Sintaxis básica:</strong></p>
+                    <pre><code><span class="sql-keyword">UPDATE</span> nombre_tabla
+<span class="sql-keyword">SET</span> columna = nuevo_valor
+<span class="sql-keyword">WHERE</span> condición;</code></pre>
+
+                    <p><strong>Ejemplo práctico (editar fecha por ID):</strong></p>
+                    <pre><code><span class="sql-keyword">UPDATE</span> productos
+<span class="sql-keyword">SET</span> fecha = <span class="sql-string">'2025-12-01 10:30:00'</span>
+<span class="sql-keyword">WHERE</span> id = 2;</code></pre>
+                    <p>Este comando actualiza la fecha del producto cuyo <code>id</code> es <code>2</code>.</p>
+
+                    <p><strong>Ejemplo práctico (editar por nombre):</strong></p>
+                    <pre><code><span class="sql-keyword">UPDATE</span> productos
+<span class="sql-keyword">SET</span> fecha = <span class="sql-string">'2025-02-10 09:00:00'</span>
+<span class="sql-keyword">WHERE</span> nombre = <span class="sql-string">'Audifonos'</span>;</code></pre>
+
+                    <div class="bm-callout bm-callout--amber">
+                        Cuando se usa <code>WHERE</code>, es importante asegurarse de que el filtro sea preciso; de lo
+                        contrario, se podrían modificar múltiples registros por error.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 5 -->
+                <section id="procedimientos" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">05</span>
+                        <h2 class="bm-section__title"><i class="bi bi-gear-wide-connected section-icon"></i>
+                            Procedimientos almacenados</h2>
+                    </div>
+
+                    <p>Un <strong>procedimiento almacenado</strong> (Stored Procedure) es un bloque de código SQL que
+                        queda guardado dentro de la base de datos y que se puede ejecutar cuando se necesite. Sirve para
+                        automatizar consultas, evitar repetir código y mantener la lógica organizada.</p>
+
+                    <p><strong>Usos comunes:</strong></p>
+                    <ul class="bm-list">
+                        <li>Automatizar consultas frecuentes.</li>
+                        <li>Evitar repetir instrucciones SQL.</li>
+                        <li>Mantener el código más limpio.</li>
+                        <li>Agrupar lógica dentro de la base de datos.</li>
+                    </ul>
+
+                    <h3>5.1 Procedimiento básico</h3>
+                    <p><strong>Sintaxis básica:</strong></p>
+                    <pre><code><span class="sql-keyword">DELIMITER</span> $$
+
+<span class="sql-keyword">CREATE PROCEDURE</span> nombre_procedimiento()
+<span class="sql-keyword">BEGIN</span>
+    -- Instrucciones SQL
+<span class="sql-keyword">END</span> $$
+
+<span class="sql-keyword">DELIMITER</span> ;</code></pre>
+
+                    <p><strong>Ejemplo práctico (listar todos los productos):</strong></p>
+                    <pre><code><span class="sql-keyword">DELIMITER</span> $$
+
+<span class="sql-keyword">CREATE PROCEDURE</span> ListarProductos()
+<span class="sql-keyword">BEGIN</span>
+    <span class="sql-keyword">SELECT</span> id, nombre, precio, stock
+    <span class="sql-keyword">FROM</span> productos;
+<span class="sql-keyword">END</span> $$
+
+<span class="sql-keyword">DELIMITER</span> ;</code></pre>
+
+                    <p><strong>Cómo ejecutarlo:</strong></p>
+                    <pre><code><span class="sql-keyword">CALL</span> ListarProductos();</code></pre>
+
+                    <div class="bm-callout">
+                        <code>DELIMITER $$</code> cambia temporalmente el delimitador de sentencias (que por defecto es
+                        <code>;</code>) para que MySQL no interprete los <code>;</code> internos del procedimiento como
+                        el final del comando. Al terminar, se restaura con <code>DELIMITER ;</code>.
+                    </div>
+
+                    <h3>5.2 Procedimiento con parámetros de entrada</h3>
+                    <p>Los parámetros permiten que el procedimiento reciba valores al momento de ser llamado, lo que lo
+                        hace más flexible y reutilizable.</p>
+
+                    <p><strong>Sintaxis básica:</strong></p>
+                    <pre><code><span class="sql-keyword">DELIMITER</span> $$
+
+<span class="sql-keyword">CREATE PROCEDURE</span> nombre_procedimiento(<span class="sql-keyword">IN</span> parametro tipo_dato)
+<span class="sql-keyword">BEGIN</span>
+    -- Instrucciones SQL usando el parámetro
+<span class="sql-keyword">END</span> $$
+
+<span class="sql-keyword">DELIMITER</span> ;</code></pre>
+
+                    <p><strong>Ejemplo práctico (obtener un producto por ID):</strong></p>
+                    <pre><code><span class="sql-keyword">DELIMITER</span> $$
+
+<span class="sql-keyword">CREATE PROCEDURE</span> ObtenerProductoPorID(<span class="sql-keyword">IN</span> p_id <span class="sql-keyword">INT</span>)
+<span class="sql-keyword">BEGIN</span>
+    <span class="sql-keyword">SELECT</span> id, nombre, precio, stock
+    <span class="sql-keyword">FROM</span> productos
+    <span class="sql-keyword">WHERE</span> id = p_id;
+<span class="sql-keyword">END</span> $$
+
+<span class="sql-keyword">DELIMITER</span> ;</code></pre>
+
+                    <p><strong>Cómo ejecutarlo (con parámetro):</strong></p>
+                    <pre><code><span class="sql-keyword">CALL</span> ObtenerProductoPorID(1);</code></pre>
+
+                    <h3>5.3 Procedimiento para insertar datos</h3>
+                    <p>Los procedimientos también pueden recibir múltiples parámetros para ejecutar operaciones de
+                        escritura (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>).</p>
+
+                    <p><strong>Ejemplo práctico (insertar un producto):</strong></p>
+                    <pre><code><span class="sql-keyword">DELIMITER</span> $$
+
+<span class="sql-keyword">CREATE PROCEDURE</span> InsertarProducto (
+    <span class="sql-keyword">IN</span> p_nombre <span class="sql-keyword">VARCHAR</span>(100),
+    <span class="sql-keyword">IN</span> p_precio <span class="sql-keyword">DECIMAL</span>(10,2),
+    <span class="sql-keyword">IN</span> p_stock <span class="sql-keyword">INT</span>
+)
+<span class="sql-keyword">BEGIN</span>
+    <span class="sql-keyword">INSERT INTO</span> productos(nombre, precio, stock)
+    <span class="sql-keyword">VALUES</span> (p_nombre, p_precio, p_stock);
+<span class="sql-keyword">END</span> $$
+
+<span class="sql-keyword">DELIMITER</span> ;</code></pre>
+
+                    <p><strong>Cómo ejecutarlo:</strong></p>
+                    <pre><code><span class="sql-keyword">CALL</span> InsertarProducto(<span class="sql-string">'Audifonos'</span>, 20000, 5);</code></pre>
+                    <p>Al llamar al procedimiento, se deben ingresar los valores en el mismo orden en que fueron
+                        definidos los parámetros: nombre, precio y stock.</p>
+                </section>
+
+                <!-- SECCIÓN 6 -->
+                <section id="triggers" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">06</span>
+                        <h2 class="bm-section__title"><i class="bi bi-lightning-charge section-icon"></i> Triggers
+                            (disparadores)</h2>
+                    </div>
+
+                    <p>Los <strong>triggers</strong> son bloques de código SQL que se ejecutan automáticamente cuando
+                        ocurre un evento específico en una tabla: inserción (<code>INSERT</code>), actualización
+                        (<code>UPDATE</code>) o eliminación (<code>DELETE</code>). Sirven para automatizar procesos,
+                        mantener la integridad de los datos y registrar auditorías.</p>
+
+                    <p><strong>Tipos de triggers según el momento de ejecución:</strong></p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Momento</th>
+                                        <th>Evento</th>
+                                        <th>Nombre</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Antes del evento</td>
+                                        <td>INSERT</td>
+                                        <td>BEFORE INSERT</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Antes del evento</td>
+                                        <td>UPDATE</td>
+                                        <td>BEFORE UPDATE</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Antes del evento</td>
+                                        <td>DELETE</td>
+                                        <td>BEFORE DELETE</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Después del evento</td>
+                                        <td>INSERT</td>
+                                        <td>AFTER INSERT</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Después del evento</td>
+                                        <td>UPDATE</td>
+                                        <td>AFTER UPDATE</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Después del evento</td>
+                                        <td>DELETE</td>
+                                        <td>AFTER DELETE</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>6.1 Trigger Before Insert</h3>
+                    <p>Se ejecuta <strong>antes</strong> de que se inserte un registro. Es útil para validar o modificar
+                        los datos antes de que se guarden.</p>
+
+                    <p><strong>Ejemplo práctico (asignar fecha automática si no se proporciona):</strong></p>
+                    <pre><code><span class="sql-keyword">DELIMITER</span> $$
+
+<span class="sql-keyword">CREATE TRIGGER</span> productos_before_insert
+<span class="sql-keyword">BEFORE INSERT ON</span> productos
+<span class="sql-keyword">FOR EACH ROW</span>
+<span class="sql-keyword">BEGIN</span>
+    <span class="sql-keyword">IF</span> NEW.fecha <span class="sql-keyword">IS NULL THEN</span>
+        <span class="sql-keyword">SET</span> NEW.fecha = <span class="sql-function">NOW()</span>;
+    <span class="sql-keyword">END IF</span>;
+<span class="sql-keyword">END</span> $$
+
+<span class="sql-keyword">DELIMITER</span> ;</code></pre>
+
+                    <div class="bm-callout">
+                        Este trigger verifica si el campo <code>fecha</code> está vacío antes de insertar. Si es así,
+                        asigna automáticamente la fecha y hora actual usando <code>NOW()</code>. La palabra clave
+                        <code>NEW</code> hace referencia al registro que se va a insertar.
+                    </div>
+
+                    <h3>6.2 Trigger After Insert</h3>
+                    <p>Se ejecuta <strong>después</strong> de que se inserta un registro. Es útil para registrar
+                        acciones en tablas de auditoría o log.</p>
+
+                    <p><strong>Ejemplo práctico (registrar en un log cada producto agregado):</strong></p>
+                    <pre><code><span class="sql-keyword">DELIMITER</span> $$
+
+<span class="sql-keyword">CREATE TRIGGER</span> productos_after_insert
+<span class="sql-keyword">AFTER INSERT ON</span> productos
+<span class="sql-keyword">FOR EACH ROW</span>
+<span class="sql-keyword">BEGIN</span>
+    <span class="sql-keyword">INSERT INTO</span> log_productos(mensaje, fecha)
+    <span class="sql-keyword">VALUES</span> (<span class="sql-function">CONCAT</span>(<span class="sql-string">'Producto agregado: '</span>, NEW.nombre), <span class="sql-function">NOW()</span>);
+<span class="sql-keyword">END</span> $$
+
+<span class="sql-keyword">DELIMITER</span> ;</code></pre>
+
+                    <div class="bm-callout bm-callout--amber">
+                        Cada vez que se inserta un producto, este trigger escribe un mensaje en la tabla
+                        <code>log_productos</code> con el nombre del producto agregado y la fecha actual. La función
+                        <code>CONCAT</code> une el texto fijo con el valor del campo <code>nombre</code> del nuevo
+                        registro.
+                    </div>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Botón volver arriba -->
+    <button class="bm-top" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../Assets/templates.js"></script>
+
+</body>
+
+</html>
