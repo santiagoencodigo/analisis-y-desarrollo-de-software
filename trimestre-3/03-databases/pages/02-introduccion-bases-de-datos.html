@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Introducción a las Bases de Datos · Trimestre 3 · ADSO</title>
+    <meta name="description" content="Conceptos generales de bases de datos, tipos de datos, modelo entidad-relación (MER), normalización y sistemas gestores de bases de datos (SGBD).">
+
+    <!-- Anti-FOUC -->
+    <script>try { var t = localStorage.getItem('adso-theme'); if (t && t !== 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+
+    <!-- Fuentes y librerías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto (Ajustados a la profundidad de 3 carpetas) -->
+    <link rel="stylesheet" href="../../../Assets/style.css">
+    <link rel="stylesheet" href="../../../Assets/templates.css">
+
+    <!-- Estilos específicos para esta página -->
+    <style>
+        /* Animación de hover para las filas de las tablas */
+        .bm-table tbody tr {
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        
+        .bm-table tbody tr:hover {
+            background-color: rgba(var(--color-accent-rgb), 0.08) !important;
+            transform: translateX(4px);
+        }
+
+        /* Iconos en los títulos de sección */
+        .section-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-right: 0.75rem;
+            vertical-align: text-bottom;
+        }
+
+        /* Bloques de código y diagramas ASCII */
+        .bm-content pre {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--color-text-primary);
+        }
+        
+        .bm-content code {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.85em;
+            background: rgba(var(--color-text-secondary-rgb), 0.1);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            color: var(--color-accent-2);
+        }
+        
+        .bm-content pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        /* Tarjetas para conceptos */
+        .concept-card {
+            background: rgba(var(--color-text-secondary-rgb), 0.03);
+            border: 1px solid var(--color-border);
+            border-left: 4px solid var(--color-accent);
+            border-radius: 0 8px 8px 0;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .concept-card:hover {
+            background: var(--color-bg-secondary);
+            border-color: rgba(var(--color-accent-rgb), 0.5);
+            transform: translateX(5px);
+        }
+
+        .concept-card h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de progreso -->
+    <div class="bm-progress" aria-hidden="true">
+        <div class="bm-progress-bar"></div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0">
+                <a href="../../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt="" class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../../../sitemap.html">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO EDITORIAL -->
+        <section class="bm-hero">
+            <div class="bm-hero__bg">
+                <div class="bm-hero__grid"></div>
+                <div class="bm-hero__glow"></div>
+            </div>
+            <div class="bm-hero__inner">
+                <div class="bm-hero__eyebrow">
+                    <span class="bm-dot"></span> Trimestre 3 · Bases de Datos
+                </div>
+                <h1 class="bm-hero__title">
+                    Introducción a las <br>
+                    <span class="gradient-text">Bases de Datos</span>
+                </h1>
+                <p class="bm-hero__lead">
+                    Conceptos generales de bases de datos, los tipos de datos, las clasificaciones, el modelo entidad-relación, la normalización y los sistemas gestores de bases de datos (SGBD).
+                </p>
+            </div>
+        </section>
+
+        <!-- LAYOUT PRINCIPAL -->
+        <div class="bm-layout">
+            
+            <!-- TABLA DE CONTENIDO (STICKY) -->
+            <aside class="bm-toc" id="bm-toc">
+                <div class="bm-toc__inner">
+                    <div class="bm-toc__header">
+                        <span class="bm-toc__label">En esta página</span>
+                        <button class="bm-toc__toggle" aria-label="Abrir índice" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <nav class="bm-toc__nav">
+                        <ul class="bm-toc__list">
+                            <li><a href="#conceptos" class="bm-toc__link"><span class="bm-toc__num">01</span> Conceptos generales</a></li>
+                            <li><a href="#mer" class="bm-toc__link"><span class="bm-toc__num">02</span> Modelo Entidad-Relación</a></li>
+                            <li><a href="#normalizacion" class="bm-toc__link"><span class="bm-toc__num">03</span> Normalización</a></li>
+                            <li><a href="#sgbd" class="bm-toc__link"><span class="bm-toc__num">04</span> Sistemas Gestores (SGBD)</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <article class="bm-content">
+                
+                <!-- SECCIÓN 1 -->
+                <section id="conceptos" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">01</span>
+                        <h2 class="bm-section__title"><i class="bi bi-database-fill-gear section-icon"></i> Conceptos Generales</h2>
+                    </div>
+
+                    <h3>1.1 ¿Qué es una base de datos?</h3>
+                    <p>Una base de datos se puede percibir como un <strong>"almacén"</strong> de información que se define y se crea una sola vez para guardar grandes cantidades de datos de forma organizada, con el fin de poder encontrarla y utilizarla fácilmente.</p>
+                    
+                    <div class="bm-callout">
+                        Según la RAE (2001), una base de datos es el <em>"conjunto de datos organizado de tal modo que permita obtener con rapidez diversos tipos de información"</em>.
+                    </div>
+
+                    <p>En el contexto del desarrollo de software, se refiere a ese conjunto de información que puede ser almacenada en grandes cantidades y es gestionada a través de un <strong>Sistema de Gestión de Bases de Datos (SGBD)</strong>.</p>
+
+                    <h3>1.2 Metadatos y diccionario de datos</h3>
+                    <p>Las bases de datos almacenan una descripción precisa de los datos que contienen, conocida como <strong>metadatos</strong> (datos sobre los datos). Al relacionar los metadatos con el tipo de información conceptual, se origina el <strong>diccionario de datos</strong> o catálogo de datos.</p>
+                    
+                    <p><strong>Ejemplo de metadatos:</strong></p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Campo</th>
+                                        <th>Tipo de dato</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>calldate</td>
+                                        <td>TIMESTAMP(1)</td>
+                                        <td>Estructura YYYY-MM-DD HH:MI:SS.Z</td>
+                                    </tr>
+                                    <tr>
+                                        <td>src</td>
+                                        <td>VARCHAR(25)</td>
+                                        <td>Fuente (source) de la llamada</td>
+                                    </tr>
+                                    <tr>
+                                        <td>dst</td>
+                                        <td>VARCHAR(25)</td>
+                                        <td>Destino de la llamada</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>1.3 Tipos de datos y restricción de no nulidad</h3>
+                    <p>Cada SGBD define sus propios tipos de datos, aunque existen equivalencias notables.</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo de dato</th>
+                                        <th>ORACLE</th>
+                                        <th>PostgreSQL</th>
+                                        <th>MySQL</th>
+                                        <th>SQLServer</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Cadena caracteres</td>
+                                        <td>VARCHAR2</td>
+                                        <td>CHARACTER VARYING</td>
+                                        <td>VARCHAR</td>
+                                        <td>VARCHAR</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cadena texto</td>
+                                        <td>TEXT</td>
+                                        <td>TEXT</td>
+                                        <td>TEXT</td>
+                                        <td>NTEXT</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Entero pequeño</td>
+                                        <td>SMALLINT</td>
+                                        <td>SMALLINT</td>
+                                        <td>SMALLINT</td>
+                                        <td>SMALLINT</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Entero</td>
+                                        <td>INTEGER</td>
+                                        <td>INTEGER</td>
+                                        <td>INT</td>
+                                        <td>INT</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Fecha y hora</td>
+                                        <td>DATE</td>
+                                        <td>TIMESTAMP WITH TIME ZONE</td>
+                                        <td>DATETIME</td>
+                                        <td>DATETIME2</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p><strong>Restricción de no nulidad (<code>NOT NULL</code>):</strong> Obliga a registrar un dato en la columna, impidiendo valores nulos.</p>
+                    <pre><code>calldate TIMESTAMP(1) NOT NULL,
+src VARCHAR(25) NOT NULL,
+dst VARCHAR(25) NOT NULL;</code></pre>
+
+                    <h3>1.4 Tipos de bases de datos según su estructura</h3>
+                    <ul class="bm-list">
+                        <li><strong>Jerárquica:</strong> Las relaciones forman una estructura en árbol (Ej: LDAP).</li>
+                        <li><strong>En red:</strong> Los registros se relacionan mediante punteros.</li>
+                        <li><strong>Relacional:</strong> Datos organizados en tablas con filas y columnas. Es el modelo más utilizado.</li>
+                        <li><strong>Multidimensional:</strong> Datos en cubos para análisis estadístico (OLAP).</li>
+                        <li><strong>Orientada a objetos:</strong> Datos almacenados como objetos con atributos y métodos.</li>
+                    </ul>
+
+                    <h3>1.5 Clasificación según la naturaleza de los datos</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Criterio</th>
+                                        <th>Clasificación</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td rowspan="2">Variabilidad</td>
+                                        <td>Estáticas</td>
+                                        <td>Datos históricos (OLAP). Bodegas de datos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Dinámicas</td>
+                                        <td>Datos que cambian constantemente (OLTP). Transaccionales.</td>
+                                    </tr>
+                                    <tr>
+                                        <td rowspan="2">Contenido</td>
+                                        <td>Documentales</td>
+                                        <td>Indexación de texto completo y búsquedas potentes.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Deductivas</td>
+                                        <td>Inferencias basadas en reglas y hechos (bases de datos lógicas).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>1.6 Sistemas de gestión de bases de datos (SGBD)</h3>
+                    <p>Un SGBD es un programa que permite definir, crear y mantener los datos, controlando el acceso.</p>
+                    <ul class="bm-list">
+                        <li>Definición con <strong>DDL</strong> (Data Definition Language).</li>
+                        <li>Manipulación con <strong>DML</strong> (Data Manipulation Language).</li>
+                        <li>Acceso controlado (autenticación, roles).</li>
+                        <li>Concurrencia y multitarea.</li>
+                    </ul>
+                </section>
+
+                <!-- SECCIÓN 2 -->
+                <section id="mer" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">02</span>
+                        <h2 class="bm-section__title"><i class="bi bi-diagram-3-fill section-icon"></i> Modelo Entidad-Relación</h2>
+                    </div>
+
+                    <p>Las bases de datos relacionales requieren abstracción para su diseño: conceptual (necesidades), lógico (datos) y físico (almacenamiento).</p>
+
+                    <h3>2.1 Entidad, atributos y relaciones</h3>
+                    <ul class="bm-list">
+                        <li><strong>Entidad:</strong> "Cosa" u "objeto" distinguible (Rectángulo).</li>
+                        <li><strong>Atributo:</strong> Característica de una entidad (Elipse).</li>
+                        <li><strong>Relación:</strong> Asociación entre entidades (Rombo).</li>
+                    </ul>
+
+                    <h3>2.2 Tuplas y claves</h3>
+                    <p><strong>Tupla:</strong> Conjunto de atributos de una fila (registro).</p>
+                    <p><strong>Claves:</strong> Atributos que identifican un registro de forma inequívoca.</p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo de clave</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Superclave</td>
+                                        <td>Conjunto de atributos que identifican una entidad.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Clave candidata</td>
+                                        <td>Cumple unicidad y puede ser clave primaria.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Clave primaria (PK)</td>
+                                        <td>Clave candidata elegida para identificar tuplas.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Clave compuesta</td>
+                                        <td>Formada por más de un atributo.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Clave foránea (FK)</td>
+                                        <td>Referencia la clave primaria de otra tabla.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>2.3 Relaciones entre entidades</h3>
+                    <ul class="bm-list">
+                        <li><strong>1:N (Uno a muchos):</strong> Una fila de A tiene muchas en B, pero una de B solo tiene una en A.</li>
+                        <li><strong>N:N (Muchos a muchos):</strong> Varias filas de A se relacionan con varias de B. Requiere tabla intermedia.</li>
+                        <li><strong>1:1 (Uno a uno):</strong> Una fila de A solo se relaciona con una de B.</li>
+                    </ul>
+
+                    <p><strong>Ejemplo 1:N (Persona - Cuenta):</strong> El mapeo se hace colocando la FK (id_persona) en la tabla del lado "N" (Cuenta).</p>
+                    <pre><code>
+┌─────────────┐         ┌─────────────┐         
+│   PERSONA   │ 1     N │    CUENTA   │
+│             │─────────│             │
+│ id_persona  │         │ numero_cuenta│
+│ nombres     │         │ saldo       │
+└─────────────┘         │ id_persona (FK)│
+                        └─────────────┘</code></pre>
+
+                    <p><strong>Ejemplo N:N (Persona - Publicación):</strong> Se crea una tabla intermedia (Autor) con las PK de ambas tablas.</p>
+                    <pre><code>
+┌─────────────┐         ┌─────────────┐         ┌─────────────┐         
+│   PERSONA   │ N     N │    AUTOR    │ N     N │ PUBLICACIÓN │
+│             │─────────│             │─────────│             │
+│ id_persona  │         │ id_persona  │         │ id_publicación│
+│ nombres     │         │ id_publicación│       │ título      │
+└─────────────┘         └─────────────┘         └─────────────┘</code></pre>
+                </section>
+
+                <!-- SECCIÓN 3 -->
+                <section id="normalizacion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">03</span>
+                        <h2 class="bm-section__title"><i class="bi bi-layers-half section-icon"></i> Normalización</h2>
+                    </div>
+
+                    <p>La normalización aplica reglas para convertir un modelo entidad-relación a un modelo relacional sin redundancia de datos y con dependencia coherente.</p>
+
+                    <h3>3.1 Formas normales</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Forma normal</th>
+                                        <th>Principios</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Primera forma normal (1FN)</td>
+                                        <td>Eliminar grupos de repetición. Crear tabla independiente para cada conjunto de datos. Identificar cada conjunto con una PK.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Segunda forma normal (2FN)</td>
+                                        <td>Crear tablas independientes para conjuntos de valores que se aplican a varios registros. Relacionar con FK.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tercera forma normal (3FN)</td>
+                                        <td>Eliminar los campos que no dependen de la clave.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>3.2 Dependencias funcionales</h3>
+                    <p>X depende funcionalmente de Y si a todo valor de Y le corresponde siempre el mismo valor de X. Ejemplo: <code>nit_proveedor</code> determina a <code>correo</code>, <code>nombres</code> y <code>teléfono</code>.</p>
+
+                    <h3>3.4 Reglas de integridad</h3>
+                    <ul class="bm-list">
+                        <li><strong>Integridad de entidad:</strong> La PK no puede ser nula.</li>
+                        <li><strong>Integridad referencial:</strong> Una FK debe referenciar una PK existente.</li>
+                    </ul>
+
+                    <p><strong>Reglas de borrado y edición:</strong></p>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Regla</th>
+                                        <th>Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Restringir</td>
+                                        <td>No se permite borrar/editar la fila referenciada.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Cascada</td>
+                                        <td>Se borra/actualiza la fila y también las que la referencian.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Poner null</td>
+                                        <td>Se borra la fila referenciada y las dependientes quedan en nulo.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 4 -->
+                <section id="sgbd" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">04</span>
+                        <h2 class="bm-section__title"><i class="bi bi-server section-icon"></i> Sistemas Gestores (SGBD)</h2>
+                    </div>
+
+                    <p>Los SGBD emplean SQL (Structured Query Language), que se divide en cuatro conjuntos de sentencias:</p>
+
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Conjunto</th>
+                                        <th>Descripción</th>
+                                        <th>Sentencias</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>DDL</td>
+                                        <td>Definición de datos (crear, alterar, eliminar).</td>
+                                        <td>CREATE, ALTER, DROP</td>
+                                    </tr>
+                                    <tr>
+                                        <td>DML</td>
+                                        <td>Manipulación de datos.</td>
+                                        <td>INSERT, SELECT, UPDATE, DELETE</td>
+                                    </tr>
+                                    <tr>
+                                        <td>DCL</td>
+                                        <td>Control de acceso.</td>
+                                        <td>GRANT, REVOKE</td>
+                                    </tr>
+                                    <tr>
+                                        <td>TCL</td>
+                                        <td>Control de transacciones.</td>
+                                        <td>COMMIT, ROLLBACK</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <p><strong>Ejemplo DDL (Crear tabla):</strong></p>
+<pre><code>CREATE TABLE persona (
+    id_persona INT NOT NULL,
+    nombres VARCHAR(250) NOT NULL,
+    apellidos VARCHAR(250) NOT NULL,
+    correo VARCHAR(250) NOT NULL,
+    PRIMARY KEY (id_persona)
+);</code></pre>
+
+                    <p><strong>Ejemplo DML (Insertar y actualizar):</strong></p>
+<pre><code>INSERT INTO persona (id_persona, nombres, apellidos, correo)
+VALUES (1, 'Ana Lis', 'Mendez', 'ana@email.com');
+
+UPDATE persona SET nombres = 'Ana Lis' WHERE id_persona = 1;</code></pre>
+
+                    <p><strong>Ejemplo DCL (Permisos):</strong></p>
+<pre><code>GRANT INSERT, UPDATE, DELETE, SELECT ON biblioteca_db.persona TO userdb@'localhost';</code></pre>
+
+                    <h3 class="mt-4">Herramientas comunes</h3>
+                    <ul class="bm-list">
+                        <li><strong>MySQL Workbench:</strong> Entorno visual para diseñar, administrar y consultar bases de datos MySQL.</li>
+                        <li><strong>XAMPP:</strong> Paquete que incluye Apache, MySQL, PHP y Perl para desarrollo local.</li>
+                    </ul>
+                </section>
+
+            </article>
+        </div>
+    </main>
+
+    <!-- Botón volver arriba -->
+    <button class="bm-top" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../../Assets/templates.js"></script>
+
+</body>
+
+</html>
