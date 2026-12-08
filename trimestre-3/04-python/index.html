@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Anti-FOUC: aplica el tema guardado antes de pintar -->
+    <script>
+        try {
+            var saved = localStorage.getItem('adso-python-theme');
+            var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            document.documentElement.setAttribute('data-bs-theme', saved || (prefersDark ? 'dark' : 'light'));
+        } catch (e) { }
+    </script>
+
+    <title>Python · Tercer trimestre · Análisis y Desarrollo de Software SENA</title>
+    <meta name="description"
+        content="Apuntes y ejercicios de Python del tercer trimestre del Tecnólogo ADSO del SENA: algoritmia, programación orientada a objetos y módulos, con código que se ejecuta en el navegador.">
+    <meta name="keywords"
+        content="Python, ADSO, SENA, trimestre 3, algoritmia, POO, módulos, condicionales, listas, clases, santiagoencodigo">
+    <meta name="author" content="santiagoencodigo">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1e415e">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Python · Tercer trimestre · ADSO SENA">
+    <meta property="og:description"
+        content="Algoritmia, POO y módulos en Python, con ejercicios que se ejecutan en el navegador.">
+    <meta property="og:locale" content="es_ES">
+
+    <!-- Favicon -->
+    <link rel="icon" href="../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg"
+        type="image/svg+xml">
+    <link rel="apple-touch-icon" sizes="180x180"
+        href="../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg">
+
+    <!-- Fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Fira+Sans:wght@400;500;600;700;800&display=swap">
+
+    <!-- Bootstrap 5.3 + Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Números de línea de Prism -->
+    <link href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/line-numbers/prism-line-numbers.min.css"
+        rel="stylesheet">
+
+    <!-- Estilos del proyecto -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+    <a class="skip-link visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
+
+    <!-- Barra de progreso de lectura -->
+    <div class="read-progress" aria-hidden="true"><span id="readProgress"></span></div>
+
+    <!-- ============================================== -->
+    <!-- HEADER / NAVEGACIÓN                            -->
+    <!-- ============================================== -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container" data-bs-theme="dark">
+            <div class="container-fluid px-0">
+
+                <a href="../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt=""
+                        class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false"
+                    aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#inicio">Inicio</a>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button"
+                                data-bs-toggle="dropdown" aria-expanded="false">
+                                Trimestres
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item active" href="../../trimestre-3/index.html"
+                                        aria-current="page">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#proyectos">Proyectos</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="../../sitemap.html">Mapa de sitio</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#footer">Footer</a>
+                        </li>
+
+                        <li class="nav-item ms-md-2 mt-2 mt-md-0 px-2 px-md-0">
+                            <button class="theme-switch" id="themeSwitch" type="button" role="switch"
+                                aria-checked="false" aria-label="Modo oscuro" title="Cambiar entre tema claro y oscuro">
+                                <i class="bi bi-sun-fill theme-switch__sun" aria-hidden="true"></i>
+                                <i class="bi bi-moon-stars-fill theme-switch__moon" aria-hidden="true"></i>
+                                <span class="theme-switch__knob" aria-hidden="true"></span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <main id="contenido">
+
+        <!-- ========================================== -->
+        <!-- HERO                                       -->
+        <!-- ========================================== -->
+        <section id="inicio" class="hero" aria-labelledby="hero-title">
+            <div class="wrap hero-grid">
+                <div class="hero-copy">
+                    <p class="hero-pill"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i> Python 3 se
+                        ejecuta en tu navegador, sin instalar nada</p>
+                    <h1 id="hero-title">Python en el tercer trimestre</h1>
+                    <p class="hero-lead">
+                        Condicionales, listas, clases y módulos: los apuntes y los ejercicios del trimestre,
+                        con el código a la vista y listo para ejecutar.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#proyectos" class="btn-py"><i class="bi bi-play-fill" aria-hidden="true"></i> Ir a los
+                            ejercicios</a>
+                        <a href="#ruta" class="btn-py-ghost"><i class="bi bi-signpost-split" aria-hidden="true"></i> Ver
+                            la ruta de aprendizaje</a>
+                    </div>
+                </div>
+
+                <div class="hero-console" role="img"
+                    aria-label="Ejemplo de consola de Python: 17 // 4 devuelve 4, 3 ** 4 devuelve 81 y un bucle for imprime la tabla del 7 del 1 al 3.">
+                    <div class="hero-console__bar" aria-hidden="true">
+                        <span><i class="bi bi-terminal"></i>Consola de Python</span>
+                        <span>3.12</span>
+                    </div>
+                    <pre class="hero-console__body" id="heroConsole" aria-hidden="true"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- RUTA DE APRENDIZAJE                        -->
+        <!-- ========================================== -->
+        <section id="ruta" class="section section--route" aria-labelledby="ruta-title">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <h2 id="ruta-title">Ruta de aprendizaje</h2>
+                    <p>Los tres módulos siguen una secuencia lógica, de lo más básico a lo más avanzado. Las carpetas
+                        del repositorio tienen otra numeración; aquí aparecen en el orden en que se estudian.</p>
+                </div>
+
+                <div class="route reveal" id="routeSteps">
+                    <div class="route-track" aria-hidden="true"><span></span></div>
+
+                    <a class="route-step" href="#algoritmia">
+                        <span class="route-step__num" aria-hidden="true">1</span>
+                        <h3>Algoritmia y lógica</h3>
+                        <p>Condicionales, operadores, listas y tuplas, con menús interactivos hechos con
+                            <code>input()</code> y <code>print()</code>.</p>
+                        <code>02-algoritmia/</code>
+                        <span class="route-step__link">Ir al módulo <i class="bi bi-arrow-right"
+                                aria-hidden="true"></i></span>
+                    </a>
+
+                    <a class="route-step" href="#poo">
+                        <span class="route-step__num" aria-hidden="true">2</span>
+                        <h3>Programación orientada a objetos</h3>
+                        <p>Clases y objetos, atributos y métodos, jerarquías y polimorfismo para modelar el mundo
+                            real.</p>
+                        <code>01-poo/</code>
+                        <span class="route-step__link">Ir al módulo <i class="bi bi-arrow-right"
+                                aria-hidden="true"></i></span>
+                    </a>
+
+                    <a class="route-step" href="#modulos">
+                        <span class="route-step__num" aria-hidden="true">3</span>
+                        <h3>Módulos y reutilización</h3>
+                        <p>Importar módulos y funciones, y separar ejecución directa e importación con
+                            <code>__name__</code>.</p>
+                        <code>03-modulos/</code>
+                        <span class="route-step__link">Ir al módulo <i class="bi bi-arrow-right"
+                                aria-hidden="true"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- MÓDULOS                                    -->
+        <!-- ========================================== -->
+        <div id="proyectos" class="modules-zone">
+
+            <nav class="modbar" aria-label="Módulos del trimestre">
+                <div class="wrap">
+                    <div class="modbar-links">
+                        <a class="modbar-link" href="#algoritmia" data-spy="algoritmia"><i class="bi bi-signpost-split"
+                                aria-hidden="true"></i> Algoritmia</a>
+                        <a class="modbar-link" href="#poo" data-spy="poo"><i class="bi bi-boxes"
+                                aria-hidden="true"></i> POO</a>
+                        <a class="modbar-link" href="#modulos" data-spy="modulos"><i class="bi bi-puzzle"
+                                aria-hidden="true"></i> Módulos</a>
+                    </div>
+                    <button class="search-btn" id="openSearch" type="button" aria-label="Buscar ejercicio">
+                        <i class="bi bi-search" aria-hidden="true"></i><span>Buscar ejercicio</span><kbd>/</kbd>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- ====================================== -->
+            <!-- MÓDULO 1: ALGORITMIA                   -->
+            <!-- ====================================== -->
+            <section id="algoritmia" class="module module--algoritmia" aria-labelledby="algoritmia-title">
+                <div class="wrap">
+                    <header class="module-head reveal">
+                        <div class="module-icon" aria-hidden="true"><i class="bi bi-signpost-split"></i></div>
+                        <div>
+                            <p class="module-meta"><span class="pill">Módulo 1 de 3</span><code>02-algoritmia/</code>
+                            </p>
+                            <h2 id="algoritmia-title">Algoritmia y lógica</h2>
+                            <p class="module-lead">Ejercicios de lógica de programación en Python: desde condicionales y
+                                operadores básicos hasta el manejo de listas, tuplas y funciones matemáticas
+                                integradas. Cada archivo tiene un menú interactivo para elegir el ejercicio.</p>
+                        </div>
+                    </header>
+
+                    <div class="callout reveal">
+                        <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                        <p><strong>Concepto clave.</strong> La algoritmia es la base de la programación. Estos
+                            ejercicios desarrollan el pensamiento lógico y la capacidad de resolver problemas con
+                            código.</p>
+                    </div>
+
+                    <div class="grid-2 reveal">
+                        <article class="panel">
+                            <h3>Conceptos abordados</h3>
+                            <div class="table-scroll">
+                                <table class="data-table">
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">Condicionales</th>
+                                            <td><code>if</code> <code>elif</code> <code>else</code>, comparación de
+                                                valores, par o impar.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Operadores</th>
+                                            <td>Aritméticos (<code>+ - * / // **</code>), negación y módulo
+                                                (<code>%</code>).</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Listas</th>
+                                            <td>Índices positivos y negativos, slicing, <code>count()</code> y
+                                                <code>list()</code>.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Tuplas</th>
+                                            <td>Inmutabilidad y valores mixtos.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Módulos</th>
+                                            <td><code>random</code>, <code>datetime</code> y funciones integradas.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Entrada y salida</th>
+                                            <td><code>input()</code>, <code>print()</code> y f-strings.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Ciclos</th>
+                                            <td><code>for</code> con <code>range()</code>.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+
+                        <article class="panel">
+                            <h3>Operadores destacados</h3>
+                            <div class="table-scroll">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Operador</th>
+                                            <th scope="col">Nombre</th>
+                                            <th scope="col">Ejemplo</th>
+                                            <th scope="col">Resultado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>/</code></td>
+                                            <td>División</td>
+                                            <td><code>17 / 4</code></td>
+                                            <td><code>4.25</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>//</code></td>
+                                            <td>División entera</td>
+                                            <td><code>17 // 4</code></td>
+                                            <td><code>4</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>**</code></td>
+                                            <td>Potencia</td>
+                                            <td><code>3 ** 4</code></td>
+                                            <td><code>81</code></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>-</code></td>
+                                            <td>Negación</td>
+                                            <td><code>-x</code> con <code>x = 5</code></td>
+                                            <td><code>-5</code></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </div>
+
+                    <article class="panel reveal">
+                        <h3>Funciones matemáticas utilizadas</h3>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Función</th>
+                                        <th scope="col">Descripción</th>
+                                        <th scope="col">Ejemplo</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>min()</code></td>
+                                        <td>Valor mínimo de una lista.</td>
+                                        <td><code>min([5, 10, 25])</code> devuelve <code>5</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>max()</code></td>
+                                        <td>Valor máximo de una lista.</td>
+                                        <td><code>max([5, 10, 25])</code> devuelve <code>25</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>sum()</code></td>
+                                        <td>Suma de todos los elementos.</td>
+                                        <td><code>sum([5, 10, 25])</code> devuelve <code>40</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>len()</code></td>
+                                        <td>Cantidad de elementos.</td>
+                                        <td><code>len([5, 10, 25])</code> devuelve <code>3</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>count()</code></td>
+                                        <td>Ocurrencias de un valor.</td>
+                                        <td><code>[5, 10, 5].count(5)</code> devuelve <code>2</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>abs()</code></td>
+                                        <td>Valor absoluto.</td>
+                                        <td><code>abs(-7.25)</code> devuelve <code>7.25</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <h3 class="sub-title"><i class="bi bi-code-slash" aria-hidden="true"></i> Código y ejecución</h3>
+                    <div class="explorer" data-module="algoritmia">
+                        <noscript>El explorador de código necesita JavaScript.</noscript>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================== -->
+            <!-- MÓDULO 2: POO                          -->
+            <!-- ====================================== -->
+            <section id="poo" class="module module--poo module--alt" aria-labelledby="poo-title">
+                <div class="wrap">
+                    <header class="module-head reveal">
+                        <div class="module-icon" aria-hidden="true"><i class="bi bi-boxes"></i></div>
+                        <div>
+                            <p class="module-meta"><span class="pill">Módulo 2 de 3</span><code>01-poo/</code></p>
+                            <h2 id="poo-title">Programación orientada a objetos</h2>
+                            <p class="module-lead">La POO organiza el software en torno a <strong>objetos</strong>, que
+                                encapsulan datos (atributos) y comportamientos (métodos). Busca acercar la forma en que
+                                un programa procesa la información a la forma en que se representa en la vida
+                                cotidiana, y así facilitar el diseño, la reutilización y el mantenimiento del código.
+                            </p>
+                        </div>
+                    </header>
+
+                    <div class="grid-2 reveal">
+                        <article class="panel">
+                            <h3>Cómo se trabajaba antes</h3>
+                            <p>En los inicios de la programación los datos se manejaban con identificadores
+                                (variables y constantes), cada uno con su tipo de dato. Cuando el problema exige mucha
+                                información de tipos distintos, ese mecanismo se complica y la memoria se llena de
+                                estructuras dispersas.</p>
+                            <p>Una agenda de contactos necesitaría una variable por cada dato: nombre, apellido, alias,
+                                teléfono, correo, dirección y notas. Con 5.000 contactos, la gestión sería inmanejable.
+                            </p>
+                        </article>
+                        <article class="panel">
+                            <h3>Lo que propone la POO</h3>
+                            <p>Agrupar datos y comportamientos en unidades lógicas llamadas objetos, reflejando la forma
+                                en que las cosas se representan en el mundo real.</p>
+                            <p>El paradigma inició en los años 70 y se estandarizó hacia 1997 con el Lenguaje
+                                Unificado de Modelado (UML). Según Booch et al. (2007), un modelo orientado a objetos
+                                debe tener cinco elementos, que se explican abajo.</p>
+                        </article>
+                    </div>
+
+                    <div class="callout reveal">
+                        <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                        <p><strong>Concepto clave.</strong> La POO organiza el software en objetos que encapsulan datos
+                            y comportamientos, aproximando la programación a la representación del mundo real.</p>
+                    </div>
+
+                    <h3 class="sub-title"><i class="bi bi-diagram-3" aria-hidden="true"></i> Los cinco elementos del
+                        paradigma</h3>
+                    <div class="panel reveal">
+                        <ul class="nav pillar-tabs" id="pillarTabs" role="tablist" aria-label="Elementos del paradigma">
+                            <li class="nav-item" role="presentation"><button class="nav-link active" id="pil-abs-tab"
+                                    data-bs-toggle="pill" data-bs-target="#pil-abs" type="button" role="tab"
+                                    aria-controls="pil-abs" aria-selected="true">Abstracción</button></li>
+                            <li class="nav-item" role="presentation"><button class="nav-link" id="pil-enc-tab"
+                                    data-bs-toggle="pill" data-bs-target="#pil-enc" type="button" role="tab"
+                                    aria-controls="pil-enc" aria-selected="false">Encapsulamiento</button></li>
+                            <li class="nav-item" role="presentation"><button class="nav-link" id="pil-mod-tab"
+                                    data-bs-toggle="pill" data-bs-target="#pil-mod" type="button" role="tab"
+                                    aria-controls="pil-mod" aria-selected="false">Modularidad</button></li>
+                            <li class="nav-item" role="presentation"><button class="nav-link" id="pil-jer-tab"
+                                    data-bs-toggle="pill" data-bs-target="#pil-jer" type="button" role="tab"
+                                    aria-controls="pil-jer" aria-selected="false">Jerarquía</button></li>
+                            <li class="nav-item" role="presentation"><button class="nav-link" id="pil-pol-tab"
+                                    data-bs-toggle="pill" data-bs-target="#pil-pol" type="button" role="tab"
+                                    aria-controls="pil-pol" aria-selected="false">Polimorfismo</button></li>
+                        </ul>
+
+                        <div class="tab-content">
+                            <!-- Abstracción -->
+                            <div class="tab-pane fade show active" id="pil-abs" role="tabpanel"
+                                aria-labelledby="pil-abs-tab" tabindex="0">
+                                <div class="pillar-pane">
+                                    <div>
+                                        <h3>Abstracción</h3>
+                                        <p>Es un proceso natural del ser humano: identificar las características clave
+                                            de algo según el contexto. En POO permite extraer las características
+                                            esenciales de un problema y representarlas en objetos, separando el
+                                            comportamiento esencial de su implementación e ignorando los detalles
+                                            internos.</p>
+                                    </div>
+                                    <div class="callout callout--info" style="margin:0">
+                                        <i class="bi bi-info-circle" aria-hidden="true"></i>
+                                        <p>Se enfoca en <strong>qué es</strong> y <strong>qué hace</strong> algo, no en
+                                            <strong>cómo</strong> se implementa.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Encapsulamiento -->
+                            <div class="tab-pane fade" id="pil-enc" role="tabpanel" aria-labelledby="pil-enc-tab"
+                                tabindex="0">
+                                <div class="pillar-pane">
+                                    <div>
+                                        <h3>Encapsulamiento</h3>
+                                        <p>Agrupa <strong>datos y operaciones</strong> bajo una misma unidad lógica.
+                                            Además trae el ocultamiento de datos: separar los elementos esenciales
+                                            (interfaz externa y pública) de los detalles de implementación (internos y
+                                            privados).</p>
+                                        <p>Ejemplo: un control remoto de televisor. Interactuamos con sus botones
+                                            (interfaz pública), pero no necesitamos saber cómo funcionan las señales de
+                                            luz o la decodificación.</p>
+                                    </div>
+                                    <div class="remote" role="group" aria-label="Control remoto como objeto">
+                                        <div class="remote-zone">
+                                            <h4>Interfaz pública</h4>
+                                            <div class="remote-buttons"><span>ON</span><span>CH+</span><span>CH-</span><span>VOL+</span><span>VOL-</span>
+                                            </div>
+                                        </div>
+                                        <div class="remote-zone">
+                                            <h4>Implementación privada</h4>
+                                            <ul>
+                                                <li>Ondas de luz de baja frecuencia</li>
+                                                <li>Señales decodificadas por el televisor</li>
+                                                <li>Circuitos internos</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Modularidad -->
+                            <div class="tab-pane fade" id="pil-mod" role="tabpanel" aria-labelledby="pil-mod-tab"
+                                tabindex="0">
+                                <div class="pillar-pane">
+                                    <div>
+                                        <h3>Modularidad</h3>
+                                        <p>Es la propiedad que permite <strong>dividir una aplicación o sistema en
+                                                partes más pequeñas</strong>, idealmente con dos características.</p>
+                                    </div>
+                                    <ul class="check-list">
+                                        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Bajo
+                                                    acoplamiento:</strong> poca dependencia entre módulos.</span></li>
+                                        <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span><strong>Alta
+                                                    cohesión:</strong> cada módulo tiene una responsabilidad clara y
+                                                única.</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Jerarquía -->
+                            <div class="tab-pane fade" id="pil-jer" role="tabpanel" aria-labelledby="pil-jer-tab"
+                                tabindex="0">
+                                <div class="pillar-pane">
+                                    <div>
+                                        <h3>Jerarquía</h3>
+                                        <p>Las jerarquías son clasificaciones y ordenaciones de las abstracciones de un
+                                            problema. Permiten entender de forma general la estructura de un sistema y
+                                            favorecen la reutilización de características y comportamientos.</p>
+                                        <div class="table-scroll">
+                                            <table class="data-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col">Tipo</th>
+                                                        <th scope="col">Descripción</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <th scope="row">Agregación o composición</th>
+                                                        <td>Desde la estructura de objetos: varias abstracciones forman
+                                                            una más completa.</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <th scope="row">Generalización o especialización</th>
+                                                        <td>Desde la estructura de clases: una clase hereda
+                                                            características de otra más general.</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="tree" role="img"
+                                        aria-label="Jerarquía de clases: Animal se divide en Herbívoro, Carnívoro y Omnívoro">
+                                        <div class="tree-node tree-node--root">Animal</div>
+                                        <div class="tree-children">
+                                            <div class="tree-node">Herbívoro</div>
+                                            <div class="tree-node">Carnívoro</div>
+                                            <div class="tree-node">Omnívoro</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Polimorfismo -->
+                            <div class="tab-pane fade" id="pil-pol" role="tabpanel" aria-labelledby="pil-pol-tab"
+                                tabindex="0">
+                                <div class="pillar-pane">
+                                    <div>
+                                        <h3>Polimorfismo</h3>
+                                        <p>Permite que una abstracción tome <strong>diferentes formas o comportamientos
+                                                según el contexto</strong>, y se potencia junto con las jerarquías.
+                                            Todas las figuras planas pueden calcular su área, pero cada una lo hace de
+                                            forma distinta.</p>
+                                        <div class="table-scroll">
+                                            <table class="data-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th scope="col">Figura</th>
+                                                        <th scope="col">Cálculo del área</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Rectángulo</td>
+                                                        <td>base × altura</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Círculo</td>
+                                                        <td>π × radio²</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Triángulo</td>
+                                                        <td>(base × altura) / 2</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div class="tree" role="img"
+                                        aria-label="Figura plana con el método calcular área, de la que se derivan Rectángulo, Círculo y Triángulo">
+                                        <div class="tree-node tree-node--root">Figura plana<small>+ calcular_area()</small></div>
+                                        <div class="tree-children">
+                                            <div class="tree-node">Rectángulo<small>base × altura</small></div>
+                                            <div class="tree-node">Círculo<small>π × radio²</small></div>
+                                            <div class="tree-node">Triángulo<small>base × altura / 2</small></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="sub-title"><i class="bi bi-box" aria-hidden="true"></i> Clases y objetos</h3>
+                    <div class="grid-2 reveal">
+                        <article class="panel">
+                            <h3>Clase y objeto</h3>
+                            <div class="table-scroll">
+                                <table class="data-table">
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">Clase</th>
+                                            <td>Abstracción de un conjunto de objetos con atributos y métodos
+                                                similares. Es una plantilla o molde.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Objeto</th>
+                                            <td>Instancia concreta de una clase: algo que existe en el mundo real, como
+                                                un usuario, un producto o una cuenta bancaria.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p style="margin-top:1rem">Analogía: la clase es el molde de un pastel y los objetos son los
+                                pasteles que salen de ese molde.</p>
+                            <p>Un objeto puede ser:</p>
+                            <ul class="chip-list">
+                                <li><code>cosas tangibles</code></li>
+                                <li><code>roles</code></li>
+                                <li><code>organizaciones</code></li>
+                                <li><code>interacciones</code></li>
+                                <li><code>incidentes</code></li>
+                                <li><code>lugares</code></li>
+                            </ul>
+                        </article>
+
+                        <article class="panel">
+                            <h3>Estructura de un objeto</h3>
+                            <div class="uml" role="img"
+                                aria-label="Diagrama de la clase Usuario con sus atributos y métodos">
+                                <div class="uml-name">Usuario</div>
+                                <div class="uml-section">
+                                    <h4>Atributos (estado)</h4>
+                                    <ul>
+                                        <li>nombre: "Ana"</li>
+                                        <li>apellido: "Pérez"</li>
+                                        <li>usuario: "ana_dev"</li>
+                                        <li>correo: "ana@ejemplo.com"</li>
+                                        <li>sesion_iniciada: False</li>
+                                    </ul>
+                                </div>
+                                <div class="uml-section">
+                                    <h4>Métodos (comportamiento)</h4>
+                                    <ul>
+                                        <li>+ iniciar_sesion()</li>
+                                        <li>+ cerrar_sesion()</li>
+                                        <li>+ publicar_comentarios()</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="grid-2 reveal">
+                        <article class="panel">
+                            <h3>Partes de un objeto</h3>
+                            <div class="table-scroll">
+                                <table class="data-table">
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">Identidad</th>
+                                            <td>El nombre que permite distinguir un objeto de otro.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Atributos</th>
+                                            <td>Las características que definen al objeto y lo diferencian de otros del
+                                                mismo tipo (su estado).</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Métodos</th>
+                                            <td>El comportamiento: acciones que realizan o manejan los datos. Cada uno
+                                                tiene un nombre y un cuerpo con las acciones.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </article>
+
+                        <article class="panel">
+                            <h3>Especificación de acceso</h3>
+                            <div class="table-scroll">
+                                <table class="data-table">
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">Público (+)</th>
+                                            <td>Interfaz visible; se puede usar desde fuera de la clase.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Privado (-)</th>
+                                            <td>Implementación interna; solo accesible desde dentro de la clase.</td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">Protegido (#)</th>
+                                            <td>Accesible desde la clase y sus subclases.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p style="margin-top:1rem">Esto es una aplicación del encapsulamiento.</p>
+                        </article>
+                    </div>
+
+                    <figure class="codebox reveal">
+                        <figcaption><span>Esqueleto de una clase</span><button class="copy-btn" type="button"><i
+                                    class="bi bi-clipboard" aria-hidden="true"></i><span>Copiar</span></button>
+                        </figcaption>
+<pre><code class="language-python">class Usuario:
+    def __init__(self, nombre, apellido, usuario, contraseña, correo):
+        self.nombre = nombre
+        self.apellido = apellido
+        self.usuario = usuario
+        self.contraseña = contraseña
+        self.correo = correo
+        self.sesion_iniciada = False
+
+    def iniciar_sesion(self):
+        # Lógica de inicio de sesión
+        pass
+
+    def cerrar_sesion(self):
+        # Lógica de cierre de sesión
+        pass</code></pre>
+                    </figure>
+
+                    <article class="panel reveal">
+                        <h3>Actividad didáctica</h3>
+                        <ul class="check-list">
+                            <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><strong>Funciones y
+                                        alcance:</strong> variables locales, globales y enclosing.</span></li>
+                            <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><strong>Decoradores:</strong>
+                                    el ejemplo <code>changecase</code> modifica el retorno de una función.</span></li>
+                            <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><strong><code>match-case</code>:</strong>
+                                    coincidencia de patrones para días de la semana y meses.</span></li>
+                            <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><strong>Clases y
+                                        objetos:</strong> <code>Coche</code>, <code>Planeta</code>,
+                                    <code>Usuario</code>, <code>Estudiante</code>, <code>Persona</code>,
+                                    <code>Calculadora</code>, <code>Triangulo</code>, <code>Empleado</code>,
+                                    <code>Circulo</code>, <code>Producto</code> y <code>CuentaBancaria</code>.</span>
+                            </li>
+                            <li><i class="bi bi-check2-circle" aria-hidden="true"></i><span><strong>Métodos y
+                                        atributos:</strong> <code>arrancar()</code>, <code>parar()</code>,
+                                    <code>cumpleaños()</code>, <code>suma()</code>, <code>resta()</code>,
+                                    <code>multiplicacion()</code> y <code>division()</code>.</span></li>
+                        </ul>
+                    </article>
+
+                    <h3 class="sub-title"><i class="bi bi-code-slash" aria-hidden="true"></i> Código y ejecución</h3>
+                    <div class="explorer" data-module="poo">
+                        <noscript>El explorador de código necesita JavaScript.</noscript>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====================================== -->
+            <!-- MÓDULO 3: MÓDULOS                      -->
+            <!-- ====================================== -->
+            <section id="modulos" class="module module--modulos" aria-labelledby="modulos-title">
+                <div class="wrap">
+                    <header class="module-head reveal">
+                        <div class="module-icon" aria-hidden="true"><i class="bi bi-puzzle"></i></div>
+                        <div>
+                            <p class="module-meta"><span class="pill">Módulo 3 de 3</span><code>03-modulos/</code></p>
+                            <h2 id="modulos-title">Módulos y reutilización de código</h2>
+                            <p class="module-lead">Un <strong>módulo</strong> es un archivo que contiene definiciones
+                                de funciones, clases y variables. Permite organizar el código en archivos
+                                reutilizables y facilita el mantenimiento, la legibilidad y la separación de
+                                responsabilidades en un proyecto.</p>
+                        </div>
+                    </header>
+
+                    <div class="grid-2 reveal">
+                        <article class="panel">
+                            <h3>Para qué sirven los módulos</h3>
+                            <ul class="check-list">
+                                <li><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span><strong>Reutilizar
+                                            código:</strong> una función definida en un módulo se importa y se usa en
+                                        otros archivos.</span></li>
+                                <li><i class="bi bi-folder2-open" aria-hidden="true"></i><span><strong>Organizar el
+                                            proyecto:</strong> cada módulo agrupa funcionalidades relacionadas.</span>
+                                </li>
+                                <li><i class="bi bi-files" aria-hidden="true"></i><span><strong>Evitar repetir
+                                            código:</strong> se escribe una vez y se usa muchas veces.</span></li>
+                                <li><i class="bi bi-stars" aria-hidden="true"></i><span><strong>Mantener el código
+                                            limpio:</strong> las responsabilidades se separan en archivos
+                                        independientes.</span></li>
+                            </ul>
+                        </article>
+
+                        <figure class="codebox" style="margin:0">
+                            <figcaption><span>Sintaxis para importar</span><button class="copy-btn" type="button"><i
+                                        class="bi bi-clipboard" aria-hidden="true"></i><span>Copiar</span></button>
+                            </figcaption>
+<pre><code class="language-python"># Importar todo el módulo
+import calculadora
+
+# Importar una función específica
+from ejercicios_y_datos import datos
+
+# Importar con alias
+import calculadora as calc</code></pre>
+                        </figure>
+                    </div>
+
+                    <div class="callout reveal">
+                        <i class="bi bi-lightbulb" aria-hidden="true"></i>
+                        <p><strong>Concepto clave.</strong> Los módulos permiten reutilizar código, organizar el
+                            proyecto y evitar la repetición. Son una práctica fundamental en proyectos de software
+                            profesionales.</p>
+                    </div>
+
+                    <h3 class="sub-title"><i class="bi bi-diagram-2" aria-hidden="true"></i> Quién importa a quién</h3>
+                    <div class="panel reveal">
+                        <div class="import-map" role="list">
+                            <div class="import-row" role="listitem">
+                                <div class="import-file import-file--src"><i class="bi bi-filetype-py"
+                                        aria-hidden="true"></i>modulo.py</div>
+                                <div class="import-arrow"><i class="bi bi-arrow-right" aria-hidden="true"></i>import
+                                </div>
+                                <div class="import-file"><i class="bi bi-filetype-py"
+                                        aria-hidden="true"></i>calculadora.py</div>
+                            </div>
+                            <div class="import-row" role="listitem">
+                                <div class="import-file import-file--src"><i class="bi bi-filetype-py"
+                                        aria-hidden="true"></i>modulo-datos.py</div>
+                                <div class="import-arrow"><i class="bi bi-arrow-right" aria-hidden="true"></i>datos()
+                                </div>
+                                <div class="import-file"><i class="bi bi-filetype-py"
+                                        aria-hidden="true"></i>ejercicios_y_datos.py</div>
+                            </div>
+                            <div class="import-row" role="listitem">
+                                <div class="import-file import-file--src"><i class="bi bi-filetype-py"
+                                        aria-hidden="true"></i>modulo-tablas.py</div>
+                                <div class="import-arrow"><i class="bi bi-arrow-right"
+                                        aria-hidden="true"></i>multiplicar()</div>
+                                <div class="import-file"><i class="bi bi-filetype-py"
+                                        aria-hidden="true"></i>ejercicios_y_datos.py</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="sub-title"><i class="bi bi-shield-check" aria-hidden="true"></i> <code
+                            style="font-size:.7em">if __name__ == "__main__"</code></h3>
+                    <div class="grid-2 reveal">
+                        <article class="panel">
+                            <p>Este bloque asegura que el código de práctica <strong>solo se ejecute cuando el archivo
+                                    se corre directamente</strong>, no cuando se importa desde otro archivo. Permite que
+                                un mismo archivo sea un módulo importable y un programa ejecutable.</p>
+                            <figure class="codebox" style="margin:0">
+                                <figcaption><span>ejercicios_y_datos.py</span><button class="copy-btn"
+                                        type="button"><i class="bi bi-clipboard"
+                                            aria-hidden="true"></i><span>Copiar</span></button></figcaption>
+<pre><code class="language-python">if __name__ == "__main__":
+    def ejercicios():
+        # Menú de ejercicios de práctica
+        ...
+    ejercicios()</code></pre>
+                            </figure>
+                        </article>
+
+                        <article class="panel">
+                            <ul class="nav seg-tabs" id="mainTabs" role="tablist" aria-label="Ejecutar o importar">
+                                <li class="nav-item" role="presentation"><button class="nav-link active"
+                                        id="mn-run-tab" data-bs-toggle="pill" data-bs-target="#mn-run" type="button"
+                                        role="tab" aria-controls="mn-run" aria-selected="true">Ejecutar
+                                        directamente</button></li>
+                                <li class="nav-item" role="presentation"><button class="nav-link" id="mn-imp-tab"
+                                        data-bs-toggle="pill" data-bs-target="#mn-imp" type="button" role="tab"
+                                        aria-controls="mn-imp" aria-selected="false">Importar</button></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="tab-pane fade show active" id="mn-run" role="tabpanel"
+                                    aria-labelledby="mn-run-tab" tabindex="0">
+<pre class="mini-term"><span class="t-dim">$ python ejercicios_y_datos.py</span>
+A continuación ejercicios de PYTHON del día 14/11/2025
+
+Seleccione 1 para mirar ejercicio: Estructura de control FOR
+Seleccione 2 para mirar ejercicio: Estructura de control FOR IN RANGE
+Seleccione 3 para mirar ejercicio: Dos Ciclos FOR anidados
+Seleccione 4 para mirar ejercicio: PASS
+Seleccione 5 para mirar MODULO DATOS
+Seleccione 6 para mirar MODULO TABLAS DE MULTIPLICAR</pre>
+                                </div>
+                                <div class="tab-pane fade" id="mn-imp" role="tabpanel" aria-labelledby="mn-imp-tab"
+                                    tabindex="0">
+<pre class="mini-term"><span class="t-dim">&gt;&gt;&gt; from ejercicios_y_datos import datos</span>
+<span class="t-dim"># No se imprime nada: el bloque if __name__ == "__main__"
+# no se ejecuta. Solo queda disponible la función datos().</span></pre>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <h3 class="sub-title"><i class="bi bi-eye" aria-hidden="true"></i> Qué observar</h3>
+                    <div class="grid-2 reveal">
+                        <div class="callout callout--info" style="margin:0">
+                            <i class="bi bi-info-circle" aria-hidden="true"></i>
+                            <p>Al importar, Python ejecuta todo lo que no esté dentro de una función o de un bloque
+                                <code>__main__</code>. Por eso <code>modulo.py</code> abre el menú de
+                                <code>calculadora.py</code>, que tiene su menú fuera de funciones.</p>
+                        </div>
+                        <div class="callout callout--info" style="margin:0">
+                            <i class="bi bi-info-circle" aria-hidden="true"></i>
+                            <p>En <code>modulo-datos.py</code> la variable <code>promedio</code> solo suma las dos
+                                notas. Un promedio real se calcularía con <code>(nota1 + nota2) / 2</code>.</p>
+                        </div>
+                    </div>
+
+                    <article class="panel reveal" style="margin-top:1.25rem">
+                        <h3>Conceptos clave</h3>
+                        <div class="table-scroll">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Concepto</th>
+                                        <th scope="col">Descripción</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">Módulo</th>
+                                        <td>Archivo <code>.py</code> con funciones, clases o variables reutilizables.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Importar módulo completo</th>
+                                        <td><code>import nombre_modulo</code></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Importar función específica</th>
+                                        <td><code>from nombre_modulo import nombre_funcion</code></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Importar con alias</th>
+                                        <td><code>import nombre_modulo as alias</code></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row"><code>__name__ == "__main__"</code></th>
+                                        <td>Ejecuta código solo cuando el archivo se corre directamente.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Reutilización</th>
+                                        <td>Una función definida en un módulo se usa en múltiples archivos.</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">Separación de responsabilidades</th>
+                                        <td>Cada módulo agrupa funcionalidades relacionadas.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <h3 class="sub-title"><i class="bi bi-code-slash" aria-hidden="true"></i> Código y ejecución</h3>
+                    <div class="explorer" data-module="modulos">
+                        <noscript>El explorador de código necesita JavaScript.</noscript>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- RECURSOS                                   -->
+        <!-- ========================================== -->
+        <section id="recursos" class="section section--route" aria-labelledby="recursos-title">
+            <div class="wrap">
+                <div class="section-head reveal">
+                    <h2 id="recursos-title">Ejecutar en tu equipo</h2>
+                    <p>Para correr los ejercicios fuera del navegador, instala Python 3 y abre una terminal en la
+                        carpeta del módulo.</p>
+                </div>
+
+                <figure class="codebox reveal">
+                    <figcaption><span>Terminal</span><button class="copy-btn" type="button"><i class="bi bi-clipboard"
+                                aria-hidden="true"></i><span>Copiar</span></button></figcaption>
+<pre><code class="language-bash"># Algoritmia
+cd 04-python/02-algoritmia
+python 1_condicionales.py
+
+# POO
+cd 04-python/01-poo
+python modulo.py
+
+# Módulos
+cd 04-python/03-modulos
+python modulo-datos.py</code></pre>
+                </figure>
+
+                <div class="callout callout--info reveal">
+                    <i class="bi bi-info-circle" aria-hidden="true"></i>
+                    <p>Algunos archivos dependen de otros de la misma carpeta. Ejecuta los comandos desde la carpeta
+                        correcta para que las importaciones funcionen.</p>
+                </div>
+
+                <h3 class="sub-title"><i class="bi bi-tools" aria-hidden="true"></i> Herramientas y referencias</h3>
+                <div class="tool-grid reveal">
+                    <a class="tool" href="https://www.python.org/" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-filetype-py" aria-hidden="true"></i>
+                        <div><strong>Python 3</strong><span>Lenguaje de programación utilizado.</span></div>
+                    </a>
+                    <a class="tool" href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-code-square" aria-hidden="true"></i>
+                        <div><strong>Visual Studio Code</strong><span>Editor de código recomendado.</span></div>
+                    </a>
+                    <a class="tool" href="https://docs.python.org/3/" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-book" aria-hidden="true"></i>
+                        <div><strong>Python Docs</strong><span>Documentación oficial de Python.</span></div>
+                    </a>
+                    <a class="tool" href="https://docs.python.org/3/tutorial/modules.html" target="_blank"
+                        rel="noopener noreferrer">
+                        <i class="bi bi-puzzle" aria-hidden="true"></i>
+                        <div><strong>Docs: módulos</strong><span>Documentación oficial sobre módulos.</span></div>
+                    </a>
+                    <a class="tool" href="https://es.wikipedia.org/wiki/Programaci%C3%B3n_orientada_a_objetos"
+                        target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-boxes" aria-hidden="true"></i>
+                        <div><strong>Wikipedia: POO</strong><span>Programación orientada a objetos.</span></div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================== -->
+    <!-- FOOTER                                         -->
+    <!-- ============================================== -->
+    <footer role="contentinfo" id="footer" class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Navegación</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../index.html" class="footer-link">Inicio ADSO</a></li>
+                        <li><a href="#inicio" class="footer-link">Volver arriba</a></li>
+                        <li><a href="#proyectos" class="footer-link">Módulos</a></li>
+                        <li><a href="../../sitemap.html" class="footer-link">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Trimestres</h4>
+                    <ul class="footer-links">
+                        <li><a href="../../trimestre-1/index.html" class="footer-link">Trimestre 1</a></li>
+                        <li><a href="../../trimestre-2/index.html" class="footer-link">Trimestre 2</a></li>
+                        <li><a href="../../trimestre-3/index.html" class="footer-link">Trimestre 3</a></li>
+                        <li><a href="../../trimestre-4/index.html" class="footer-link">Trimestre 4</a></li>
+                        <li><a href="../../trimestre-5/index.html" class="footer-link">Trimestre 5</a></li>
+                        <li><a href="../../trimestre-6/index.html" class="footer-link">Trimestre 6</a></li>
+                        <li><a href="../../trimestre-7/index.html" class="footer-link">Trimestre 7</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Recursos</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://github.com/santiagoencodigo/analisis-y-desarrollo-de-software"
+                                target="_blank" rel="noopener noreferrer" class="footer-link"><i
+                                    class="bi bi-github" aria-hidden="true"></i> Repositorio ADSO</a></li>
+                        <li><a href="https://github.com/santiagoencodigo" target="_blank" rel="noopener noreferrer"
+                                class="footer-link"><i class="bi bi-github" aria-hidden="true"></i>
+                                santiagoencodigo</a></li>
+                        <li><a href="../../sitemap.html" class="footer-link">Mapa de sitio</a></li>
+                        <li><a href="#inicio" class="footer-link">Volver arriba</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 · Análisis y Desarrollo de Software · Trimestre 3 · Python</p>
+                <p>Creado por <strong>santiagoencodigo</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botón volver arriba -->
+    <button class="to-top" id="toTop" type="button" aria-label="Volver arriba">
+        <i class="bi bi-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Buscador de ejercicios (modal de Bootstrap) -->
+    <div class="modal fade search-modal" id="searchModal" tabindex="-1" aria-labelledby="searchLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <label id="searchLabel" class="visually-hidden" for="searchInput">Buscar ejercicio</label>
+                    <input id="searchInput" class="search-input" type="search" autocomplete="off"
+                        placeholder="Busca por nombre, archivo o concepto: tabla, clase, switch, import...">
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <ul class="search-results" id="searchResults" role="listbox" aria-label="Resultados"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Prism: se resalta manualmente desde main.js -->
+    <script>window.Prism = window.Prism || {}; window.Prism.manual = true;</script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-bash.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/line-numbers/prism-line-numbers.min.js"></script>
+
+    <!-- Lógica de la página (contenido, explorador y ejecución de Python) -->
+    <script src="./main.js"></script>
+
+</body>
+
+</html>
