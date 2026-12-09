@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prueba Técnica - Cálculo de Afiliados · Trimestre 3 · ADSO</title>
+    <meta name="description" content="Documentación y solución de la prueba técnica para el cálculo de afiliados: IVA, descuentos, recargos y conversión de divisas.">
+
+    <!-- Anti-FOUC -->
+    <script>try { var t = localStorage.getItem('adso-theme'); if (t && t !== 'blue') document.documentElement.setAttribute('data-theme', t); } catch (e) { }</script>
+
+    <!-- Fuentes y librerías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Estilos del proyecto (Ajustados a la profundidad de 3 carpetas) -->
+    <link rel="stylesheet" href="../../Assets/style.css">
+    <link rel="stylesheet" href="../../Assets/templates.css">
+
+    <!-- Estilos específicos para esta página -->
+    <style>
+        /* =========================================
+           ESTILOS DE LA DOCUMENTACIÓN
+           ========================================= */
+        .bm-content pre {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.25rem;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--color-text-primary);
+        }
+        
+        .bm-content code {
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 0.85em;
+            background: rgba(var(--color-text-secondary-rgb), 0.1);
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            color: var(--color-accent-2);
+        }
+        
+        .bm-content pre code {
+            background: transparent;
+            padding: 0;
+            color: inherit;
+        }
+
+        .bm-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+            margin: 2rem auto;
+            display: block;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .section-icon {
+            font-size: 1.5rem;
+            color: var(--color-accent);
+            margin-right: 0.75rem;
+            vertical-align: text-bottom;
+        }
+
+        /* =========================================
+           ESTILOS DE LA CALCULADORA (ADAPTADOS A TEMPLATES)
+           ========================================= */
+        .calc-wrapper {
+            padding: 4rem var(--container-pad);
+            background: rgba(var(--color-bg-secondary-rgb), 0.3);
+            border-top: 1px solid var(--color-border);
+        }
+
+        .calc-card {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .calc-card:hover {
+            border-color: rgba(var(--color-accent-rgb), 0.4);
+        }
+
+        .calc-header {
+            background: var(--color-accent);
+            color: var(--color-white);
+            padding: 1.5rem 2rem;
+        }
+
+        .calc-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .calc-header p {
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+        .calc-body {
+            padding: 2rem;
+        }
+
+        .calc-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .calc-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--color-text-primary);
+            font-size: 0.9rem;
+        }
+
+        .calc-select, .calc-btn {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            font-size: 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--color-border);
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            font-family: inherit;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .calc-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+        }
+
+        .calc-select:focus, .calc-btn:focus {
+            outline: none;
+            border-color: var(--color-accent);
+            box-shadow: 0 0 0 3px rgba(var(--color-accent-rgb), 0.2);
+        }
+
+        .calc-btn {
+            background: var(--color-accent);
+            color: var(--color-white);
+            border: none;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .calc-btn:hover {
+            background: var(--color-accent-2);
+            color: var(--color-bg-primary);
+        }
+
+        .calc-results {
+            background: rgba(var(--color-bg-primary-rgb), 0.5);
+            border-top: 1px solid var(--color-border);
+            padding: 1.8rem 2rem;
+        }
+
+        .calc-results h4 {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: var(--color-text-primary);
+            font-weight: 600;
+            border-left: 4px solid var(--color-accent);
+            padding-left: 0.75rem;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.7rem 0;
+            border-bottom: 1px dashed var(--color-border);
+        }
+
+        .calc-row:last-child {
+            border-bottom: none;
+        }
+
+        .calc-label {
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .calc-value {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--color-text-primary);
+        }
+
+        .calc-highlight {
+            background: rgba(var(--color-accent-rgb), 0.1);
+            margin-top: 0.5rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 10px;
+            font-weight: 700;
+            color: var(--color-accent);
+            border-bottom: none;
+        }
+
+        .calc-note {
+            font-size: 0.75rem;
+            color: var(--color-text-secondary);
+            margin-top: 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Barra de progreso -->
+    <div class="bm-progress" aria-hidden="true">
+        <div class="bm-progress-bar"></div>
+    </div>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0">
+                <a href="../../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    <img src="../../../trimestre-4/01-interfaz-grafica/03-botfriends/img/1-person-icon.svg" alt="" class="nav-logo-img" aria-hidden="true">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link text-accent" href="#calculadora"><i class="bi bi-calculator me-1"></i> Calculadora Demo</a></li>
+                        <li class="nav-item"><a class="nav-link" href="../../../sitemap.html">Mapa de sitio</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <!-- HERO EDITORIAL -->
+        <section class="bm-hero">
+            <div class="bm-hero__bg">
+                <div class="bm-hero__grid"></div>
+                <div class="bm-hero__glow"></div>
+            </div>
+            <div class="bm-hero__inner">
+                <div class="bm-hero__eyebrow">
+                    <span class="bm-dot"></span> Trimestre 3 · Retos de Programación
+                </div>
+                <h1 class="bm-hero__title">
+                    Prueba Técnica: <br>
+                    <span class="gradient-text">Cálculo de Afiliados</span>
+                </h1>
+                <p class="bm-hero__lead">
+                    Solución y documentación de una prueba técnica enfocada en lógica financiera, cálculo de impuestos (IVA), descuentos, recargos y conversión de moneda. Un vistazo al proceso de pensamiento y al uso de herramientas de IA.
+                </p>
+                <div class="d-flex gap-3 mt-4">
+                    <a href="https://santiagoencodigo.github.io/analisis-y-desarrollo-de-software/trimestre-3/prueba-tecnica/index.html" target="_blank" class="btn btn-outline-light rounded-pill px-4">
+                        <i class="bi bi-box-arrow-up-right me-2"></i> Ver Demo Original
+                    </a>
+                    <a href="https://github.com/santiagoencodigo/analisis-y-desarrollo-de-software/tree/main/trimestre-3/prueba-tecnica" target="_blank" class="btn btn-outline-light rounded-pill px-4">
+                        <i class="bi bi-github me-2"></i> Ver Repositorio
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- LAYOUT PRINCIPAL (DOCUMENTACIÓN) -->
+        <div class="bm-layout">
+            
+            <!-- TABLA DE CONTENIDO (STICKY) -->
+            <aside class="bm-toc" id="bm-toc">
+                <div class="bm-toc__inner">
+                    <div class="bm-toc__header">
+                        <span class="bm-toc__label">En esta página</span>
+                        <button class="bm-toc__toggle" aria-label="Abrir índice" aria-expanded="false">
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                    <nav class="bm-toc__nav">
+                        <ul class="bm-toc__list">
+                            <li><a href="#introduccion" class="bm-toc__link"><span class="bm-toc__num">01</span> Introducción</a></li>
+                            <li><a href="#enunciado" class="bm-toc__link"><span class="bm-toc__num">02</span> Enunciado Original</a></li>
+                            <li><a href="#enfoque" class="bm-toc__link"><span class="bm-toc__num">03</span> Enfoque de Solución</a></li>
+                            <li><a href="#codigo" class="bm-toc__link"><span class="bm-toc__num">04</span> Fragmentos de Código</a></li>
+                            <li><a href="#ia" class="bm-toc__link"><span class="bm-toc__num">05</span> Uso de IA</a></li>
+                            <li><a href="#reflexion" class="bm-toc__link"><span class="bm-toc__num">06</span> Reflexión Personal</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </aside>
+
+            <!-- CONTENIDO PRINCIPAL -->
+            <article class="bm-content">
+                
+                <!-- SECCIÓN 1 -->
+                <section id="introduccion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">01</span>
+                        <h2 class="bm-section__title"><i class="bi bi-info-circle section-icon"></i> Introducción</h2>
+                    </div>
+
+                    <p>Un compañero del programa ADSO (Análisis y Desarrollo de Software) me compartió un PDF con una prueba técnica para desarrolladores. La prueba plantea un cálculo financiero para diferentes tipos de afiliados y tarifas de inscripción, y solicita implementar un formulario interactivo con JavaScript.</p>
+                    
+                    <p>Me pareció muy interesante porque, además de evaluar lógica de programación, incluye conceptos de impuestos, descuentos, recargos y conversión de moneda.</p>
+
+                    <div class="bm-callout bm-callout--amber">
+                        <strong>Contexto Personal:</strong> Este tema es muy importante para temas de <strong>Contrato de Aprendizaje</strong>. En ese entonces tenía mucho interés en este tipo de cosas porque estaba en búsqueda de uno.
+                    </div>
+
+                    <img src="./calculadora.png" alt="Captura de pantalla de la calculadora de afiliados" loading="lazy">
+                </section>
+
+                <!-- SECCIÓN 2 -->
+                <section id="enunciado" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">02</span>
+                        <h2 class="bm-section__title"><i class="bi bi-file-earmark-text section-icon"></i> Enunciado Original (Adaptado)</h2>
+                    </div>
+
+                    <p><strong>Requisitos del programa:</strong></p>
+                    <ul class="bm-list">
+                        <li>Valor Base: según la tarifa de inscripción seleccionada.</li>
+                        <li>Valor de IVA: considerando un IVA del 19%.</li>
+                        <li>Valor Total a Pagar: resultado del valor base más IVA y ajustes.</li>
+                        <li>Porcentaje de Descuento o Recargo.</li>
+                    </ul>
+
+                    <h3>Tarifas de Inscripción (IVA incluido)</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Perfil</th>
+                                        <th>Costo (COP)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Comprador</td>
+                                        <td>$500.000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Vendedor</td>
+                                        <td>$400.000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Expositor</td>
+                                        <td>$120.000</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <h3>Tipos de Afiliado</h3>
+                    <ul class="bm-list">
+                        <li><strong>Asociado:</strong> 10% de descuento sobre el valor total.</li>
+                        <li><strong>No Asociado:</strong> 10% de recargo sobre el valor total.</li>
+                        <li><strong>Extranjero:</strong> pago en dólares (USD), convirtiendo la tarifa con la TRM.</li>
+                    </ul>
+
+                    <div class="bm-callout">
+                        <strong>TRM (Tasa Representativa del Mercado):</strong> $3.830,02 COP por USD.
+                    </div>
+                </section>
+
+                <!-- SECCIÓN 3 -->
+                <section id="enfoque" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">03</span>
+                        <h2 class="bm-section__title"><i class="bi bi-lightbulb section-icon"></i> Enfoque de Solución</h2>
+                    </div>
+
+                    <h3>Interpretación del modelo financiero</h3>
+                    <p>Las tarifas indicadas <strong>ya incluyen el 19% de IVA</strong>. Por lo tanto, el cálculo es el siguiente:</p>
+
+                    <ul class="bm-list">
+                        <li><code>Valor Base (sin IVA) = Tarifa / 1.19</code></li>
+                        <li><code>Valor IVA = Tarifa - Valor Base</code></li>
+                        <li><code>Subtotal (base + IVA) = Tarifa</code></li>
+                    </ul>
+
+                    <p>Los ajustes (descuento o recargo) se aplican sobre el <strong>subtotal</strong> (tarifa con IVA incluido).</p>
+
+                    <h3>Reglas por tipo de afiliado:</h3>
+                    <div class="bm-table-wrap">
+                        <div class="bm-table-scroll">
+                            <table class="bm-table">
+                                <thead>
+                                    <tr>
+                                        <th>Tipo</th>
+                                        <th>Ajuste</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Asociado</td>
+                                        <td>10% de descuento → <code>Total = Tarifa * 0.90</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>No Asociado</td>
+                                        <td>10% de recargo → <code>Total = Tarifa * 1.10</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Extranjero</td>
+                                        <td>Sin descuento/recargo, pero el total se muestra también en USD</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <p>Para <strong>Extranjero</strong> se calcula: <code>Total USD = Total COP / TRM</code></p>
+
+                    <h3>Estructura técnica</h3>
+                    <p>Se construyó una aplicación web monolítica (un solo archivo HTML) que integra:</p>
+                    <ul class="bm-list">
+                        <li><strong>HTML5 semántico</strong> con un formulario accesible.</li>
+                        <li><strong>CSS3</strong> con diseño responsivo, colores neutros, tarjeta central y tipografía legible.</li>
+                        <li><strong>JavaScript puro</strong> que escucha el evento <code>submit</code>, lee los valores, realiza los cálculos y actualiza dinámicamente los resultados.</li>
+                    </ul>
+                </section>
+
+                <!-- SECCIÓN 4 -->
+                <section id="codigo" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">04</span>
+                        <h2 class="bm-section__title"><i class="bi bi-code-square section-icon"></i> Fragmentos de Código</h2>
+                    </div>
+
+                    <h3>Cálculo central (JavaScript)</h3>
+<pre><code>function calcular(event) {
+    event.preventDefault();
+    
+    const tarifa = parseFloat(document.getElementById('tarifa').value);
+    const tipo = document.getElementById('tipo').value;
+    
+    // Base e IVA a partir de tarifa con IVA incluido
+    const base = tarifa / 1.19;
+    const iva = tarifa - base;
+    let totalCOP = tarifa;
+    let ajustePorcentaje = 0;
+    
+    if (tipo === 'asociado') {
+        totalCOP = tarifa * 0.9;
+        ajustePorcentaje = -10;
+    } else if (tipo === 'noAsociado') {
+        totalCOP = tarifa * 1.1;
+        ajustePorcentaje = 10;
+    } else if (tipo === 'extranjero') {
+        // sin ajuste, solo conversión a USD
+        ajustePorcentaje = 0;
+    }
+    
+    const usdTotal = tipo === 'extranjero' ? totalCOP / TRM : null;
+    
+    // Mostrar resultados...
+}</code></pre>
+                </section>
+
+                <!-- SECCIÓN 5 -->
+                <section id="ia" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">05</span>
+                        <h2 class="bm-section__title"><i class="bi bi-robot section-icon"></i> Uso de IA en el Desarrollo</h2>
+                    </div>
+
+                    <p>Siguiendo las instrucciones de la prueba (que permitían emplear herramientas de IA), utilicé un asistente conversacional. A continuación detallo la interacción.</p>
+
+                    <h3>Pregunta realizada a la IA</h3>
+                    <div class="bm-callout">
+                        <em>"Tengo que resolver una prueba técnica que pide calcular valor base, IVA, total a pagar, descuento/recargo y conversión a USD. Las tarifas ya incluyen IVA (19%). Los tipos de afiliado: Asociado (10% descuento), No Asociado (10% recargo), Extranjero (convertir a USD sin ajuste). Necesito un formulario HTML/CSS/JS que muestre los resultados de forma clara. ¿Cómo estructuro el cálculo y la interfaz?"</em>
+                    </div>
+
+                    <h3>Respuesta de la IA (resumida)</h3>
+                    <p>La IA propuso:</p>
+                    <ul class="bm-list">
+                        <li>Calcular base = tarifa / 1.19; IVA = tarifa - base.</li>
+                        <li>Aplicar descuento/recargo sobre la tarifa (total con IVA).</li>
+                        <li>Para extranjero, convertir el total COP a USD usando TRM.</li>
+                        <li>Diseñar una tarjeta con selects y una zona de resultados dinámica.</li>
+                        <li>Usar <code>toLocaleString</code> para formato de moneda.</li>
+                    </ul>
+
+                    <h3>Lo que decidí aplicar y por qué</h3>
+                    <ul class="bm-list">
+                        <li><strong>Modelo base + IVA desde tarifa incluida:</strong> la IA confirmó que era correcto matemáticamente.</li>
+                        <li><strong>Descuento/recargo sobre el total con IVA:</strong> porque el enunciado dice "sobre el valor total".</li>
+                        <li><strong>Extranjero sin descuento/recargo:</strong> se trató como categoría independiente.</li>
+                        <li><strong>Formulario sin recarga de página:</strong> facilita la iteración rápida.</li>
+                    </ul>
+
+                    <h3>Lo que NO apliqué y por qué</h3>
+                    <ul class="bm-list">
+                        <li><strong>Separar el IVA como un porcentaje aplicado al valor base:</strong> el enunciado dice "IVA incluido", no tenía sentido volver a añadirlo.</li>
+                        <li><strong>Permitir combinaciones (ej. Extranjero + Asociado):</strong> el PDF lista los tipos como mutuamente excluyentes; sobrecomplicaba la lógica.</li>
+                        <li><strong>Usar bibliotecas externas (Bootstrap, jQuery):</strong> se pidió una solución sencilla y autónoma.</li>
+                    </ul>
+                </section>
+
+                <!-- SECCIÓN 6 -->
+                <section id="reflexion" class="bm-section bm-reveal">
+                    <div class="bm-section__head">
+                        <span class="bm-section__num">06</span>
+                        <h2 class="bm-section__title"><i class="bi bi-chat-quote section-icon"></i> Reflexión Personal sobre el uso de IA</h2>
+                    </div>
+
+                    <p>Me pareció increíble que la prueba aceptara explícitamente el uso de IA. Esto hace que el proceso sea mucho más accesible y realista, porque en el día a día los desarrolladores utilizan todo tipo de herramientas para ser más productivos. Sin embargo, no basta con copiar y pegar: hay que saber <strong>qué preguntar</strong>, <strong>cómo interpretar la respuesta</strong> y <strong>qué partes adaptar</strong> al contexto específico.</p>
+
+                    <p>En este caso, la IA propuso una estructura limpia, pero fui yo quien decidió cómo manejar la ambigüedad del IVA incluido y la exclusividad de los tipos de afiliado. También corregí detalles de formato y validación. La IA acelera la escritura de código repetitivo, pero el criterio técnico y la comprensión del negocio siguen siendo responsabilidad del desarrollador.</p>
+
+                    <div class="bm-callout bm-callout--green">
+                        En conclusión, saber interactuar con la IA es una habilidad valiosa: formular buenas preguntas, verificar la lógica y ensamblar las piezas es lo que realmente marca la diferencia en una prueba técnica moderna.
+                    </div>
+                </section>
+
+            </article>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SECCIÓN DE LA CALCULADORA (DEMO)           -->
+        <!-- ========================================== -->
+        <section id="calculadora" class="calc-wrapper">
+            <div class="text-center mb-5">
+                <h2 class="section-title text-accent fw-bold mb-2">Demostración en Vivo</h2>
+                <h3 class="h1 fw-bolder" style="color: var(--color-text-primary);">Calculadora de Inscripción</h3>
+                <p class="text-secondary" style="max-width: 600px; margin: 0 auto;">Prueba el componente funcional desarrollado para la prueba técnica. Selecciona las opciones y presiona "Calcular".</p>
+            </div>
+
+            <div class="calc-card">
+                <div class="calc-header">
+                    <h3>Calculadora de inscripción</h3>
+                    <p>Tarifas con IVA incluido (19%) · Descuento/Recargo por tipo de afiliado</p>
+                </div>
+                
+                <div class="calc-body">
+                    <form id="afiliadoForm">
+                        <div class="calc-group">
+                            <label for="tarifa">Tarifa de inscripción (IVA incluido)</label>
+                            <select id="tarifa" class="calc-select" required>
+                                <option value="500000">Comprador - $500.000 COP</option>
+                                <option value="400000">Vendedor - $400.000 COP</option>
+                                <option value="120000">Expositor - $120.000 COP</option>
+                            </select>
+                        </div>
+
+                        <div class="calc-group">
+                            <label for="tipo">Tipo de afiliado</label>
+                            <select id="tipo" class="calc-select" required>
+                                <option value="asociado">Asociado (10% de descuento)</option>
+                                <option value="noAsociado">No Asociado (10% de recargo)</option>
+                                <option value="extranjero">Extranjero (pago en dólares USD)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="calc-btn">Calcular valores</button>
+                    </form>
+                </div>
+
+                <div class="calc-results" id="resultadosPanel">
+                    <h4>Detalles del pago</h4>
+                    <div id="resultadosDinamicos">
+                        <div class="calc-row">
+                            <span class="calc-label">Valor Base (sin IVA)</span>
+                            <span class="calc-value" id="baseValor">-</span>
+                        </div>
+                        <div class="calc-row">
+                            <span class="calc-label">Valor IVA (19%)</span>
+                            <span class="calc-value" id="ivaValor">-</span>
+                        </div>
+                        <div class="calc-row">
+                            <span class="calc-label">Ajuste (descuento/recargo)</span>
+                            <span class="calc-value" id="ajustePorcentaje">-</span>
+                        </div>
+                        <div class="calc-row calc-highlight">
+                            <span class="calc-label">Total a pagar (COP)</span>
+                            <span class="calc-value" id="totalCOP">-</span>
+                        </div>
+                        <div id="usdRow" class="calc-row" style="display: none;">
+                            <span class="calc-label">Total en USD (USD)</span>
+                            <span class="calc-value" id="totalUSD">-</span>
+                        </div>
+                    </div>
+                    <div class="calc-note">
+                        TRM utilizada: 1 USD = 3.830,02 COP
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer role="contentinfo" class="bg-hero" style="border-top: 1px solid var(--color-border); padding: 2rem var(--container-pad); text-align: center;">
+        <p style="color: var(--color-text-secondary); font-size: 0.85rem; margin: 0;">
+            © 2025 · Análisis y Desarrollo de Software · Retos Técnicos
+        </p>
+        <p style="color: var(--color-text-secondary); font-size: 0.75rem; margin-top: 0.5rem; opacity: 0.7;">
+            Creado por <strong>santiagoencodigo</strong>
+        </p>
+    </footer>
+
+    <!-- Botón volver arriba -->
+    <button class="bm-top" type="button" aria-label="Volver arriba">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../Assets/templates.js"></script>
+
+    <!-- SCRIPT DE LA CALCULADORA -->
+    <script>
+        (function() {
+            const TRM = 3830.02;
+
+            const tarifaSelect = document.getElementById('tarifa');
+            const tipoSelect = document.getElementById('tipo');
+            const form = document.getElementById('afiliadoForm');
+
+            // Elementos de resultado
+            const baseSpan = document.getElementById('baseValor');
+            const ivaSpan = document.getElementById('ivaValor');
+            const ajustePorcentajeSpan = document.getElementById('ajustePorcentaje');
+            const totalCOPSpan = document.getElementById('totalCOP');
+            const totalUSDSpan = document.getElementById('totalUSD');
+            const usdRow = document.getElementById('usdRow');
+
+            function formatCOP(valor) {
+                return new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(valor);
+            }
+
+            function formatUSD(valor) {
+                return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(valor);
+            }
+
+            function calcularYAmostrar(event) {
+                if (event) event.preventDefault();
+
+                const tarifaCOP = parseFloat(tarifaSelect.value);
+                const tipo = tipoSelect.value;
+
+                // Validación
+                if (isNaN(tarifaCOP) || tarifaCOP <= 0) {
+                    alert('Por favor seleccione una tarifa válida.');
+                    return;
+                }
+
+                // 1. Base sin IVA y valor IVA (tarifa ya incluye 19% IVA)
+                const baseSinIVA = tarifaCOP / 1.19;
+                const valorIVA = tarifaCOP - baseSinIVA;
+
+                // 2. Ajuste y total en COP según tipo de afiliado
+                let totalCOP = tarifaCOP;
+                let porcentajeAjuste = 0;
+                let textoAjuste = '0%';
+
+                if (tipo === 'asociado') {
+                    totalCOP = tarifaCOP * 0.9;   // descuento 10%
+                    porcentajeAjuste = -10;
+                    textoAjuste = '-10% (descuento)';
+                } else if (tipo === 'noAsociado') {
+                    totalCOP = tarifaCOP * 1.1;   // recargo 10%
+                    porcentajeAjuste = 10;
+                    textoAjuste = '+10% (recargo)';
+                } else if (tipo === 'extranjero') {
+                    totalCOP = tarifaCOP;          // sin descuento/recargo
+                    porcentajeAjuste = 0;
+                    textoAjuste = '0% (sin ajuste)';
+                }
+
+                // 3. Mostrar valores base, IVA y ajuste
+                baseSpan.textContent = formatCOP(baseSinIVA);
+                ivaSpan.textContent = formatCOP(valorIVA);
+                ajustePorcentajeSpan.textContent = textoAjuste;
+                totalCOPSpan.textContent = formatCOP(totalCOP);
+
+                // 4. Lógica para extranjero: mostrar fila en USD
+                if (tipo === 'extranjero') {
+                    const totalUSD = totalCOP / TRM;
+                    totalUSDSpan.textContent = formatUSD(totalUSD);
+                    usdRow.style.display = 'flex';
+                } else {
+                    usdRow.style.display = 'none';
+                    totalUSDSpan.textContent = '';
+                }
+
+                // Pequeña animación visual en el panel (opcional)
+                const panel = document.getElementById('resultadosDinamicos');
+                panel.style.opacity = '0.95';
+                setTimeout(() => { panel.style.opacity = '1'; }, 50);
+            }
+
+            form.addEventListener('submit', calcularYAmostrar);
+
+            // Cálculo inicial con valores por defecto
+            window.addEventListener('DOMContentLoaded', () => {
+                calcularYAmostrar(null);
+            });
+        })();
+    </script>
+</body>
+
+</html>
