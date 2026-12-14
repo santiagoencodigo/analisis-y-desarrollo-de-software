@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generalidades HTML - ADSO</title>
+    
+    <!-- Bootstrap CSS para la barra de navegación -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        /* Variables de color para Modo Claro y Oscuro */
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #212529;
+            --nav-bg: #ffffff;
+            --nav-text: #212529;
+            --border-color: #dee2e6;
+            --code-bg: #f8f9fa;
+            --primary-color: #0d6efd;
+        }
+
+        body.dark-mode {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --nav-bg: #1e1e1e;
+            --nav-text: #ffffff;
+            --border-color: #333333;
+            --code-bg: #2d2d2d;
+            --primary-color: #6ea8fe;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        /* Estilos de la Barra de Navegación Fija */
+        .main-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: var(--nav-bg) !important;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s;
+        }
+        
+        .navbar-brand, .nav-link, .navbar-toggler-icon {
+            color: var(--nav-text) !important;
+        }
+
+        .navbar-toggler {
+            border-color: var(--nav-text) !important;
+        }
+
+        /* Contenedor tipo Artículo */
+        .article-container {
+            max-width: 800px;
+            margin: 120px auto 60px auto;
+            padding: 0 20px;
+        }
+
+        /* Estilos de las Pestañas de Ejercicios */
+        .tabs-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover, .tab-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Secciones de contenido */
+        .exercise-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .exercise-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Estilos para el código */
+        pre {
+            background-color: var(--code-bg);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+        }
+
+        code {
+            color: #d63384;
+            font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        /* Badges para el Punto 2 */
+        .tag-part { padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+        .tag-open { background-color: #d1e7dd; color: #0f5132; }
+        .tag-attr { background-color: #fff3cd; color: #664d03; }
+        .tag-val { background-color: #cfe2ff; color: #084298; }
+        .tag-content { background-color: #f8d7da; color: #842029; }
+        .tag-close { background-color: #e2e3e5; color: #41464b; }
+
+        /* Estilos del Switch de Modo Oscuro */
+        .theme-switch {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-left: 15px;
+        }
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVEGACIÓN (Adaptado de tu código) -->
+    <header class="main-header" role="banner">
+        <nav class="navbar navbar-expand-md nav-container">
+            <div class="container-fluid px-0 px-md-4">
+                <a href="../../index.html" class="navbar-brand nav-logo" aria-label="Ir al inicio del proyecto ADSO">
+                    ADSO
+                </a>
+                <button class="navbar-toggler nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menú de navegación">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto align-items-md-center">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="trimestresDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">Trimestres</a>
+                            <ul class="dropdown-menu" aria-labelledby="trimestresDropdown">
+                                <li><a class="dropdown-item" href="../../index.html#trimestres">Estructura</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-1/index.html">Trimestre 1</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-2/index.html">Trimestre 2</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-3/index.html">Trimestre 3</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-4/index.html">Trimestre 4</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-5/index.html">Trimestre 5</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-6/index.html">Trimestre 6</a></li>
+                                <li><a class="dropdown-item" href="../../trimestre-7/index.html">Trimestre 7</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="../../sitemap.html">Mapa de sitio</a></li>
+                        
+                        <!-- Switch Modo Oscuro -->
+                        <li class="nav-item theme-switch">
+                            <label class="form-check-label" for="darkModeSwitch" style="font-size: 0.9rem;">Modo Oscuro</label>
+                            <input class="form-check-input" type="checkbox" id="darkModeSwitch">
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="article-container">
+        <h1 class="mb-4">Taller: Generalidades de HTML</h1>
+        <p class="text-muted mb-4">Resolución de los puntos del instructivo aplicando interfaz, semántica y DevTools.</p>
+
+        <!-- MENÚ DE PESTAÑAS -->
+        <div class="tabs-container">
+            <button class="tab-btn active" onclick="showSection('punto1')">Punto 1</button>
+            <button class="tab-btn" onclick="showSection('punto2')">Punto 2</button>
+            <button class="tab-btn" onclick="showSection('punto3')">Punto 3</button>
+            <button class="tab-btn" onclick="showSection('punto4')">Punto 4</button>
+            <button class="tab-btn" onclick="showSection('punto45')">Punto 4.5 y 5</button>
+            <button class="tab-btn" onclick="showSection('devtools')">Análisis DevTools</button>
+        </div>
+
+        <!-- PUNTO 1 -->
+        <section id="punto1" class="exercise-section active">
+            <h2>Punto 1: Comentarios del Código Base</h2>
+            <p>A continuación se explica cada línea del código HTML proporcionado:</p>
+            <pre><code>&lt;!--ejemplo--&gt; &lt;!-- Indica el inicio de un comentario en HTML. No se muestra en el navegador --&gt;
+&lt;!DOCTYPE html&gt; &lt;!-- Declara el tipo de documento. Le dice al navegador que es un archivo HTML5 --&gt;
+&lt;html lang="en"&gt; &lt;!-- Etiqueta raíz del documento. El atributo 'lang' define el idioma (inglés) --&gt;
+&lt;head&gt; &lt;!-- Contiene la metainformación del documento, no visible para el usuario --&gt;
+    &lt;meta charset="UTF-8"&gt; &lt;!-- Define la codificación de caracteres para admitir tildes y símbolos --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt; &lt;!-- Configura la página para que sea responsiva en dispositivos móviles --&gt;
+    &lt;title&gt;Document&lt;/title&gt; &lt;!-- Establece el título que aparece en la pestaña del navegador --&gt;
+&lt;/head&gt; &lt;!-- Cierra la cabecera --&gt;
+&lt;body&gt; &lt;!-- Contiene todo el contenido visible de la página web --&gt;
+&lt;/body&gt; &lt;!-- Cierra el cuerpo --&gt;
+&lt;/html&gt; &lt;!-- Cierra la etiqueta raíz del documento --&gt;</code></pre>
+        </section>
+
+        <!-- PUNTO 2 -->
+        <section id="punto2" class="exercise-section">
+            <h2>Punto 2: Anatomía de una etiqueta</h2>
+            <p>Identificación de las partes del código: <br><code>&lt;a href="https://www.google.com" target="_blank"&gt;Clic aquí&lt;/a&gt;</code></p>
+            
+            <div class="mt-4 p-4 border rounded" style="border-color: var(--border-color) !important;">
+                <span class="tag-part tag-open">&lt;a</span> 
+                <span class="tag-part tag-attr">href</span>=<span class="tag-part tag-val">"https://www.google.com"</span> 
+                <span class="tag-part tag-attr">target</span>=<span class="tag-part tag-val">"_blank"</span><span class="tag-part tag-open">&gt;</span>
+                <span class="tag-part tag-content">Clic aquí</span>
+                <span class="tag-part tag-close">&lt;/a&gt;</span>
+            </div>
+
+            <ul class="mt-4">
+                <li><strong class="tag-open">Etiqueta de apertura:</strong> <code>&lt;a ...&gt;</code></li>
+                <li><strong class="tag-close">Etiqueta de cierre:</strong> <code>&lt;/a&gt;</code></li>
+                <li><strong class="tag-attr">Atributos:</strong> <code>href</code> y <code>target</code></li>
+                <li><strong class="tag-val">Valores:</strong> <code>"https://www.google.com"</code> y <code>"_blank"</code></li>
+                <li><strong class="tag-content">Contenido:</strong> <code>Clic aquí</code></li>
+            </ul>
+        </section>
+
+        <!-- PUNTO 3 -->
+        <section id="punto3" class="exercise-section">
+            <h2>Punto 3: Mi primera página web (Simulación)</h2>
+            <p>Así se renderiza el código solicitado:</p>
+            
+            <div class="p-4 border rounded mt-3" style="border-color: var(--border-color) !important;">
+                <h1>Mi primera página web</h1>
+                <p>Esta es una breve descripción de mi página. Trata sobre el aprendizaje continuo del programa formativo análisis y desarrollo de software.</p>
+                <!-- Imagen de paisaje aleatoria de Unsplash -->
+                <img src="https://raw.githubusercontent.com/santiagoencodigo/bitacora/refs/heads/main/assets/img/icons/01-mi-yo-creado-por-paint.jpg" alt="Paisaje natural" class="img-fluid rounded mb-3" style="max-height: 300px; width: 100%; object-fit: cover;">
+                <br>
+                <a href="https://santiagoencodigo.github.io/bitacora/" target="_blank" class="btn btn-outline-primary mt-2">Visita la página</a>
+            </div>
+        </section>
+
+        <!-- PUNTO 4 -->
+        <section id="punto4" class="exercise-section">
+            <h2>Punto 4: Creación de Tabla</h2>
+            <p>Tabla construida únicamente con <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;td&gt;</code>, <code>&lt;th&gt;</code>.</p>
+            
+            <table class="table table-bordered table-striped mt-3" style="border-color: var(--border-color);">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Edad</th>
+                        <th>País</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Juan</td>
+                        <td>25</td>
+                        <td>España</td>
+                    </tr>
+                    <tr>
+                        <td>Ana</td>
+                        <td>30</td>
+                        <td>Argentina</td>
+                    </tr>
+                    <tr>
+                        <td>Carlos</td>
+                        <td>28</td>
+                        <td>México</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- PUNTO 4.5 Y 5 -->
+        <section id="punto45" class="exercise-section">
+            <h2>Punto 4.5: ¿Qué es la semántica en HTML5?</h2>
+            <p>La <strong>semántica en HTML5</strong> se refiere al uso de etiquetas que no solo estructuran visualmente el contenido, sino que también <strong>describen su significado y propósito</strong> tanto para el navegador como para los desarrolladores y los motores de búsqueda (SEO).</p>
+            <p>Antes se usaban etiquetas genéricas como <code>&lt;div&gt;</code> para todo. Ahora tenemos etiquetas como <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code> y <code>&lt;footer&gt;</code>, que le dicen al navegador exactamente qué tipo de contenido contienen.</p>
+
+            <hr class="my-4" style="border-color: var(--border-color);">
+
+            <h2>Punto 5: Análisis de Sadies Floral</h2>
+            <p>Al inspeccionar el código fuente de <em>Sadies Floral</em>, podemos observar el uso de etiquetas de HTML5 como:</p>
+            <ul>
+                <li><code>&lt;header&gt;</code>: Para la cabecera y el logotipo.</li>
+                <li><code>&lt;nav&gt;</code>: Para el menú de navegación principal.</li>
+                <li><code>&lt;main&gt;</code>: Contenedor del contenido principal de la página.</li>
+                <li><code>&lt;section&gt;</code>: Para dividir las diferentes secciones de la página (ej. catálogos, servicios).</li>
+                <li><code>&lt;footer&gt;</code>: Para el pie de página con información de contacto y derechos de autor.</li>
+            </ul>
+            <p>También se observa el uso de <code>&lt;div&gt;</code>, pero empleado principalmente como contenedor de diseño para aplicar estilos CSS (como grillas), no para estructurar la semántica del documento.</p>
+        </section>
+
+        <!-- OPCIÓN 3: ANÁLISIS DEVTOOLS -->
+        <section id="devtools" class="exercise-section">
+            <h2>Análisis Profundo con DevTools</h2>
+            <p>Las <strong>Herramientas de Desarrollador (DevTools)</strong> son fundamentales para entender cómo se construye cualquier página web. Para abrirlas, presiona <kbd>F12</kbd> o clic derecho -> <em>Inspeccionar</em>.</p>
+            
+            <h3>Desglose de las pestañas principales:</h3>
+            <ul>
+                <li><strong>Elements (Elementos):</strong> Aquí vemos el DOM (Document Object Model). Es el árbol de etiquetas HTML de la página. Puedes expandir y contraer las etiquetas para ver qué contienen.</li>
+                <li><strong>Console (Consola):</strong> Muestra errores de JavaScript y permite ejecutar código en tiempo real.</li>
+                <li><strong>Sources (Fuentes):</strong> Muestra todos los archivos que carga la página (HTML, CSS, JS, imágenes).</li>
+                <li><strong>Network (Red):</strong> Muestra el tráfico de red. Es decir, qué archivos se están descargando, cuánto pesan y cuánto tardan.</li>
+                <li><strong>Performance (Rendimiento) y Lighthouse:</strong> Se usan para auditar la velocidad de carga y accesibilidad del sitio.</li>
+            </ul>
+
+            <h3>¿Cómo analizar la estructura de Sadies Floral?</h3>
+            <ol>
+                <li>Abre la página web.</li>
+                <li>Abre DevTools (F12).</li>
+                <li>Ve a la pestaña <strong>Elements</strong>.</li>
+                <li>Haz clic en el ícono de la flecha con el cuadrito (Select an element) o presiona <kbd>Ctrl + Shift + C</kbd>.</li>
+                <li>Pasa el mouse sobre el menú de la página. Verás que DevTools resalta la etiqueta <code>&lt;nav&gt;</code> o <code>&lt;header&gt;</code>.</li>
+                <li>Haz clic en el título principal. Verás cómo se resalta un <code>&lt;h1&gt;</code> o <code>&lt;h2&gt;</code>.</li>
+                <li>Observa cómo los bloques grandes de la página están envueltos en <code>&lt;section&gt;</code> o <code>&lt;article&gt;</code>, mientras que los contenedores internos suelen ser <code>&lt;div class="row"&gt;</code> (típico de frameworks como Bootstrap).</li>
+            </ol>
+            <p>Esto demuestra que, aunque un sitio web se vea complejo visualmente, su estructura semántica base está construida con las mismas etiquetas que hemos aprendido hoy.</p>
+        </section>
+
+    </main>
+
+    <!-- Bootstrap JS para el navbar (menú hamburguesa y dropdown) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Lógica para cambiar entre pestañas (Ejercicios)
+        function showSection(sectionId) {
+            // Ocultar todas las secciones
+            const sections = document.querySelectorAll('.exercise-section');
+            sections.forEach(section => section.classList.remove('active'));
+
+            // Quitar la clase active de todos los botones
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Mostrar la sección seleccionada
+            document.getElementById(sectionId).classList.add('active');
+
+            // Marcar el botón clickeado como activo
+            event.target.classList.add('active');
+        }
+
+        // Lógica para el Modo Oscuro
+        const darkModeSwitch = document.getElementById('darkModeSwitch');
+        
+        // Verificar si el usuario ya tenía preferencia guardada
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            darkModeSwitch.checked = true;
+        }
+
+        darkModeSwitch.addEventListener('change', () => {
+            if (darkModeSwitch.checked) {
+                document.body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    </script>
+</body>
+</html>
